@@ -330,16 +330,26 @@ that port</td>
 <code>1</code></td>
 </tr>
 <tr>
-<td><code>Routes &gt; Static Routes &gt; &lt;route&gt;</code></td>
-<td>text built from the route, e.g. <code>0.0.0.0-0-10.1.1.2-0</code>
-for <code>ip route 0.0.0.0 0.0.0.0 10.1.1.2</code></td>
+<td><code>Routes &gt; Static RoutesV2 &gt; &lt;route&gt;</code></td>
+<td><code>network-prefixlen-nexthop-0-AD</code>, e.g.
+<code>0.0.0.0-0-10.1.1.2-0-1</code> for
+<code>ip route 0.0.0.0 0.0.0.0 10.1.1.2</code>. An AD or an exit
+interface changes the value</td>
 </tr>
 <tr>
 <td><code>OSPF &gt; &lt;process&gt; &gt; Router ID</code> /
 <code>Networks &gt; &lt;statement&gt;</code> /
-<code>Passive Interface &gt; &lt;if&gt;</code></td>
-<td>text / <code>network wildcard area</code> / <code>0</code> or
-<code>1</code></td>
+<code>Passive Interface &gt; &lt;if&gt;</code> /
+<code>Default Information</code></td>
+<td>text / <code>network wildcard area</code> (e.g.
+<code>64.100.1.0 0.0.0.3 0</code>) / <code>0</code> or <code>1</code> /
+<code>1</code> = <code>default-information originate</code></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; OSPF Cost</code> /
+<code>OSPF Hello Interval</code> / <code>OSPF Dead Interval</code></td>
+<td>numbers; cost is the computed value, so <code>bandwidth</code>
+changes it too</td>
 </tr>
 <tr>
 <td><code>DHCP &gt; Pools &gt; &lt;pool&gt; &gt; Default Gateway</code>
@@ -357,10 +367,51 @@ outside</td>
 </tr>
 <tr>
 <td><code>ACL &gt; &lt;name or number&gt;</code></td>
-<td>the ACL's statements as text</td>
+<td>the whole ACL as text, one statement per line, in order; a
+<code>remark</code> is part of the text</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Access-group In</code> /
+<code>Out</code>,
+<code>VTY Lines &gt; &lt;line&gt; &gt; Access Class In</code></td>
+<td>the ACL name or number</td>
+</tr>
+<tr>
+<td><code>NAT &gt; Pools &gt; &lt;pool&gt;</code> /
+<code>Inside Source List &gt; &lt;acl&gt;</code> /
+<code>Inside Source Static &gt; &lt;entry&gt;</code></td>
+<td><code>first-last</code> / the pool name or the interface name /
+<code>inside outside</code></td>
 </tr>
 </tbody>
 </table>
+<p><strong>How routing and security items compare</strong> (tested in
+graded activities):</p>
+<ul>
+<li><strong>List entries match by value, not position.</strong> Static
+routes, OSPF network statements, ACLs and NAT rules are found wherever
+they are, so order and extra entries don't matter. The value must match
+exactly.</li>
+<li><strong>Packet Tracer normalises some input:</strong>
+<code>area 0.0.0.0</code> = <code>area 0</code>, <code>eq 80</code> =
+<code>eq www</code>, host bits in an ACL address are cleared, extra
+spaces in a running-config line are ignored.</li>
+<li><strong>But not these:</strong> a different OSPF process ID fails
+every OSPF item; an interface address with a <code>0.0.0.0</code>
+wildcard isn't the network statement; ACL statements in another order,
+an added <code>remark</code> or <code>deny any</code>, or a named ACL in
+another letter case fail; a static route with an AD or exit interface
+fails; subinterface <code>.100</code> isn't <code>.10</code> even with
+the right VLAN; naming a VLAN fails a default <code>VLAN0010</code>
+name.</li>
+<li><strong>Some settings have no item of their own.</strong>
+<code>overload</code> isn't stored in the NAT section, so a pool with or
+without it grades the same. To require PAT, grade the running-config
+line
+(<code>IOS Configuration &gt; Running Configuration &gt; LINES &gt; ip nat inside source list 1 pool P overload</code>).
+Setting only <code>ip ospf hello-interval</code> leaves the dead
+interval at <code>40</code>.</li>
+</ul>
 <h2 id="hosts-pc-laptop-server-tabletpc">Hosts: PC, Laptop, Server,
 TabletPC</h2>
 <table>

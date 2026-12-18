@@ -126,9 +126,10 @@ home router WAN DHCP and LAN DHCP DNS, host DHCP client</td>
 </tr>
 </tbody>
 </table>
-<p>Other items, such as router-on-a-stick subinterfaces, static routes,
-OSPF, ACLs and NAT, are decoded in the reference but weren't tested in a
-complete lab.</p>
+<p>Router-on-a-stick subinterfaces and static routes were also checked
+in graded Cisco activities, and OSPF, ACLs and NAT in a test activity
+graded with correct and incorrect answers. The reference lists what each
+one accepts ("How routing and security items compare").</p>
 <p><strong>Passwords and secrets grade by hash, and that works.</strong>
 Packet Tracer uses a fixed salt (<code>$1$mERr$…</code>), so a student
 who types the right password produces exactly the expected hash.
@@ -223,6 +224,33 @@ startup-config, not yes/no. Only
 lines passed against an expected 93.</td>
 <td>Tell students to use
 <code>copy running-config startup-config</code>.</td>
+</tr>
+<tr>
+<td><strong>Numbers students choose themselves</strong></td>
+<td>The OSPF process ID and subinterface numbers are part of the item
+path. Process <code>1</code> instead of <code>10</code> failed every
+OSPF item; subinterface <code>.100</code> instead of <code>.10</code>
+failed its IP, mask and VLAN even with
+<code>encapsulation dot1Q 10</code>.</td>
+<td>Give the process ID and subinterface numbers in the
+instructions.</td>
+</tr>
+<tr>
+<td><strong>ACLs are compared as whole text</strong></td>
+<td>Statements in another order, an added <code>remark</code> or
+<code>deny any</code>, or a named ACL in another letter case failed.
+<code>eq 80</code> vs <code>eq www</code>, and host bits in the address,
+didn't matter.</td>
+<td>Give the exact statements and order, and say whether remarks are
+allowed.</td>
+</tr>
+<tr>
+<td><strong>Settings with no item</strong></td>
+<td><code>overload</code> isn't stored in the NAT section, so NAT
+without it still passed. Setting only the OSPF hello interval leaves the
+dead interval at <code>40</code>.</td>
+<td>Grade the running-config line
+<code>ip nat inside source list … overload</code> to require PAT.</td>
 </tr>
 <tr>
 <td><strong>Names in Check Results differ a little</strong></td>

@@ -37,7 +37,8 @@ These were confirmed in complete labs that scored 100 when done correctly:
 | Cabling and Physical Mode | which cable type joins which ports, device power, where a device sits (rack, table, not the shelf) |
 | Wireless | WLC WLAN enabled and security mode, laptop WPA2-Enterprise user ID, home router WAN DHCP and LAN DHCP DNS, host DHCP client |
 
-Other items, such as router-on-a-stick subinterfaces, static routes, OSPF, ACLs and NAT, are decoded in the reference but weren't tested in a complete lab.
+Router-on-a-stick subinterfaces and static routes were also checked in graded Cisco activities, and OSPF, ACLs and NAT in a test activity
+graded with correct and incorrect answers. The reference lists what each one accepts ("How routing and security items compare").
 
 **Passwords and secrets grade by hash, and that works.** Packet Tracer uses a fixed salt (`$1$mERr$…`), so a student
 who types the right password produces exactly the expected hash. Students choosing their own password won't match, so give them the password.
@@ -64,6 +65,9 @@ Check your lab against this list. Each item was seen in testing.
 | **Straight-through vs. crossover** | Both bring Gigabit links up (auto-MDIX), so connectivity can't tell them apart. Only the cable `Type` item can. | Grade `Type` if the cable choice matters; otherwise untick it. |
 | **Port Up on the router end** | A router port shows up whenever it's `no shutdown`, even with the wrong cable. | Grade the far end, the cable `Type`, or a connectivity test. |
 | **Startup Config** | This item is the **number of lines** in the saved startup-config, not yes/no. Only `copy running-config startup-config` set it; `write memory` did not. It isn't graded as an exact count: 91 lines passed against an expected 93. | Tell students to use `copy running-config startup-config`. |
+| **Numbers students choose themselves** | The OSPF process ID and subinterface numbers are part of the item path. Process `1` instead of `10` failed every OSPF item; subinterface `.100` instead of `.10` failed its IP, mask and VLAN even with `encapsulation dot1Q 10`. | Give the process ID and subinterface numbers in the instructions. |
+| **ACLs are compared as whole text** | Statements in another order, an added `remark` or `deny any`, or a named ACL in another letter case failed. `eq 80` vs `eq www`, and host bits in the address, didn't matter. | Give the exact statements and order, and say whether remarks are allowed. |
+| **Settings with no item** | `overload` isn't stored in the NAT section, so NAT without it still passed. Setting only the OSPF hello interval leaves the dead interval at `40`. | Grade the running-config line `ip nat inside source list … overload` to require PAT. |
 | **Names in Check Results differ a little** | Check Results labels can differ from the Activity Wizard tree (for example `DNS Server IP` vs `DNS Server`, `Pool linksysPool` vs `linksysPool`). | Nothing to fix. Just don't be surprised. |
 | **Score lags after a change** | Right after a change, the score can briefly still reflect the old value. | Students should fast-forward time once before checking. |
 | **IOS-XE syntax varies by model** | The C9200L accepts only `ip domain name` and `no ip domain lookup` (no hyphen). | Use commands every model in your lab accepts. |

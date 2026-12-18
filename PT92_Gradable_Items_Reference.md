@@ -86,12 +86,29 @@ assessment tree and in Check Results. All values were observed in Packet Tracer 
 | `Ports > <port> > Ipv6 Addresses > <addr> > IP Address` / `Prefix` / `Type` | Type: `0` global unicast, `1` anycast, `2` EUI-64 |
 | `Ports > <port>.<n> > 802.1Q > VLAN ID` | router-on-a-stick subinterface VLAN. `encapsulation dot1Q 99 native` writes `Native VLAN = 99` on **every** subinterface of that port |
 | `Ports > <port> > Hot Standby > <group> > Virtual IP` / `Priority` / `Preempt` | HSRP: priority default `100`, preempt `0` / `1` |
-| `Routes > Static Routes > <route>` | text built from the route, e.g. `0.0.0.0-0-10.1.1.2-0` for `ip route 0.0.0.0 0.0.0.0 10.1.1.2` |
-| `OSPF > <process> > Router ID` / `Networks > <statement>` / `Passive Interface > <if>` | text / `network wildcard area` / `0` or `1` |
+| `Routes > Static RoutesV2 > <route>` | `network-prefixlen-nexthop-0-AD`, e.g. `0.0.0.0-0-10.1.1.2-0-1` for `ip route 0.0.0.0 0.0.0.0 10.1.1.2`. An AD or an exit interface changes the value |
+| `OSPF > <process> > Router ID` / `Networks > <statement>` / `Passive Interface > <if>` / `Default Information` | text / `network wildcard area` (e.g. `64.100.1.0 0.0.0.3 0`) / `0` or `1` / `1` = `default-information originate` |
+| `Ports > <port> > OSPF Cost` / `OSPF Hello Interval` / `OSPF Dead Interval` | numbers; cost is the computed value, so `bandwidth` changes it too |
 | `DHCP > Pools > <pool> > Default Gateway` / `DNS Server` / `Start IP address` | addresses |
 | `DHCP > Excluded Addresses > <range>` | `first last` |
 | `Ports > <port> > NAT` | `0` none, `1` inside, `2` outside |
-| `ACL > <name or number>` | the ACL's statements as text |
+| `ACL > <name or number>` | the whole ACL as text, one statement per line, in order; a `remark` is part of the text |
+| `Ports > <port> > Access-group In` / `Out`, `VTY Lines > <line> > Access Class In` | the ACL name or number |
+| `NAT > Pools > <pool>` / `Inside Source List > <acl>` / `Inside Source Static > <entry>` | `first-last` / the pool name or the interface name / `inside outside` |
+
+**How routing and security items compare** (tested in graded activities):
+
+- **List entries match by value, not position.** Static routes, OSPF network statements, ACLs and NAT rules are found wherever
+  they are, so order and extra entries don't matter. The value must match exactly.
+- **Packet Tracer normalises some input:** `area 0.0.0.0` = `area 0`, `eq 80` = `eq www`, host bits in an ACL address are cleared,
+  extra spaces in a running-config line are ignored.
+- **But not these:** a different OSPF process ID fails every OSPF item; an interface address with a `0.0.0.0` wildcard isn't the
+  network statement; ACL statements in another order, an added `remark` or `deny any`, or a named ACL in another letter case fail;
+  a static route with an AD or exit interface fails; subinterface `.100` isn't `.10` even with the right VLAN; naming a VLAN fails a
+  default `VLAN0010` name.
+- **Some settings have no item of their own.** `overload` isn't stored in the NAT section, so a pool with or without it grades the same.
+  To require PAT, grade the running-config line (`IOS Configuration > Running Configuration > LINES > ip nat inside source list 1 pool P overload`).
+  Setting only `ip ospf hello-interval` leaves the dead interval at `40`.
 
 ## Hosts: PC, Laptop, Server, TabletPC
 
