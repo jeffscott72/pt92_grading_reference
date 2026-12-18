@@ -148,7 +148,7 @@ Their DHCP address and associated clients appear only while the simulation runs.
 `2.4Ghz Channel` / `5Ghz Channel` (the channel number; `0` = no radio for that band), and `Ports > Port 1 > Power` (radio on/off).
 The authentication change only sticks once the key is entered: a WEP key needs **Return**. See [AccessPoint_gradable_items.md](devices/AccessPoint_gradable_items.md).
 
-**Home wireless router:** `Internet Connection` `0` DHCP, `2` static. `Ports > Internet > DHCP client enable`.
+**Home wireless router:** `Internet Connection` `0` DHCP, `1` PPPoE, `2` static. `Ports > Internet > DHCP client enable`.
 LAN DHCP under `DHCP Server > Pools > <pool> > …`.
 
 ## Cabling and Physical Mode
