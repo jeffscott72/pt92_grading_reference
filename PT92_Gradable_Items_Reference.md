@@ -1,0 +1,195 @@
+# Packet Tracer 9.2 Gradable Items: Codes and Reference
+
+Companion to **[PT92_Custom_PKA_Lab_Guide.md](PT92_Custom_PKA_Lab_Guide.md)**. Use it to read the values in the Activity Wizard's
+assessment tree and in Check Results. All values were observed in Packet Tracer 9.2 by running the command shown and reading the item.
+
+## Reading item paths
+
+- Items are written as paths: `Ports > <port> > Native VLAN`. In the Activity Wizard the same path is a branch of the device's tree.
+- `<port>` = any interface, `<line>` = a VTY line number, `<…>` = one entry of a list (a VLAN, pool, ACL, user, HSRP group).
+- `0` / `1` flags mean off / on unless the table says otherwise.
+- Times are in **milliseconds**: `exec-timeout 5 0` = `300000`, `exec-timeout 7 0` = `420000`, default (10 min) = `600000`.
+- Many items **appear only when configured**: port security, EtherChannel, HSRP, ACLs, local users, cables.
+
+---
+
+## Switch ports
+
+| Item | Values |
+|---|---|
+| `Ports > <port> > Port Mode` | `0` trunk, `1` access (default) |
+| `Ports > <port> > Dynamic Mode` (DTP) | `0` dynamic desirable, `1` dynamic auto, `2` trunk, `3` access. Note: `switchport mode trunk` sets Port Mode `0` **and** Dynamic Mode `2` |
+| `Ports > <port> > Access VLAN` / `Native VLAN` | VLAN number (default `1`) |
+| `Ports > <port> > Trunk VLANs > <range>` | allowed VLANs, one entry per range (default `1-1005`) |
+| `Ports > <port> > Power` | `1` no shutdown, `0` shutdown |
+| `Ports > <port> > PortFast` | `0` off, `1` portfast, `2` portfast trunk |
+| `VLANS > <VLAN> > VLAN Name` | text |
+
+### EtherChannel
+
+| Item | Values |
+|---|---|
+| `Ports > <port> > Channel Group` | group number |
+| `Ports > <port> > Channel mode` | `1` active (LACP), `2` auto (PAgP), `3` desirable (PAgP), `4` on, `5` passive (LACP) |
+| `Ports > Port-channel<n> > …` | the port-channel interface has its own Port Mode, Native VLAN and so on: grade both the member ports and the port-channel if both matter |
+
+### Port security
+
+| Item | Values |
+|---|---|
+| `Ports > <port> > Port Security > Enabled` | `1` |
+| `… > Max Secure Mac` | number (default `1`) |
+| `… > Violation` | `0` shutdown (default), `1` protect, `2` restrict |
+| `… > Sticky Enabled` | `0` / `1` |
+| `… > Sticky MAC > <MAC>` | **only appears after the PC sends traffic**. See the guide's traps table. |
+| `… > MAC > <MAC>` | a statically configured secure MAC |
+| `… > Aging Time` | minutes |
+
+### Spanning tree
+
+| Item | Values |
+|---|---|
+| `STP > RSTP` | `0` PVST, `1` rapid-PVST (C9200L default) |
+| `STP > VLAN > <VLAN> > Priority` | `4096`, `24576` (root primary), `28672` (root secondary) … |
+| `STP > PortFast Default` / `BPDU Guard Default` | `0` / `1` |
+
+## Device management and security
+
+| Item | Values |
+|---|---|
+| `Host Name` | text |
+| `Enable Secret` | hash, e.g. `$1$mERr$…`. The same password always gives the same hash, so it grades correctly. |
+| `Enable Password` | as stored: a type-7 string such as `0822455D0A16` after `service password-encryption` |
+| `Service Password Encryption` | `0` / `1` |
+| `Security Password Min-Length` | number |
+| `User Names > <user>` | `name hash` for `username … secret`, `name password` for `username … password` |
+| `Banner motd` | the banner text. A blank expected value accepted any text in testing. |
+| `Console Line > Password` / `Exec-timeout` / `Login` | text / ms / see Login codes |
+| `VTY Lines > <line> > Login` | `0` no login, `1` login (line password), `2` login local |
+| `VTY Lines > <line> > Transport Input` | `0` none, `1` telnet, `2` ssh, `2147483647` all (default) |
+| `VTY Lines > <line> > Exec-timeout` | ms |
+| `Login Options > Blocking > Enabled / Duration / Attempts / Period` | `login block-for D attempts A within P` gives `1`, D, A, P |
+| `Security > Modulus Bits` | RSA key size, e.g. `2048` |
+| `SSH Server > SSH Server Version` | `1` / `2` |
+| `DNS > IP Domain Lookup` | `0` after `no ip domain lookup` |
+| `IP Domain Name` and `DNS > IP Domain Name` | text. Both paths exist; activities have graded either. |
+| `Routes > IP Default-gateway` | switch default gateway |
+| `Startup Config` | **number of lines** saved by `copy running-config startup-config`; `0` = never saved. Graded with some tolerance (91 passed against 93). |
+| `IOS Configuration > Running Configuration > LINES > <line>` | every running-config line, if you'd rather grade a line of config directly |
+
+## Routing and services
+
+| Item | Values |
+|---|---|
+| `Ports > <port> > IP Address` / `Subnet Mask` | dotted decimal |
+| `Ports > <port> > Link Local` | e.g. `FE80::1` |
+| `Ports > <port> > Ipv6 Addresses > <addr> > IP Address` / `Prefix` / `Type` | Type: `0` global unicast, `1` anycast, `2` EUI-64 |
+| `Ports > <port>.<n> > 802.1Q > VLAN ID` | router-on-a-stick subinterface VLAN. `encapsulation dot1Q 99 native` writes `Native VLAN = 99` on **every** subinterface of that port |
+| `Ports > <port> > Hot Standby > <group> > Virtual IP` / `Priority` / `Preempt` | HSRP: priority default `100`, preempt `0` / `1` |
+| `Routes > Static Routes > <route>` | text built from the route, e.g. `0.0.0.0-0-10.1.1.2-0` for `ip route 0.0.0.0 0.0.0.0 10.1.1.2` |
+| `OSPF > <process> > Router ID` / `Networks > <statement>` / `Passive Interface > <if>` | text / `network wildcard area` / `0` or `1` |
+| `DHCP > Pools > <pool> > Default Gateway` / `DNS Server` / `Start IP address` | addresses |
+| `DHCP > Excluded Addresses > <range>` | `first last` |
+| `Ports > <port> > NAT` | `0` none, `1` inside, `2` outside |
+| `ACL > <name or number>` | the ACL's statements as text |
+
+## Hosts: PC, Laptop, Server, TabletPC
+
+| Item | Values |
+|---|---|
+| `Ports > <port> > IP Address` / `Subnet Mask` | |
+| `Ports > <port> > DHCP client enable` | `1` DHCP, `0` static (wireless ports default to `1`) |
+| `Default Gateway` / `DNS Server` | device-wide (one each per device, even on a two-NIC server) |
+| `Default Gateway IPv6` | |
+| `Ports > <port> > Link Local` | set only in Desktop > IP Configuration |
+
+- `ipv6config` writes its gateway into the IPv4 `Default Gateway` too. Have students run `ipconfig` last.
+- A Server-PT's second NIC (`PT-HOST-NM-1CFE`) can only be added with the server powered off. It creates `FastEthernet1`.
+
+## Wireless
+
+Same codes on laptops/PCs, the Linksys and home wireless routers, and the WLC-3504:
+
+| `Authen Type` | Meaning |
+|---|---|
+| `0` | Disabled / open |
+| `1` | WEP |
+| `2` | WPA Personal (WPA-PSK) |
+| `3` | WPA Enterprise |
+| `4` | WPA2 Personal (WPA2-PSK) |
+| `5` | WPA2 Enterprise |
+
+| `Encryption Type` | Meaning |
+|---|---|
+| `0` | none |
+| `1` / `2` | WEP 64-bit / 128-bit |
+| `3` | TKIP |
+| `4` | AES |
+
+Other wireless items: `Wireless > SSID`, `… > PassPhrase`, `… > User Id` / `Password` (WPA/WPA2 Enterprise),
+router `Wireless > SSID BroadCast`, MAC filter mode and list.
+
+**Can't be graded:** a laptop's 802.1X selection, the router's network mode, radio band, channel and channel width,
+and the Linksys WRT300N's `RADIUS Server IP` (stays empty even after saving).
+
+**WLC-3504:** `CAPWAP Wireless > Wireless LANs > <WLAN> > Enabled` and `> Security Mode > Authen Type` / `PassPhrase`.
+Configured only through its https web page.
+
+**Home wireless router:** `Internet Connection` `0` DHCP, `2` static. `Ports > Internet > DHCP client enable`.
+LAN DHCP under `DHCP Server > Pools > <pool> > …`.
+
+## Cabling and Physical Mode
+
+Cable items appear on **both** ends while a cable is connected:
+`Ports > <port> > Link to <far device> > Type` and `> Connects to <far port>`.
+
+| Cable `Type` | Cable |
+|---|---|
+| `0 0` | copper straight-through |
+| `0 1` | copper crossover |
+| `0 2` | console (rollover) |
+| `1` | fiber |
+| `2` | serial (`Is DCE` = `1` on the DCE end) |
+| `8` | USB console |
+
+| Item | Values |
+|---|---|
+| `Power` | `1` on, `0` off: the device's power switch, changed only in the Physical view |
+| `Physical Location` | comma path to where the device sits, e.g. `…,Main Wiring Closet,Rack`. A blank expected value accepted anywhere except the shelf. |
+
+Packet Tracer lets any cable join any two ports, so `Type` records what the student picked even when it can't work.
+
+## Port Type codes
+
+`Ports > <port> > Port Type` is the port's media, whatever its name:
+
+| Code | Media | Code | Media |
+|---|---|---|---|
+| 3 | copper FastEthernet | 16 | Port-channel |
+| 4 | copper GigabitEthernet | 17 | VLAN interface (SVI) |
+| **5** | **fiber FastEthernet** | 12 / 13 / 24 / 46 | host wireless (2.4 GHz / Linksys N / 802.11a / 802.11ac) |
+| **6** | **fiber GigabitEthernet** | 19 | RS-232 console |
+| 7 | serial | 44 | USB console |
+
+A port becomes fiber when a fiber SFP is inserted: GLC-LH-SMD on C9200L and 3650 uplinks; on an ISR4331 combo port,
+GLC-LH-SMD **plus** `media-type sfp`; rugged SFPs (GLC-SX-MM-RGD) on the IE-3400. A fiber port loses its speed and duplex items.
+
+---
+
+## Per-device files
+
+Each file in [`devices/`](devices/) lists every gradable item for one model: what it represents, its default, each value seen
+and the command that produced it. The `.csv` has the same data for sorting and filtering.
+
+| Category | Models |
+|---|---|
+| Routers | [PT8200](devices/PT8200_gradable_items.md), [ISR4321](devices/ISR4321_gradable_items.md), [ISR4331](devices/ISR4331_gradable_items.md), [1841](devices/1841_gradable_items.md), [1941](devices/1941_gradable_items.md), [2620XM](devices/2620XM_gradable_items.md), [2621XM](devices/2621XM_gradable_items.md), [2811](devices/2811_gradable_items.md), [2901](devices/2901_gradable_items.md), [2911](devices/2911_gradable_items.md), [Router-PT](devices/Router-PT_gradable_items.md) |
+| Industrial and branch routers | [IR1101](devices/IR1101_gradable_items.md), [IR8340](devices/IR8340_gradable_items.md), [819HG-4G-IOX](devices/819HG-4G-IOX_gradable_items.md), [819HGW](devices/819HGW_gradable_items.md), [829](devices/829_gradable_items.md), [CGR1240](devices/CGR1240_gradable_items.md) |
+| Switches | [C9200L-24T-4G-E](devices/C9200L-24T-4G-E_gradable_items.md), [2960-24TT](devices/2960-24TT_gradable_items.md), [2950-24](devices/2950-24_gradable_items.md), [2950T-24](devices/2950T-24_gradable_items.md), [3560-24PS](devices/3560-24PS_gradable_items.md), [3650-24PS](devices/3650-24PS_gradable_items.md), [Switch-PT](devices/Switch-PT_gradable_items.md) |
+| Industrial switches | [IE-2000](devices/IE-2000_gradable_items.md), [IE-3400](devices/IE-3400_gradable_items.md), [IE-9320](devices/IE-9320_gradable_items.md) |
+| Hosts | [PC](devices/PC_gradable_items.md), [Laptop](devices/Laptop_gradable_items.md), [Server](devices/Server_gradable_items.md), [TabletPC](devices/TabletPC-PT_gradable_items.md) |
+| Wireless infrastructure | [WLC-3504](devices/WLC-3504_gradable_items.csv) and [HomeRouter-PT-AC](devices/HomeRouter-PT-AC_gradable_items.csv) (item lists with defaults) |
+
+[`router_switch_matrix.md`](router_switch_matrix.md) shows which routers and switches support each section of items.
+
+**Not covered yet:** IoT devices, firewalls (ASA), access points, IP phones, and other end devices.

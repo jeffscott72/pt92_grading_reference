@@ -1,0 +1,173 @@
+model,type_code,added,gradable_tree_bytes
+1841,0,yes,41450
+1941,0,yes,42035
+2620XM,0,yes,34021
+2621XM,0,yes,37625
+2811,0,yes,41454
+2811,0,yes,41454
+2901,0,yes,42204
+2911,0,yes,45815
+819HG-4G-IOX,0,yes,59838
+819HGW,0,yes,56674
+829,0,yes,98467
+CGR1240,0,yes,83527
+IR1101,0,yes,45545
+IR8340,0,yes,65121
+ISR4321,0,yes,41257
+ISR4331,0,yes,44838
+PT8200,0,yes,45900
+PT8200,0,yes,45900
+Router-PT,0,yes,50817
+Router-PT,0,yes,50817
+Router-PT-Empty,0,yes,30428
+2950-24,1,yes,71129
+2950T-24,1,yes,74993
+2960-24TT,1,yes,74999
+2960-24TT,1,yes,74999
+Switch-PT,1,yes,36131
+Switch-PT-Empty,1,yes,24931
+Switch-PT-Empty,1,yes,24931
+Cloud-PT,2,yes,5043
+Cloud-PT-Empty,2,yes,730
+Bridge-PT,3,yes,3622
+Hub-PT,4,yes,4137
+Repeater-PT,5,yes,1776
+CoAxialSplitter-PT,6,yes,1849
+AccessPoint-PT,7,yes,2254
+AccessPoint-PT-A,7,yes,2261
+AccessPoint-PT-AC,7,yes,2264
+AccessPoint-PT-N,7,yes,2261
+PC-PT,8,yes,7851
+PC-PT,8,yes,7851
+Server-PT,9,yes,15020
+Server-PT,9,yes,15020
+Printer-PT,10,yes,3790
+Linksys-WRT300N,11,yes,19641
+7960,12,yes,3579
+DSL-Modem-PT,13,yes,1678
+Cable-Modem-PT,14,yes,1684
+3560-24PS,16,yes,85576
+3650-24PS,16,yes,90789
+C9200L-24T-4G-E,16,yes,91388
+C9200L-24T-4G-E,16,yes,91388
+IE-2000,16,yes,57506
+IE-3400,16,yes,57645
+IE-9320,16,yes,100852
+Laptop-PT,18,yes,7864
+Laptop-PT,18,yes,7863
+TabletPC-PT,19,yes,7202
+SMARTPHONE-PT,20,yes,7676
+WirelessEndDevice-PT,21,yes,3461
+WiredEndDevice-PT,22,yes,3814
+TV-PT,23,yes,978
+Home-VoIP-PT,24,yes,2676
+Analog-Phone-PT,25,yes,1008
+5505,27,yes,33930
+5506-X,27,yes,48060
+ISA-3000,27,yes,35322
+DLC100,29,yes,15415
+HomeRouter-PT-AC,30,yes,26767
+Cell-Tower,31,yes,2585
+Central-Office-Server,32,yes,16295
+802,34,NO (could not add to logical workspace),
+803,34,NO (could not add to logical workspace),
+Sniffer,35,yes,1768
+MCU-PT,36,yes,1756
+SBC-PT,37,yes,5058
+Air Conditioner,39,yes,4395
+Air Cooler,39,yes,1444
+Alarm,39,yes,1458
+Appliance,39,yes,4374
+Atm Pressure Monitor,39,yes,3486
+Battery,39,yes,4797
+Beacon,39,yes,3129
+Blower,39,yes,3437
+Bluetooth Speaker,39,yes,4374
+Carbon Dioxide Detector,39,yes,4447
+Carbon Monoxide Detector,39,yes,4450
+Fan,39,yes,4359
+Ceiling Sprinkler,39,yes,1499
+Dimmable LED,39,yes,1564
+Door,39,yes,4472
+Fire Monitor,39,yes,3431
+Fire Sprinkler,39,yes,3466
+Flex Sensor,39,yes,1559
+Floor Sprinkler,39,yes,1492
+Furnace,39,yes,4416
+Garage Door,39,yes,4377
+Generic Environment Sensor,39,yes,1610
+Generic Sensor,39,yes,1462
+Heating Element,39,yes,1459
+Home Speaker,39,yes,4389
+Humidifier,39,yes,4379
+Humidity Monitor,39,yes,4409
+Humidity Sensor,39,yes,1459
+Humiture Monitor,39,yes,4370
+Humiture Sensor,39,yes,1467
+LCD,39,yes,1453
+LED,39,yes,1527
+Lawn Sprinkler,39,yes,4389
+Light,39,yes,4358
+Membrane Potentiometer,39,yes,1526
+Metal Sensor,39,yes,1454
+Motion Detector,39,yes,4391
+Motion Sensor,39,yes,1483
+Motor,39,yes,1535
+Old Car,39,yes,1539
+Photo Sensor,39,yes,1481
+Piezo Speaker,39,yes,1488
+Portable Music Player,39,yes,4423
+Potentiometer,39,yes,1559
+Power Meter,39,yes,4386
+Push Button,39,yes,1485
+Push Button Toggle Switch,39,yes,1529
+RFID Card,39,yes,1480
+RFID Reader,39,yes,3428
+RGB LED,39,yes,1523
+Rocker Switch,39,yes,1487
+Servo,39,yes,1549
+Signal Generator,39,yes,3439
+Siren,39,yes,4358
+Smart LED,39,yes,3529
+Smoke Detector,39,yes,4421
+Smoke Sensor,39,yes,1451
+Solar Panel,39,yes,4383
+Sound Frequency Detector,39,yes,4434
+Sound Sensor,39,yes,1454
+Speaker,39,yes,1469
+Street Lamp,39,yes,3224
+Temperature Monitor,39,yes,4405
+Temperature Sensor,39,yes,1471
+Thermostat,39,yes,4500
+Thing,39,yes,1334
+Toggle Push Button,39,yes,1508
+Trip Sensor,39,yes,3455
+Trip Wire,39,yes,1471
+Water Detector,39,yes,1486
+Water Drain,39,yes,4383
+Water Level Monitor,39,yes,4409
+Water Sensor,39,yes,1454
+Webcam,39,yes,6329
+Wind Detector,39,yes,4352
+Wind Sensor,39,yes,1450
+Wind Turbine,39,yes,3465
+Window,39,yes,4362
+Embedded-Server-PT,40,NO (could not add to logical workspace),
+WLC-2504,41,yes,10759
+WLC-3504,41,yes,12047
+WLC-PT,41,yes,4178
+3702i,44,yes,2913
+LAP-PT,44,yes,2915
+Power Distribution Device,45,yes,643
+Copper Patch Panel,46,yes,35622
+Fiber Patch Panel,46,yes,19593
+Copper Wall Mount,47,yes,6425
+Fiber Wall Mount,47,yes,5055
+Meraki-MX65W,48,yes,31421
+Meraki-Server,49,yes,7052
+NetworkController,50,yes,10763
+PLC-PT,51,yes,3774
+CyberObserver,54,yes,10756
+DataHistorianServer,55,yes,6363
+HMI-PT,56,yes,3779
+HMI-PT,56,yes,3779

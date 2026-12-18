@@ -1,0 +1,117 @@
+item,default (new device)
+Device Model,WLC-3504
+Custom Model Name,
+Device Type,41
+Power,1
+In Physical Shape,
+In Logical Shape,
+Ports > <port> > Access-group In,
+Ports > <port> > Access-group Out,
+Ports > <port> > IPv6 Traffic Filter In,
+Ports > <port> > IPv6 Traffic Filter Out,
+Ports > <port> > Power,1
+Ports > <port> > Port Type,4
+Ports > <port> > ARP Timeout,14400000
+Ports > <port> > Bandwidth Auto Negotiate,autoNegotiate=true bandwidth=1000000
+Ports > <port> > Duplex Auto Negotiate,autoNegotiate=true isFullDuplex=false
+Ports > <port> > BIA,00E0.F764.2C01
+Ports > <port> > MAC Address,00E0.F764.2C01
+Ports > <port> > Link to ,
+Ports > <port> > LLDP Transmit,1
+Ports > <port> > LLDP Receive,1
+Ports > <port> > Port Up,0
+Ports > <port> > Switchport Protected,0
+Ports > <port> > IP Address,192.168.1.1
+Ports > <port> > Subnet Mask,255.255.255.240
+Ports > <port> > IPv6 Enable,0
+Ports > <port> > Auto Config,0
+Ports > <port> > Link Local,0.0.0.0
+Ports > <port> > Ipv6 Addresses,
+Ports > <port> > Ipv6 Address,
+Ports > <port> > mtu,1500
+Ports > <port> > ip mtu,1500
+Ports > <port> > ipv6 mtu,0
+Ports > <port> > PPP Authentication,2
+Ports > <port> > DHCP client enable,0
+Ports > <port> > IP Unnumberred Port,
+Ports > <port> > IPv6 Unnumberred Port,
+Ports > <port> > ND Suppressed RA,0
+Ports > <port> > ND IPv6 DNS Addresses,
+Ports > <port> > IP Proxy-ARP,1
+Ports > <port> > Crypto Map,
+Ports > <port> > Default IP Address Pool,
+Ports > <port> > Default IPv6 Address Pool,
+Ports > <port> > IP Eigrp Authentication,
+Ports > <port> > DHCP Server IP,0.0.0.0
+Ports > <port> > Physical Port Number,1
+Ports > <port> > VLAN Identifier,0
+Ports > <port> > Port Gateway,0.0.0.0
+Custom Variables > PT_MODEL,WLC-3504
+Custom Variables > PT_VERSION,1.0.0
+Physical Location,"Intercity,Home City,Corporate Office,Main Wiring Closet,Rack"
+Default Gateway,0.0.0.0
+DNS > IP Domain Name,
+DNS > IP Domain Lookup,1
+DNS > IP Name Server,0.0.0.0
+DNS > IPv6 Name Server,0.0.0.0
+DNS > IP	Host Header,
+DNS > IPv6 Host Header,
+CAPWAP Wireless > Wireless LANs,
+CAPWAP Wireless > AP Groups > default-group > WLANs,
+CAPWAP Wireless > AP Groups > default-group > Access Points,
+CAPWAP Wireless > Security > RADIUS Servers,
+DHCP Server List > DHCP > DHCP Enable,1
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > IPs,"day0-dhcp-mgmt
+192.168.1.0
+192.168.1.1
+255.255.255.240
+192.168.1.3
+192.168.1.14
+192.168.1.1
+0.0.0.0
+12"
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Name,day0-dhcp-mgmt
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > DNS Server,192.168.1.1
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Default Gateway,192.168.1.1
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Start IP address,192.168.1.3
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Subnet mask,255.255.255.240
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Max Users,12
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > TFTP Server,0.0.0.0
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > WLC Address,0.0.0.0
+DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Domain Name,
+DHCP Server List > DHCP > Excluded Addresses,
+DHCP Server List > DHCP > Subscriber ID,0
+DHCP Server List > DHCP > DHCP Reservation,
+DHCP Server List > DHCP Server > DHCP Enable,1
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > IPs,"day0-dhcp-mgmt
+192.168.1.0
+192.168.1.1
+255.255.255.240
+192.168.1.3
+192.168.1.14
+192.168.1.1
+0.0.0.0
+12"
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Name,day0-dhcp-mgmt
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > DNS Server,192.168.1.1
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Default Gateway,192.168.1.1
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Start IP address,192.168.1.3
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Network Address,192.168.1.0
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Subnet mask,255.255.255.240
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Max Users,12
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > TFTP Server,0.0.0.0
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > WLC Address,0.0.0.0
+DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Domain Name,
+DHCP Server List > DHCP Server > Excluded Addresses,
+DHCP Server List > DHCP Server > Subscriber ID,0
+DHCP Server List > DHCP Server > DHCP Reservation,
+SNMP > SNMP Communities > public,0
+SNMP > SNMP Communities > private,1
+SNMP > SNMP Trap Configs > Port Status,1
+SNMP > SNMP Trap Configs > Config Save,1
+SNMP > SNMP Trap Configs > Max Clients Limit Reach,1
+SNMP > SNMP Trap Configs > Max Clients Limit Threshold,90
+SNMP > SNMP Trap Configs > AP Register,1
+SNMP > SNMP Trap Configs > User Authentication,1
+SNMP > SNMP Trap Configs > Radius Server Not Responding,1
+SNMP > Trap Receivers,

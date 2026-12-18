@@ -1,0 +1,28 @@
+/* Shared style for the HTML pages and the PDF. */
+:root { --ink: #1d2330; --muted: #5b6475; --line: #d8dde6; --head: #eef2f7; --accent: #1f5fa8; --code: #f4f6f9; }
+html { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); line-height: 1.5; font-size: 15px; }
+body { max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem; }
+h1 { font-size: 1.8rem; border-bottom: 3px solid var(--accent); padding-bottom: .3rem; }
+h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: .2rem; }
+h3 { font-size: 1.1rem; margin-top: 1.4rem; }
+a { color: var(--accent); }
+code { font-family: Menlo, Consolas, monospace; font-size: .88em; background: var(--code); padding: .05em .3em; border-radius: 3px; }
+pre code { display: block; padding: .7em; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: .8rem 0 1.2rem; font-size: .9em; }
+th, td { border: 1px solid var(--line); padding: .35em .55em; text-align: left; vertical-align: top; }
+th { background: var(--head); }
+tr:nth-child(even) td { background: #fafbfc; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+blockquote { color: var(--muted); border-left: 3px solid var(--line); margin-left: 0; padding-left: 1rem; }
+header#title-block-header { display: none; }
+
+/* Print / PDF */
+@page { size: Letter; margin: 0.65in 0.6in; @bottom-center { content: "Page " counter(page) " of " counter(pages); font-size: 9px; color: #5b6475; } }
+@media print {
+  html { font-size: 10.5px; }
+  body { max-width: none; margin: 0; padding: 0; }
+  h1, h2, h3 { break-after: avoid; }
+  tr, td, th { break-inside: avoid; }
+  .pagebreak { break-before: page; }
+  a { text-decoration: none; }
+}

@@ -1,0 +1,216 @@
+item,default (new device)
+Device Model,HomeRouter-PT-AC
+Custom Model Name,
+Device Type,30
+Power,1
+In Physical Shape,
+In Logical Shape,
+Ports > <port> > Access-group In,100
+Ports > <port> > Access-group Out,
+Ports > <port> > IPv6 Traffic Filter In,
+Ports > <port> > IPv6 Traffic Filter Out,
+Ports > <port> > Power,1
+Ports > <port> > Port Type,4
+Ports > <port> > ARP Timeout,14400000
+Ports > <port> > Bandwidth Auto Negotiate,autoNegotiate=true bandwidth=1000000
+Ports > <port> > Duplex Auto Negotiate,autoNegotiate=true isFullDuplex=false
+Ports > <port> > BIA,0030.A3ED.7701
+Ports > <port> > MAC Address,0030.A3ED.7701
+Ports > <port> > Link to ,
+Ports > <port> > Port Keepalive > Keepalive interval,10000
+Ports > <port> > LLDP Transmit,1
+Ports > <port> > LLDP Receive,1
+Ports > <port> > Port Up,0
+Ports > <port> > IP Address,0.0.0.0
+Ports > <port> > Subnet Mask,0.0.0.0
+Ports > <port> > IPv6 Enable,0
+Ports > <port> > Auto Config,0
+Ports > <port> > Link Local,::
+Ports > <port> > Ipv6 Addresses,
+Ports > <port> > Ipv6 Address,
+Ports > <port> > mtu,1500
+Ports > <port> > ip mtu,1500
+Ports > <port> > ipv6 mtu,0
+Ports > <port> > PPP Authentication,2
+Ports > <port> > DHCP client enable,1
+Ports > <port> > IP Unnumberred Port,
+Ports > <port> > IPv6 Unnumberred Port,
+Ports > <port> > PPPOE Enabled,1
+Ports > <port> > PPPOE Dial Pool Num List,
+Ports > <port> > PPPOE Group,
+Ports > <port> > dot1x enabled,0
+Ports > <port> > dot1x username,
+Ports > <port> > dot1x password,
+Ports > <port> > ND Suppressed RA,0
+Ports > <port> > ND IPv6 DNS Addresses,
+Ports > <port> > CDP Enabled,1
+Ports > <port> > NAT,2
+Ports > <port> > IPv6 NAT,0
+Ports > <port> > IKEv1 Enable,0
+Ports > <port> > IPv6 NAT Prefix,0.0.0.0/0-
+Ports > <port> > Hot Standby,
+Ports > <port> > Bandwidth Info,1000000
+Ports > <port> > Delay,10
+Ports > <port> > EIGRP Hello Interval,
+Ports > <port> > EIGRPV6 Hello Interval,
+Ports > <port> > RIP Split Horizon,1
+Ports > <port> > Eigrpv6 Summary Address,
+Ports > <port> > EIGRP Summary Addresses,
+Ports > <port> > Helper Address,
+Ports > <port> > Ip Inspect In,
+Ports > <port> > Ip Inspect Out,
+Ports > <port> > OSPF Port Autthentication,4
+Ports > <port> > OSPF Authentication Key,
+Ports > <port> > OSPF Authentication Key Type,0
+Ports > <port> > OSPF Authentication Key Chain,
+Ports > <port> > OSPF Cost,1
+Ports > <port> > OSPF Dead Interval,40
+Ports > <port> > OSPF Hello Interval,10
+Ports > <port> > OSPF Message Digest Key,
+Ports > <port> > RIPv6,
+Ports > <port> > Eigrpv6,
+Ports > <port> > OSPFv3,
+Ports > <port> > OSPF Priority,1
+Ports > <port> > Ospf Network Type,5
+Ports > <port> > Ips In,
+Ports > <port> > Ips Out,
+Ports > <port> > Zone Member,
+Ports > <port> > Keepalive,1
+Ports > <port> > IP Proxy-ARP,1
+Ports > <port> > Route cef,1
+Ports > <port> > Crypto Map,
+Ports > <port> > Priority Group,1
+Ports > <port> > Virtual Reassembly,0
+Ports > <port> > Default IP Address Pool,
+Ports > <port> > Default IPv6 Address Pool,
+Ports > <port> > IP Eigrp Authentication,
+Ports > <port> > SwitchPort,0
+Ports > <port> > Switchport Protected,0
+Ports > <port> > Wireless Links,
+Ports > <port> > PPP > Authentication,0
+Ports > <port> > PPP > PPP PAP Sent Username,
+Ports > <port> > PPP > PPP PAP Password,
+Ports > <port> > PPP > PPP CHAP Hostname,
+Ports > <port> > PPP > PPP CHAP Password,
+Ports > <port> > Dialer Pool Num,1
+Custom Variables > PT_MODEL,HomeRouter-PT-AC
+Custom Variables > PT_VERSION,1.0.0
+Physical Location,"Intercity,Home City,Corporate Office"
+Internet Connection,0
+Default Gateway,0.0.0.0
+DNS Server IP,0.0.0.0
+DHCP > DHCP Enable,1
+DHCP > Pools > linksysPool > IPs,"linksysPool
+192.168.0.0
+0.0.0.0
+255.255.255.0
+192.168.0.100
+192.168.0.149
+0.0.0.0
+0.0.0.0
+50"
+DHCP > Pools > linksysPool > Name,linksysPool
+DHCP > Pools > linksysPool > DNS Server,0.0.0.0
+DHCP > Pools > linksysPool > Default Gateway,0.0.0.0
+DHCP > Pools > linksysPool > Start IP address,192.168.0.100
+DHCP > Pools > linksysPool > Subnet mask,255.255.255.0
+DHCP > Pools > linksysPool > Max Users,50
+DHCP > Pools > linksysPool > TFTP Server,0.0.0.0
+DHCP > Pools > linksysPool > WLC Address,0.0.0.0
+DHCP > Pools > linksysPool > Domain Name,
+DHCP > Subscriber ID,0
+DHCP > DHCP Reservation,
+DHCP Server > DHCP Enable,1
+DHCP Server > Pools > linksysPool > IPs,"linksysPool
+192.168.0.0
+0.0.0.0
+255.255.255.0
+192.168.0.100
+192.168.0.149
+0.0.0.0
+0.0.0.0
+50"
+DHCP Server > Pools > linksysPool > Name,linksysPool
+DHCP Server > Pools > linksysPool > DNS Server,0.0.0.0
+DHCP Server > Pools > linksysPool > Default Gateway,0.0.0.0
+DHCP Server > Pools > linksysPool > Start IP address,192.168.0.100
+DHCP Server > Pools > linksysPool > Network Address,192.168.0.0
+DHCP Server > Pools > linksysPool > Subnet mask,255.255.255.0
+DHCP Server > Pools > linksysPool > Max Users,50
+DHCP Server > Pools > linksysPool > TFTP Server,0.0.0.0
+DHCP Server > Pools > linksysPool > WLC Address,0.0.0.0
+DHCP Server > Pools > linksysPool > Domain Name,
+DHCP Server > Subscriber ID,0
+DHCP Server > DHCP Reservation,
+NAT Entry,
+Password,admin
+Remote Management,0
+Internet Access Restricted,0
+Wireless 2.4G > SSID,Default
+Wireless 2.4G > Security Mode > Authen Type,0
+Wireless 2.4G > Security Mode > WEP Key,
+Wireless 2.4G > Security Mode > PassPhrase,
+Wireless 2.4G > Security Mode > Encryption Type,0
+Wireless 2.4G > Security Mode > RADIUS Server IP,
+Wireless 2.4G > Security Mode > RADIUS Shared Secret,
+Wireless 2.4G > SSID BroadCast,1
+Wireless 2.4G > Mac Filter Mode > Mode,0
+Wireless 2.4G > Mac Filter Mode > Access Restriction,0
+Wireless 2.4G > Mac Filter Mode > Mac Address List,Mac Address List
+Wireless 5G(1) > SSID,Default
+Wireless 5G(1) > Security Mode > Authen Type,0
+Wireless 5G(1) > Security Mode > WEP Key,
+Wireless 5G(1) > Security Mode > PassPhrase,
+Wireless 5G(1) > Security Mode > Encryption Type,0
+Wireless 5G(1) > Security Mode > RADIUS Server IP,
+Wireless 5G(1) > Security Mode > RADIUS Shared Secret,
+Wireless 5G(1) > SSID BroadCast,1
+Wireless 5G(1) > Mac Filter Mode > Mode,0
+Wireless 5G(1) > Mac Filter Mode > Access Restriction,0
+Wireless 5G(1) > Mac Filter Mode > Mac Address List,Mac Address List
+Wireless 5G(2) > SSID,Default
+Wireless 5G(2) > Security Mode > Authen Type,0
+Wireless 5G(2) > Security Mode > WEP Key,
+Wireless 5G(2) > Security Mode > PassPhrase,
+Wireless 5G(2) > Security Mode > Encryption Type,0
+Wireless 5G(2) > Security Mode > RADIUS Server IP,
+Wireless 5G(2) > Security Mode > RADIUS Shared Secret,
+Wireless 5G(2) > SSID BroadCast,1
+Wireless 5G(2) > Mac Filter Mode > Mode,0
+Wireless 5G(2) > Mac Filter Mode > Access Restriction,0
+Wireless 5G(2) > Mac Filter Mode > Mac Address List,Mac Address List
+Wireless Guest 2.4G > SSID,Default
+Wireless Guest 2.4G > Security Mode > Authen Type,0
+Wireless Guest 2.4G > Security Mode > WEP Key,
+Wireless Guest 2.4G > Security Mode > PassPhrase,
+Wireless Guest 2.4G > Security Mode > Encryption Type,0
+Wireless Guest 2.4G > Security Mode > RADIUS Server IP,
+Wireless Guest 2.4G > Security Mode > RADIUS Shared Secret,
+Wireless Guest 2.4G > SSID BroadCast,1
+Wireless Guest 2.4G > Mac Filter Mode > Mode,0
+Wireless Guest 2.4G > Mac Filter Mode > Access Restriction,0
+Wireless Guest 2.4G > Mac Filter Mode > Mac Address List,Mac Address List
+Wireless Guest 5G(1) > SSID,Default
+Wireless Guest 5G(1) > Security Mode > Authen Type,0
+Wireless Guest 5G(1) > Security Mode > WEP Key,
+Wireless Guest 5G(1) > Security Mode > PassPhrase,
+Wireless Guest 5G(1) > Security Mode > Encryption Type,0
+Wireless Guest 5G(1) > Security Mode > RADIUS Server IP,
+Wireless Guest 5G(1) > Security Mode > RADIUS Shared Secret,
+Wireless Guest 5G(1) > SSID BroadCast,1
+Wireless Guest 5G(1) > Mac Filter Mode > Mode,0
+Wireless Guest 5G(1) > Mac Filter Mode > Access Restriction,0
+Wireless Guest 5G(1) > Mac Filter Mode > Mac Address List,Mac Address List
+Wireless Guest 5G(2) > SSID,Default
+Wireless Guest 5G(2) > Security Mode > Authen Type,0
+Wireless Guest 5G(2) > Security Mode > WEP Key,
+Wireless Guest 5G(2) > Security Mode > PassPhrase,
+Wireless Guest 5G(2) > Security Mode > Encryption Type,0
+Wireless Guest 5G(2) > Security Mode > RADIUS Server IP,
+Wireless Guest 5G(2) > Security Mode > RADIUS Shared Secret,
+Wireless Guest 5G(2) > SSID BroadCast,1
+Wireless Guest 5G(2) > Mac Filter Mode > Mode,0
+Wireless Guest 5G(2) > Mac Filter Mode > Access Restriction,0
+Wireless Guest 5G(2) > Mac Filter Mode > Mac Address List,Mac Address List
+Beamforming,0
+WiFi Scheduling,1

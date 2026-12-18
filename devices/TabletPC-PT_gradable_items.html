@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>TabletPC-PT: gradable items (PT 9.2)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<h1 id="tabletpc-pt-gradable-items-pt-92">TabletPC-PT: gradable items
+(PT 9.2)</h1>
+<p>Built-in ports: <strong>Wireless0</strong> (Port Type 13, 802.11n 2.4
+GHz), <strong>3G/4G Cell1</strong> (Port Type 37),
+<strong>Bluetooth</strong> (Port Type 47). No Ethernet or RS 232 port,
+so no cabling items. Wireless security items and codes work as in the <a
+href="../PT92_Gradable_Items_Reference.html#wireless">reference's
+Wireless section</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+<th>Default</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Device Model</code></td>
+<td>Hardware model of the device</td>
+<td><code>TabletPC-PT</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Custom Model Name</code></td>
+<td>Custom model name set for the device</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Device Type</code></td>
+<td>Device category code (0 router, 1 switch, 16 multilayer switch,
+...)</td>
+<td><code>19</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Power</code></td>
+<td>Powered on (1) or off (0); on a port, 1 = not administratively shut
+down</td>
+<td><code>1</code></td>
+<td><code>0</code> ← dev setPower false; <code>1</code> ← dev setPower
+true</td>
+</tr>
+<tr>
+<td><code>In Physical Shape</code></td>
+<td>Physical-workspace shape the device sits in</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>In Logical Shape</code></td>
+<td>Logical-workspace shape the device sits in</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Access-group In</code></td>
+<td>IPv4 ACL applied inbound (ip access-group X in)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Access-group Out</code></td>
+<td>IPv4 ACL applied outbound (ip access-group X out)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; IPv6 Traffic Filter In</code></td>
+<td>IPv6 ACL applied inbound (ipv6 traffic-filter X in)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; IPv6 Traffic Filter Out</code></td>
+<td>IPv6 ACL applied outbound</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Power</code></td>
+<td>Powered on (1) or off (0); on a port, 1 = not administratively shut
+down</td>
+<td><code>1</code></td>
+<td><code>0</code> ← dev setPower false; <code>1</code> ← dev setPower
+true</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Port Type</code></td>
+<td>Port type code (3 = FastEthernet copper, 19 = RS-232, 44 = USB,
+...)</td>
+<td><code>13</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; ARP Timeout</code></td>
+<td>ARP cache timeout, in milliseconds (arp timeout, entered in
+seconds)</td>
+<td><code>14400000</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; BIA</code></td>
+<td>Burned-in MAC address</td>
+<td><code>0006.2AE5.8D49</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; MAC Address</code></td>
+<td>MAC address in use (mac-address overrides the BIA)</td>
+<td><code>0006.2AE5.8D49</code></td>
+<td><code>0000.1111.3333</code> ← port setMacAddress 0000.1111.3333</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Wireless Links</code></td>
+<td>Current wireless association</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Port Up</code></td>
+<td>Line protocol up (1) or down (0)</td>
+<td><code>1</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; IP Address</code></td>
+<td>IPv4 / IPv6 address</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.10</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1; <code>10.1.1.11</code> ← port setIpSubnetMask
+10.1.1.11/24</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Subnet Mask</code></td>
+<td>IPv4 subnet mask</td>
+<td><code>0.0.0.0</code></td>
+<td><code>255.255.255.0</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; IPv6 Enable</code></td>
+<td>An IPv6 address is configured / IPv6 on (1)</td>
+<td><code>0</code></td>
+<td><code>1</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Auto Config</code></td>
+<td>IPv6 set to Automatic (SLAAC) (1)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Link Local</code></td>
+<td>IPv6 link-local address</td>
+<td><code>FE80::206:2AFF:FEE5:8D49</code></td>
+<td><code>FE80::5</code> ← port setIpv6LinkLocal FE80::5</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Ipv6 Addresses</code></td>
+<td>List of IPv6 address (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Ipv6 Address</code></td>
+<td>List of IPv6 address (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; mtu</code></td>
+<td>Interface MTU (mtu)</td>
+<td><code>1500</code></td>
+<td><code>1400</code> ← port setMtu 1400</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; ip mtu</code></td>
+<td>IP MTU (ip mtu)</td>
+<td><code>1500</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; ipv6 mtu</code></td>
+<td>IPv6 MTU (ipv6 mtu), 0 = not set</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; PPP Authentication</code></td>
+<td>Legacy PPP authentication field (stays 2; use PPP &gt;
+Authentication)</td>
+<td><code>2</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; DHCP client enable</code></td>
+<td>IP Configuration set to DHCP (1) or Static (0)</td>
+<td><code>1</code></td>
+<td><code>1</code> ← dev setDhcpFlag true (DHCP mode); <code>0</code> ←
+dev setDhcpFlag false (static mode)</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; IP Unnumberred Port</code></td>
+<td>Interface borrowed by ip unnumbered</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; IPv6 Unnumberred Port</code></td>
+<td>Interface borrowed by ipv6 unnumbered</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; ND Suppressed RA</code></td>
+<td>ipv6 nd ra suppress (1 = RAs suppressed)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; ND IPv6 DNS Addresses</code></td>
+<td>List of RA DNS server (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Cellular Provider Name</code></td>
+<td>Cell provider (3G/4G Cell1)</td>
+<td><code>ptcellular</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Custom Variables &gt; PT_MODEL</code></td>
+<td>Custom variable: model name</td>
+<td><code>TabletPC-PT</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Custom Variables &gt; PT_VERSION</code></td>
+<td>Custom variable: model version</td>
+<td><code>1.0.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Physical Location</code></td>
+<td>Location path in the physical workspace (city, building, closet,
+rack)</td>
+<td><code>Intercity,Home City,Corporate Office</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Default Gateway</code></td>
+<td>IPv4 default gateway (IP Configuration &gt; Gateway). NOTE:
+ipv6config with a gateway also writes the IPv6 gateway here</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.1</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1; <code>10.1.1.254</code> ← dev setDefaultGateway 10.1.1.254;
+<code>0.0.0.0</code> ← cmd ipv6config 2001:db8:1::10/64;
+<code>2001:DB8:1::1</code> ← cmd ipv6config 2001:db8:1::10/64
+2001:db8:1::1 (with gateway)</td>
+</tr>
+<tr>
+<td><code>DNS Server</code></td>
+<td>IPv4 DNS server (IP Configuration &gt; DNS Server)</td>
+<td><code>0.0.0.0</code></td>
+<td><code>8.8.8.8</code> ← DNS client server 8.8.8.8</td>
+</tr>
+<tr>
+<td><code>Default Gateway IPv6</code></td>
+<td>IPv6 default gateway</td>
+<td><code>0.0.0.0</code></td>
+<td><code>2001:DB8:1::1</code> ← cmd ipv6config 2001:db8:1::10/64
+2001:db8:1::1 (with gateway)</td>
+</tr>
+<tr>
+<td><code>DNS Server IPv6</code></td>
+<td>IPv6 DNS server</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Wireless &gt; SSID</code></td>
+<td>SSID the tablet joins</td>
+<td><code>Default</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; Authen Type</code></td>
+<td>Authentication code (see the reference's Wireless section: 0
+Disabled … 5 WPA2 Enterprise)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; WEP Key</code></td>
+<td>WEP key</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; PassPhrase</code></td>
+<td>WPA/WPA2 Personal passphrase</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; Encryption Type</code></td>
+<td>Encryption code (0 none, 1 WEP-64, 2 WEP-128, 3 TKIP, 4 AES)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; User Id</code></td>
+<td>WPA/WPA2 Enterprise user ID</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; Password</code></td>
+<td>WPA/WPA2 Enterprise password</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ACL</code></td>
+<td>List of access list (name or number) (empty when none
+configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ACLV6</code></td>
+<td>List of IPv6 access list (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ISATAPCLIENT &gt; ISATAPCLIENTENABLED</code></td>
+<td>ISATAP tunnel client on (1)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ISATAPCLIENT &gt; ISATAPROUTER</code></td>
+<td>ISATAP router address</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Email Client &gt; Email User &gt; Name</code></td>
+<td>Name</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Email Client &gt; Email User &gt; Email</code></td>
+<td>Email client address</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Email Client &gt; Email User &gt; Incoming Mail Server</code></td>
+<td>Email client POP3 server</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Email Client &gt; Email User &gt; Outgoing Mail Server</code></td>
+<td>Email client SMTP server</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Email Client &gt; Email User &gt; User Name</code></td>
+<td>User name</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Email Client &gt; Email User &gt; User Password</code></td>
+<td>Password</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Algorithm Settings &gt; TCP &gt; Maximum Number of Connections</code></td>
+<td>Max TCP connections</td>
+<td><code>100</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Algorithm Settings &gt; TCP &gt; Maximum Number of Open Sessions</code></td>
+<td>Max open TCP sessions</td>
+<td><code>1000</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Files &gt; C Directory &gt; sampleFile.txt</code></td>
+<td></td>
+<td><code>c:/sampleFile.txt</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Files &gt; Desktop &gt; HomeRouter-PT-AC_v1.04.16_fw,0.bin</code></td>
+<td></td>
+<td><code>Desktop:/HomeRouter-PT-AC_v1.04.16_fw,0.bin</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Files &gt; Desktop &gt; HomeRouter-PT-AC_v2.0_10.1.17_fw,0.bin</code></td>
+<td></td>
+<td><code>Desktop:/HomeRouter-PT-AC_v2.0_10.1.17_fw,0.bin</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Files &gt; Desktop &gt; WRT300N-v1.03.6_fw,0.bin</code></td>
+<td></td>
+<td><code>Desktop:/WRT300N-v1.03.6_fw,0.bin</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Files &gt; Desktop &gt; WRT300N-v1.1_1.51.2_fw,0.bin</code></td>
+<td></td>
+<td><code>Desktop:/WRT300N-v1.1_1.51.2_fw,0.bin</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Bluetooth &gt; Transmit Range</code></td>
+<td>Bluetooth range, metres</td>
+<td><code>10</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Bluetooth &gt; Discoverable</code></td>
+<td>Bluetooth discoverable (1)</td>
+<td><code>1</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Bluetooth &gt; Paired Devices</code></td>
+<td>Paired Bluetooth devices</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Bluetooth &gt; Beacon Broadcasting</code></td>
+<td>Bluetooth beacon on (1)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Bluetooth &gt; Beacon Frequency</code></td>
+<td>Beacon interval</td>
+<td><code>10</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Bluetooth &gt; Beacon UUID</code></td>
+<td>Beacon UUID</td>
+<td><code>{2f9ca4b5-83e5-4c1c-9241-7de9e4cc9187}</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Bluetooth &gt; Beacon Data</code></td>
+<td>Beacon data</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PTP &gt; Mode</code></td>
+<td>PTP clock mode (ordinary; becomes e2etransparent when the device is
+powered off)</td>
+<td><code>ordinary</code></td>
+<td><code>e2etransparent</code> ← dev setPower false</td>
+</tr>
+<tr>
+<td><code>PTP &gt; Priority1</code></td>
+<td>PTP priority1</td>
+<td><code>128</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PTP &gt; Priority2</code></td>
+<td>PTP priority2</td>
+<td><code>128</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PTP &gt; Port Data &gt; Wireless0</code></td>
+<td></td>
+<td>``</td>
+<td></td>
+</tr>
+<tr>
+<td><code>PTP &gt; Port Data &gt; 3G/4G Cell1</code></td>
+<td></td>
+<td>``</td>
+<td></td>
+</tr>
+<tr>
+<td><code>PTP &gt; Port Data &gt; Bluetooth</code></td>
+<td>(meaning inferred from the item name)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; Serive</code></td>
+<td>NTP service on (1) (PT spelling; Server's Services &gt; NTP
+On/Off)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; Authentication</code></td>
+<td>NTP authentication enabled (1)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; Key</code></td>
+<td>NTP key number</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; Password</code></td>
+<td>NTP key password</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; NTP Authenticate</code></td>
+<td>ntp authenticate (1 on)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; Update Calendar</code></td>
+<td>ntp update-calendar (1 on)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; Authentication Keys</code></td>
+<td>List of NTP key (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; Trusted Keys</code></td>
+<td>ntp trusted-key</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; NTP Server Information</code></td>
+<td>NTP server</td>
+<td><code>(empty)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NTP &gt; Master</code></td>
+<td>NTP server is a time source (1 on a powered-on Server)</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

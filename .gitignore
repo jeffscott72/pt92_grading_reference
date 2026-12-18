@@ -1,0 +1,13 @@
+# Never commit Packet Tracer activity or network files (Cisco material, answer keys, student work)
+*.pka
+*.pkt
+*.pkz
+
+# Instructor documents and grading output
+*.docx
+grades*.csv
+grades_feedback/
+passwords.txt
+
+# macOS
+.DS_Store

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Building Custom Packet Tracer 9.2 Labs That Grade
+Correctly</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<h1
+id="building-custom-packet-tracer-92-labs-that-grade-correctly">Building
+Custom Packet Tracer 9.2 Labs That Grade Correctly</h1>
+<p>A practical guide for instructors who write their own graded Packet
+Tracer activities (<code>.pka</code> files) with the Activity
+Wizard.</p>
+<p>Everything here was tested in <strong>Packet Tracer 9.2</strong>
+(December 2026): by configuring devices, saving, reopening, and reading
+the score, and by completing 12 Cisco NetAcad CCNA v8.0 activities end
+to end. Where something wasn't tested, it says so. The companion file,
+<strong><a
+href="PT92_Gradable_Items_Reference.html">PT92_Gradable_Items_Reference.md</a></strong>,
+lists what each item means and the codes Packet Tracer uses for its
+values.</p>
+<hr />
+<h2 id="1-how-packet-tracer-grades-an-activity">1. How Packet Tracer
+grades an activity</h2>
+<ul>
+<li><strong>The answer network is the key.</strong> In the Activity
+Wizard you build the finished network, then tick the <strong>assessment
+items</strong> you want graded in its tree. Each ticked item stores the
+answer network's value as the expected value.</li>
+<li><strong>Every device is a tree of items.</strong> For example,
+<code>Ports &gt; GigabitEthernet0/0/1 &gt; IP Address</code> or
+<code>VTY Lines &gt; 0 &gt; Transport Input</code>. Many values are
+<strong>numeric codes</strong>, not words: a trunk port shows
+<code>Port Mode = 0</code>, and SSH-only VTY lines show
+<code>Transport Input = 2</code>. Check Results shows these numbers, so
+keep the reference handy.</li>
+<li><strong>Two percentages.</strong> <em>Items</em> percentage = items
+correct ÷ items ticked. <em>Points</em> percentage weights each item by
+the points you give it. A troubleshooting lab can differ noticeably
+between the two (one CCNA1 starter showed 9.1% of items but 6.25% of
+points).</li>
+<li><strong>Connectivity tests</strong> (Activity Wizard &gt;
+Connectivity Tests) are graded too. Their expected value is simply
+pass.</li>
+<li><strong>Devices are matched by the device, not its label.</strong>
+Renaming a device the student added (display name or hostname) did not
+lower the score in testing. Grade <code>Host Name</code> explicitly if
+the name matters.</li>
+<li><strong>Items only exist when something creates them.</strong> A
+port-security, EtherChannel, HSRP, ACL or cable item appears in the tree
+only once it's configured or connected. If the student never configures
+it, the item is simply wrong (missing).</li>
+</ul>
+<h2 id="2-choosing-what-to-grade">2. Choosing what to grade</h2>
+<p>These were confirmed in complete labs that scored 100 when done
+correctly:</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Examples of items that worked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Addressing</td>
+<td>interface IPv4/IPv6 addresses and prefixes, link-local, SVIs,
+PC/server IP, mask, gateway, DNS, DHCP client on/off</td>
+</tr>
+<tr>
+<td>Device security</td>
+<td>hostname, <code>enable secret</code>, local users
+(<code>username … secret</code>), console and VTY passwords,
+<code>login local</code>, <code>transport input ssh</code>,
+exec-timeout, <code>service password-encryption</code>,
+<code>security passwords min-length</code>,
+<code>login block-for</code>, RSA modulus, SSH version, MOTD banner</td>
+</tr>
+<tr>
+<td>Switching</td>
+<td>trunk mode, native VLAN, DTP mode, port shutdown, EtherChannel group
+and mode (LACP/PAgP/on), port security (enabled, maximum, violation,
+sticky), STP VLAN priority</td>
+</tr>
+<tr>
+<td>Routing and services</td>
+<td>HSRP (virtual IP, priority, preempt), default gateway on switches,
+DHCPv4 pools and exclusions, Layer 3 EtherChannel with an IP
+address</td>
+</tr>
+<tr>
+<td>Cabling and Physical Mode</td>
+<td>which cable type joins which ports, device power, where a device
+sits (rack, table, not the shelf)</td>
+</tr>
+<tr>
+<td>Wireless</td>
+<td>WLC WLAN enabled and security mode, laptop WPA2-Enterprise user ID,
+home router WAN DHCP and LAN DHCP DNS, host DHCP client</td>
+</tr>
+</tbody>
+</table>
+<p>Other items, such as router-on-a-stick subinterfaces, static routes,
+OSPF, ACLs and NAT, are decoded in the reference but weren't tested in a
+complete lab.</p>
+<p><strong>Passwords and secrets grade by hash, and that works.</strong>
+Packet Tracer uses a fixed salt (<code>$1$mERr$…</code>), so a student
+who types the right password produces exactly the expected hash.
+Students choosing their own password won't match, so give them the
+password.</p>
+<p><strong>Tips:</strong></p>
+<ul>
+<li>Untick items you don't care about. Every ticked item counts equally
+in the items percentage, and a lab that ticks 20 shut-down switch ports
+for one instruction lets that instruction dominate the grade. Points can
+rebalance it.</li>
+<li>Prefer the item that proves the skill over the one that merely
+changed. For a fiber link, grade the cable <code>Type</code> or the
+port's <code>Port Type</code> (5 or 6), not speed and duplex: those
+items disappear from fiber ports.</li>
+<li>A <strong>blank expected value</strong> acted as "anything is
+acceptable" in the case tested: a MOTD banner with a blank expected
+value accepted any text. For <code>Physical Location</code>, blank meant
+"anywhere except the Inventory Shelf".</li>
+</ul>
+<h2 id="3-traps-ways-a-correct-student-can-still-lose-points">3. Traps:
+ways a correct student can still lose points</h2>
+<p>Check your lab against this list. Each item was seen in testing.</p>
+<table>
+<thead>
+<tr>
+<th>Trap</th>
+<th>What happens</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Items that need traffic</strong></td>
+<td>Port-security <strong>sticky MACs</strong> are only learned when the
+PC sends traffic. A correctly configured file with no pings scored
+94.4.</td>
+<td>Tell students to ping, or untick the sticky MAC items and grade
+<code>Sticky Enabled</code> instead.</td>
+</tr>
+<tr>
+<td><strong>PC <code>ipv6config</code> overwrites the IPv4
+gateway</strong></td>
+<td><code>ipv6config &lt;addr&gt;/&lt;len&gt; &lt;gateway&gt;</code>
+writes the IPv6 gateway into the <strong>IPv4</strong>
+<code>Default Gateway</code> item as well.</td>
+<td>Have students set IPv6 first and IPv4 (<code>ipconfig</code>) last,
+or set both in the IP Configuration window.</td>
+</tr>
+<tr>
+<td><strong>PC link-local addresses</strong></td>
+<td>A PC's link-local address can't be set from the Command Prompt.</td>
+<td>Students must use Desktop &gt; IP Configuration. Say so in the
+instructions.</td>
+</tr>
+<tr>
+<td><strong>Wireless profiles override the Config tab</strong></td>
+<td>On a laptop, a change made only on the Config tab's wireless
+settings reverted after save and reopen, because the laptop's saved
+<strong>PC Wireless profile</strong> was applied again. The same change
+made in the profile stuck.</td>
+<td>Tell students to fix wireless settings in Desktop &gt; PC Wireless
+&gt; Profiles. When editing a profile they must retype the password,
+which isn't shown.</td>
+</tr>
+<tr>
+<td><strong>Devices on the Inventory Shelf</strong></td>
+<td>In Physical Mode, a device still on the shelf can't be powered on or
+cabled.</td>
+<td>Make "move it to the rack/table" an explicit step.</td>
+</tr>
+<tr>
+<td><strong>Straight-through vs. crossover</strong></td>
+<td>Both bring Gigabit links up (auto-MDIX), so connectivity can't tell
+them apart. Only the cable <code>Type</code> item can.</td>
+<td>Grade <code>Type</code> if the cable choice matters; otherwise
+untick it.</td>
+</tr>
+<tr>
+<td><strong>Port Up on the router end</strong></td>
+<td>A router port shows up whenever it's <code>no shutdown</code>, even
+with the wrong cable.</td>
+<td>Grade the far end, the cable <code>Type</code>, or a connectivity
+test.</td>
+</tr>
+<tr>
+<td><strong>Startup Config</strong></td>
+<td>This item is the <strong>number of lines</strong> in the saved
+startup-config, not yes/no. Only
+<code>copy running-config startup-config</code> set it;
+<code>write memory</code> did not. It isn't graded as an exact count: 91
+lines passed against an expected 93.</td>
+<td>Tell students to use
+<code>copy running-config startup-config</code>.</td>
+</tr>
+<tr>
+<td><strong>Names in Check Results differ a little</strong></td>
+<td>Check Results labels can differ from the Activity Wizard tree (for
+example <code>DNS Server IP</code> vs <code>DNS Server</code>,
+<code>Pool linksysPool</code> vs <code>linksysPool</code>).</td>
+<td>Nothing to fix. Just don't be surprised.</td>
+</tr>
+<tr>
+<td><strong>Score lags after a change</strong></td>
+<td>Right after a change, the score can briefly still reflect the old
+value.</td>
+<td>Students should fast-forward time once before checking.</td>
+</tr>
+<tr>
+<td><strong>IOS-XE syntax varies by model</strong></td>
+<td>The C9200L accepts only <code>ip domain name</code> and
+<code>no ip domain lookup</code> (no hyphen).</td>
+<td>Use commands every model in your lab accepts.</td>
+</tr>
+<tr>
+<td><strong>IOS-XE day-0 dialog</strong></td>
+<td>IR1101, IR8340 and IE-9320 boot into a setup dialog that requires a
+strong enable secret.</td>
+<td>Pre-configure them in the initial network, or warn students.</td>
+</tr>
+<tr>
+<td><strong>PC DHCP from the command line</strong></td>
+<td><code>ipconfig /dhcp</code> isn't a PT command.
+<code>ipconfig /renew</code> works once DHCP is selected.</td>
+<td>Point students to IP Configuration &gt; DHCP.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-author-locks-and-their-side-effects">4. Author locks and their
+side effects</h2>
+<p>The Activity Wizard can lock interface features. Two had effects
+worth knowing:</p>
+<ul>
+<li><strong>Locking Fast Forward Time.</strong> Pressing Fast Forward
+shows a "locked by author's design" message box. Students can live with
+that, but <strong>any automated grader that fast-forwards will stall on
+that dialog</strong> until someone clicks OK. If your department grades
+with a script, avoid this lock or tell whoever runs the grader.</li>
+<li><strong>Locking Configure</strong> (clicking the device shows
+"Configure is locked" instead of opening it). Students must configure
+through another device, for example the router's web page from an admin
+PC. Make sure that PC is actually cabled and addressed. In one Cisco lab
+it isn't cabled in the starter, so students have to connect it
+first.</li>
+<li>A <strong>WLC-3504</strong> is configured only through its web page,
+and only over <strong>https</strong>
+(<code>https://&lt;management IP&gt;</code>). <code>http://</code>
+doesn't load. Put the full https address in the instructions.</li>
+</ul>
+<h2 id="5-starter-files-and-student-identity">5. Starter files and
+student identity</h2>
+<ul>
+<li>Activities open with a <strong>User Profile</strong> box whose name
+defaults to <strong>Guest</strong>. Require students to replace Guest
+with their name: an unchanged Guest profile is the simplest sign that a
+file was submitted untouched, and graders use it to catch that.</li>
+<li>A fresh starter should score <strong>0%</strong>. If yours doesn't,
+some ticked items are already correct in the initial network. That's
+normal for troubleshooting labs, where the starter is partly right, but
+decide whether you want students to get that credit.</li>
+<li>Password-protect the activity (Activity Wizard &gt; password) and
+keep a record of it: anyone grading the files later needs it.</li>
+</ul>
+<h2 id="6-test-your-lab-before-you-release-it">6. Test your lab before
+you release it</h2>
+<ol type="1">
+<li><strong>Complete it yourself</strong> exactly as a student would:
+CLI and GUI, not shortcuts. Include every ping the lab asks for.</li>
+<li><strong>Save, close, reopen.</strong> Some settings that looked
+correct before saving did not survive reopening (see the wireless
+profile trap).</li>
+<li>Open <strong>Check Results</strong> after fast-forwarding once. You
+should see <strong>100%</strong>.</li>
+<li><strong>Make one realistic mistake</strong> (wrong VLAN, wrong
+cable, a skipped <code>copy run start</code>) and confirm the score
+drops on the item you expect.</li>
+<li><strong>Open the untouched starter</strong> and confirm it scores 0%
+(or the starting credit you intend).</li>
+<li>If you grade with a script, run it on your completed file and the
+starter before handing the lab out.</li>
+</ol>
+<h2 id="7-using-the-reference">7. Using the reference</h2>
+<p><a
+href="PT92_Gradable_Items_Reference.html">PT92_Gradable_Items_Reference.md</a>
+has:</p>
+<ul>
+<li>what the common codes mean (switch port modes, channel modes, port
+security, VTY settings, wireless security, cable types, port
+types);</li>
+<li>notes on hosts, servers, wireless and Physical Mode;</li>
+<li>links to a per-device file for each of 27 routers and switches plus
+PC, Laptop, Server, TabletPC, WLC-3504 and the home wireless router,
+listing every gradable item, its default, and the commands that change
+it.</li>
+</ul>
+</body>
+</html>

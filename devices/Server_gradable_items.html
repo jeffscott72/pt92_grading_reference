@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Server (Server-PT): every gradable item (Packet Tracer
+9.2)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<h1 id="server-server-pt-every-gradable-item-packet-tracer-92">Server
+(Server-PT): every gradable item (Packet Tracer 9.2)</h1>
+<p>145 distinct gradable items. <code>&lt;port&gt;</code>,
+<code>&lt;user&gt;</code>, <code>&lt;pool&gt;</code>,
+<code>&lt;name&gt;</code> and <code>&lt;file&gt;</code> stand for one
+entry of a list. <strong>Set by</strong> names the IPC call or Command
+Prompt command that changed the item in testing (desktop GUI fields map
+to the same items: IP Configuration, Services tabs, Config tab).</p>
+<p>Notes:</p>
+<ul>
+<li><code>ipv6config &lt;address&gt;/&lt;len&gt; &lt;gateway&gt;</code>
+writes the IPv6 gateway into BOTH <code>Default Gateway IPv6</code> and
+<code>Default Gateway</code>. A check on the IPv4 gateway can fail after
+a student sets an IPv6 gateway in the Command Prompt.</li>
+<li>Powering the device off sets every port's <code>Power</code> to 0
+and changes <code>PTP &gt; Mode</code> to <code>e2etransparent</code>;
+on the Server it also sets <code>NTP &gt; Serive</code> and
+<code>NTP &gt; Master</code> to 0.</li>
+<li>Changing a DHCP pool's start IP recalculates <code>Max Users</code>
+(and the end IP inside <code>IPs</code>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it represents</th>
+<th>Default</th>
+<th>Values seen</th>
+<th>Set by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device Model</td>
+<td>Hardware model of the device</td>
+<td><code>Server-PT</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Custom Model Name</td>
+<td>Custom model name set for the device</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Device Type</td>
+<td>Device category code (0 router, 1 switch, 16 multilayer switch,
+...)</td>
+<td><code>9</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Powered on (1) or off (0); on a port, 1 = not administratively shut
+down</td>
+<td><code>1</code></td>
+<td><code>0</code> ← dev setPower false; <code>1</code> ← dev setPower
+true</td>
+<td>dev setPower false; dev setPower true</td>
+</tr>
+<tr>
+<td>In Physical Shape</td>
+<td>Physical-workspace shape the device sits in</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>In Logical Shape</td>
+<td>Logical-workspace shape the device sits in</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Access-group In</td>
+<td>IPv4 ACL applied inbound (ip access-group X in)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Access-group Out</td>
+<td>IPv4 ACL applied outbound (ip access-group X out)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IPv6 Traffic Filter In</td>
+<td>IPv6 ACL applied inbound (ipv6 traffic-filter X in)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IPv6 Traffic Filter Out</td>
+<td>IPv6 ACL applied outbound</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Power</td>
+<td>Powered on (1) or off (0); on a port, 1 = not administratively shut
+down</td>
+<td><code>1</code></td>
+<td><code>0</code> ← dev setPower false; <code>1</code> ← dev setPower
+true</td>
+<td>port setPower false; port setPower true; dev setPower false</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Port Type</td>
+<td>Port type code (3 = FastEthernet copper, 19 = RS-232, 44 = USB,
+...)</td>
+<td><code>3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ARP Timeout</td>
+<td>ARP cache timeout, in milliseconds (arp timeout, entered in
+seconds)</td>
+<td><code>14400000</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Bandwidth Auto Negotiate</td>
+<td>Speed setting: autoNegotiate=true/false and bandwidth in kbps (speed
+/ bandwidth)</td>
+<td><code>autoNegotiate=true bandwidth=100000</code></td>
+<td><code>autoNegotiate=true bandwidth=10000</code> ← port setBandwidth
+10000</td>
+<td>port setBandwidth 10000</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Duplex Auto Negotiate</td>
+<td>Duplex setting: autoNegotiate=true/false and isFullDuplex=true/false
+(duplex)</td>
+<td><code>autoNegotiate=true isFullDuplex=false</code></td>
+<td><code>autoNegotiate=true isFullDuplex=true</code> ← port
+setFullDuplex true</td>
+<td>port setFullDuplex true</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; BIA</td>
+<td>Burned-in MAC address</td>
+<td><code>00D0.D313.63B5</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; MAC Address</td>
+<td>MAC address in use (mac-address overrides the BIA)</td>
+<td><code>00D0.D313.63B5</code></td>
+<td><code>0000.1111.3333</code> ← port setMacAddress 0000.1111.3333</td>
+<td>port setMacAddress 0000.1111.3333</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Link to</td>
+<td>Device/port this port is cabled to</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Port Up</td>
+<td>Line protocol up (1) or down (0)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IP Address</td>
+<td>IPv4 / IPv6 address</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.10</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1; <code>10.1.1.11</code> ← port setIpSubnetMask
+10.1.1.11/24</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; port setIpSubnetMask
+10.1.1.11/24</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Subnet Mask</td>
+<td>IPv4 subnet mask</td>
+<td><code>0.0.0.0</code></td>
+<td><code>255.255.255.0</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IPv6 Enable</td>
+<td>An IPv6 address is configured / IPv6 on (1)</td>
+<td><code>0</code></td>
+<td><code>1</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Auto Config</td>
+<td>IPv6 set to Automatic (SLAAC) (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Link Local</td>
+<td>IPv6 link-local address</td>
+<td><code>FE80::2D0:D3FF:FE13:63B5</code></td>
+<td><code>FE80::5</code> ← port setIpv6LinkLocal FE80::5</td>
+<td>port setIpv6LinkLocal FE80::5</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Addresses</td>
+<td>List of IPv6 address (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Address</td>
+<td>List of IPv6 address (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; mtu</td>
+<td>Interface MTU (mtu)</td>
+<td><code>1500</code></td>
+<td><code>1400</code> ← port setMtu 1400</td>
+<td>port setMtu 1400</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ip mtu</td>
+<td>IP MTU (ip mtu)</td>
+<td><code>1500</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ipv6 mtu</td>
+<td>IPv6 MTU (ipv6 mtu), 0 = not set</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; PPP Authentication</td>
+<td>Legacy PPP authentication field (stays 2; use PPP &gt;
+Authentication)</td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; DHCP client enable</td>
+<td>IP Configuration set to DHCP (1) or Static (0)</td>
+<td><code>0</code></td>
+<td><code>1</code> ← dev setDhcpFlag true (DHCP mode); <code>0</code> ←
+dev setDhcpFlag false (static mode)</td>
+<td>dev setDhcpFlag true (DHCP mode); dev setDhcpFlag false (static
+mode)</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IP Unnumberred Port</td>
+<td>Interface borrowed by ip unnumbered</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IPv6 Unnumberred Port</td>
+<td>Interface borrowed by ipv6 unnumbered</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; PPPOE Enabled</td>
+<td>PPPoE server enabled on the interface (pppoe enable group X)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; PPPOE Dial Pool Num List</td>
+<td>PPPoE client dial-pool numbers</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; PPPOE Group</td>
+<td>BBA group used by pppoe enable</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; dot1x enabled</td>
+<td>802.1X supplicant on a router port</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; dot1x username</td>
+<td>802.1X username</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; dot1x password</td>
+<td>802.1X password</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ND Suppressed RA</td>
+<td>ipv6 nd ra suppress (1 = RAs suppressed)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ND IPv6 DNS Addresses</td>
+<td>List of RA DNS server (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Custom Variables &gt; PT_MODEL</td>
+<td>Custom variable: model name</td>
+<td><code>Server-PT</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Custom Variables &gt; PT_VERSION</td>
+<td>Custom variable: model version</td>
+<td><code>1.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Physical Location</td>
+<td>Location path in the physical workspace (city, building, closet,
+rack)</td>
+<td><code>Intercity,Home City,Corporate Office,Main Wiring C</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Default Gateway</td>
+<td>IPv4 default gateway (IP Configuration &gt; Gateway). NOTE:
+ipv6config with a gateway also writes the IPv6 gateway here</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.1</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1; <code>10.1.1.254</code> ← dev setDefaultGateway 10.1.1.254;
+<code>0.0.0.0</code> ← cmd ipv6config 2001:db8:1::10/64;
+<code>2001:DB8:1::1</code> ← cmd ipv6config 2001:db8:1::10/64
+2001:db8:1::1 (with gateway)</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; dev setDefaultGateway
+10.1.1.254; cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>DNS Server</td>
+<td>IPv4 DNS server (IP Configuration &gt; DNS Server)</td>
+<td><code>0.0.0.0</code></td>
+<td><code>8.8.8.8</code> ← DNS client server 8.8.8.8</td>
+<td>DNS client server 8.8.8.8</td>
+</tr>
+<tr>
+<td>Default Gateway IPv6</td>
+<td>IPv6 default gateway</td>
+<td><code>0.0.0.0</code></td>
+<td><code>2001:DB8:1::1</code> ← cmd ipv6config 2001:db8:1::10/64
+2001:db8:1::1 (with gateway)</td>
+<td>cmd ipv6config 2001:db8:1::10/64 2001:db8:1::1 (with gateway)</td>
+</tr>
+<tr>
+<td>DNS Server IPv6</td>
+<td>IPv6 DNS server</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ACL</td>
+<td>List of access list (name or number) (empty when none
+configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ACLV6</td>
+<td>List of IPv6 access list (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ISATAPCLIENT &gt; ISATAPCLIENTENABLED</td>
+<td>ISATAP tunnel client on (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ISATAPCLIENT &gt; ISATAPROUTER</td>
+<td>ISATAP router address</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>TFTP &gt; TFTP Enable</td>
+<td>TFTP service on (1)</td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>TFTP &gt; ServerFiles &gt; <file></td>
+<td>File stored on the server's service (value = path)</td>
+<td><code>tftp:/asa842-k8.bin</code>,
+<code>tftp:/asa923-k8.bin</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Algorithm Settings &gt; TCP &gt; Maximum Number of Connections</td>
+<td>Max TCP connections</td>
+<td><code>100</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Algorithm Settings &gt; TCP &gt; Maximum Number of Open
+Sessions</td>
+<td>Max open TCP sessions</td>
+<td><code>1000</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Files &gt; <folder> &gt; <file></td>
+<td>File on the device's file system (value = path)</td>
+<td><code>c:/sampleFile.txt</code>,
+<code>Desktop:/HomeRouter-PT-AC_v1.04.16_fw,0.bin</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Mode</td>
+<td>PTP clock mode (ordinary; becomes e2etransparent when the device is
+powered off)</td>
+<td><code>ordinary</code></td>
+<td><code>e2etransparent</code> ← dev setPower false</td>
+<td>dev setPower false</td>
+</tr>
+<tr>
+<td>PTP &gt; Priority1</td>
+<td>PTP priority1</td>
+<td><code>128</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Priority2</td>
+<td>PTP priority2</td>
+<td><code>128</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; State</td>
+<td>PTP port state</td>
+<td><code>FAULTY</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Announce Interval</td>
+<td>PTP announce interval</td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Announce Timeout</td>
+<td>PTP announce timeout</td>
+<td><code>3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Delay Request Interval</td>
+<td>PTP delay-request interval</td>
+<td><code>5</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Sync Interval</td>
+<td>PTP sync interval</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Sync Fault Limit</td>
+<td>PTP sync fault limit</td>
+<td><code>500000000</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Serive</td>
+<td>NTP service on (1) (PT spelling; Server's Services &gt; NTP
+On/Off)</td>
+<td><code>1</code></td>
+<td><code>0</code> ← dev setPower false; <code>1</code> ← dev setPower
+true</td>
+<td>dev setPower false; dev setPower true</td>
+</tr>
+<tr>
+<td>NTP &gt; Authentication</td>
+<td>NTP authentication enabled (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Key</td>
+<td>NTP key number</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Password</td>
+<td>NTP key password</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; NTP Authenticate</td>
+<td>ntp authenticate (1 on)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Update Calendar</td>
+<td>ntp update-calendar (1 on)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Authentication Keys</td>
+<td>List of NTP key (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Trusted Keys</td>
+<td>ntp trusted-key</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; NTP Server Information</td>
+<td>NTP server</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Master</td>
+<td>NTP server is a time source (1 on a powered-on Server)</td>
+<td><code>1</code></td>
+<td><code>0</code> ← dev setPower false; <code>1</code> ← dev setPower
+true</td>
+<td>dev setPower false; dev setPower true</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; DHCP Enable</td>
+<td>DHCP service on (1) for the server / for that interface</td>
+<td><code>0</code></td>
+<td><code>1</code> ← DHCP on FastEthernet0</td>
+<td>DHCP on FastEthernet0</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; IPs</td>
+<td>Pool as one text block: name, network, default router, mask, start
+IP, end IP, DNS, WLC, max users</td>
+<td><code>serverPool ⏎ 0.0.0.0 ⏎ 0.0.0.0 ⏎ 0.0.0.0 ⏎ 0.0.0.0</code></td>
+<td></td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; DHCP pool default
+router; DHCP pool DNS</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; Name</td>
+<td>Name</td>
+<td><code>serverPool</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; DNS
+Server</td>
+<td>IPv4 DNS server (IP Configuration &gt; DNS Server)</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.20</code> ← DHCP pool DNS</td>
+<td>DHCP pool DNS</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; Default
+Gateway</td>
+<td>IPv4 default gateway (IP Configuration &gt; Gateway). NOTE:
+ipv6config with a gateway also writes the IPv6 gateway here</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.1</code> ← DHCP pool default router</td>
+<td>DHCP pool default router</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; Start IP
+address</td>
+<td>Pool network/start address</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.0</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1; <code>10.1.1.100</code> ← DHCP pool start IP</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; DHCP pool start
+IP</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; Subnet
+mask</td>
+<td>Pool subnet mask</td>
+<td><code>0.0.0.0</code></td>
+<td><code>255.255.255.0</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; Max
+Users</td>
+<td>Addresses available in the pool</td>
+<td><code>512</code></td>
+<td><code>156</code> ← DHCP pool start IP; <code>50</code> ← DHCP pool
+max users</td>
+<td>DHCP pool start IP; DHCP pool max users</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; TFTP
+Server</td>
+<td>Pool option 150 TFTP server</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; WLC
+Address</td>
+<td>Pool option 43 WLC address</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Pools &gt; <pool> &gt; Domain
+Name</td>
+<td>Domain name</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; Subscriber ID</td>
+<td>ip dhcp subscriber-id</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP &gt; DHCP Reservation</td>
+<td>DHCP reservations</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; DHCP Enable</td>
+<td>DHCP service on (1) for the server / for that interface</td>
+<td><code>0</code></td>
+<td><code>1</code> ← DHCP on FastEthernet0</td>
+<td>DHCP on FastEthernet0</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; IPs</td>
+<td>Pool as one text block: name, network, default router, mask, start
+IP, end IP, DNS, WLC, max users</td>
+<td><code>serverPool ⏎ 0.0.0.0 ⏎ 0.0.0.0 ⏎ 0.0.0.0 ⏎ 0.0.0.0</code></td>
+<td></td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; DHCP pool default
+router; DHCP pool DNS</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; Name</td>
+<td>Name</td>
+<td><code>serverPool</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; DNS Server</td>
+<td>IPv4 DNS server (IP Configuration &gt; DNS Server)</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.20</code> ← DHCP pool DNS</td>
+<td>DHCP pool DNS</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; Default Gateway</td>
+<td>IPv4 default gateway (IP Configuration &gt; Gateway). NOTE:
+ipv6config with a gateway also writes the IPv6 gateway here</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.1</code> ← DHCP pool default router</td>
+<td>DHCP pool default router</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; Start IP address</td>
+<td>Pool network/start address</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.0</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1; <code>10.1.1.100</code> ← DHCP pool start IP</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; DHCP pool start
+IP</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; Network Address</td>
+<td>Pool network address</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.0</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; Subnet mask</td>
+<td>Pool subnet mask</td>
+<td><code>0.0.0.0</code></td>
+<td><code>255.255.255.0</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; Max Users</td>
+<td>Addresses available in the pool</td>
+<td><code>512</code></td>
+<td><code>156</code> ← DHCP pool start IP; <code>50</code> ← DHCP pool
+max users</td>
+<td>DHCP pool start IP; DHCP pool max users</td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; TFTP Server</td>
+<td>Pool option 150 TFTP server</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; WLC Address</td>
+<td>Pool option 43 WLC address</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Pools &gt; <pool>
+&gt; Domain Name</td>
+<td>Domain name</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; Subscriber ID</td>
+<td>ip dhcp subscriber-id</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCP Server List &gt; DHCP Server (<port>) &gt; DHCP
+Reservation</td>
+<td>DHCP reservations</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCPv6 &gt; DHCPv6 Pools</td>
+<td>List of DHCPv6 pool (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DHCPv6 &gt; Local Pools</td>
+<td>List of IPv6 local pool (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DNS &gt; DNS Enable</td>
+<td>DNS service on (1)</td>
+<td><code>0</code></td>
+<td><code>1</code> ← DNS service on; <code>0</code> ← DNS service
+off</td>
+<td>DNS service on; DNS service off</td>
+</tr>
+<tr>
+<td>DNS &gt; Resource Records</td>
+<td>DNS records, one entry per name</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td>DNS A record <a href="http://www.ccna.com">www.ccna.com</a></td>
+</tr>
+<tr>
+<td>HTTP &gt; HTTP Enable</td>
+<td>HTTP service on (1)</td>
+<td><code>1</code></td>
+<td><code>0</code> ← HTTP off</td>
+<td>HTTP off</td>
+</tr>
+<tr>
+<td>HTTP &gt; Server Files &gt; <file></td>
+<td>File stored on the server's service (value = path)</td>
+<td><code>http:/copyrights.html</code>,
+<code>http:/cscoptlogo177x111.jpg</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>HTTPS &gt; HTTPS Enable</td>
+<td>HTTPS service on (1)</td>
+<td><code>1</code></td>
+<td><code>0</code> ← HTTPS off</td>
+<td>HTTPS off</td>
+</tr>
+<tr>
+<td>FTP &gt; FTP Enable</td>
+<td>FTP service on (1)</td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FTP &gt; User Accounts &gt; <user> &gt; User Name</td>
+<td>User name</td>
+<td><code>cisco</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FTP &gt; User Accounts &gt; <user> &gt; User Password</td>
+<td>Password</td>
+<td><code>cisco</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FTP &gt; User Accounts &gt; <user> &gt; User Permission</td>
+<td>FTP permissions as letters: R read, W write, D delete, N rename, L
+list</td>
+<td><code>RWDNL</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FTP &gt; Server Files &gt; <file></td>
+<td>File stored on the server's service (value = path)</td>
+<td><code>ftp:/asa842-k8.bin</code>,
+<code>ftp:/asa923-k8.bin</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SFTP &gt; SFTP Enable</td>
+<td>SFTP service on (1)</td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SFTP &gt; User Accounts &gt; <user> &gt; User Name</td>
+<td>User name</td>
+<td><code>cisco</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SFTP &gt; User Accounts &gt; <user> &gt; User Password</td>
+<td>Password</td>
+<td><code>cisco</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SFTP &gt; User Accounts &gt; <user> &gt; User Permission</td>
+<td>FTP permissions as letters: R read, W write, D delete, N rename, L
+list</td>
+<td><code>RWDNL</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SFTP &gt; Server Files</td>
+<td>File stored on the server's service (value = path)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ACS &gt; ACS Enabled</td>
+<td>AAA service on (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ACS &gt; Client Records</td>
+<td>AAA network configuration (clients)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ACS &gt; User Setup</td>
+<td>AAA user accounts</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RADIUS Server &gt; Port</td>
+<td>RADIUS port</td>
+<td><code>1645</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SYSLOG Server &gt; Service</td>
+<td>Syslog service on (1)</td>
+<td><code>1</code></td>
+<td><code>0</code> ← SYSLOG off</td>
+<td>SYSLOG off</td>
+</tr>
+<tr>
+<td>Email Server &gt; SMTP Service Enabled</td>
+<td>SMTP on (1)</td>
+<td><code>1</code></td>
+<td><code>0</code> ← SMTP off</td>
+<td>SMTP off</td>
+</tr>
+<tr>
+<td>Email Server &gt; POP3 Service Enabled</td>
+<td>POP3 on (1)</td>
+<td><code>1</code></td>
+<td><code>0</code> ← POP3 off</td>
+<td>POP3 off</td>
+</tr>
+<tr>
+<td>Email Server &gt; Domain Name</td>
+<td>Domain name</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Email Server &gt; Users</td>
+<td>Email accounts</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td>Email user alice</td>
+</tr>
+<tr>
+<td>IoE &gt; IoE Enabled</td>
+<td>IoE registration server on (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Addresses &gt; <n> &gt; IP Address</td>
+<td>IPv4 / IPv6 address</td>
+<td>(appears only when configured)</td>
+<td><code>2001:DB8:1::10</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Addresses &gt; <n> &gt; Prefix</td>
+<td>IPv6 prefix length / prefix</td>
+<td>(appears only when configured)</td>
+<td><code>64</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Addresses &gt; <n> &gt; Type</td>
+<td>IPv6 address type code</td>
+<td>(appears only when configured)</td>
+<td><code>0</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Address &gt; <address> &gt; IP
+Address</td>
+<td>IPv4 / IPv6 address</td>
+<td>(appears only when configured)</td>
+<td><code>2001:DB8:1::10</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Address &gt; <address> &gt; Prefix</td>
+<td>IPv6 prefix length / prefix</td>
+<td>(appears only when configured)</td>
+<td><code>64</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Address &gt; <address> &gt; Type</td>
+<td>IPv6 address type code</td>
+<td>(appears only when configured)</td>
+<td><code>0</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>DNS &gt; Resource Records &gt; <name> &gt; A Records</td>
+<td>DNS A records for this name</td>
+<td>(appears only when configured)</td>
+<td></td>
+<td>DNS CNAME web -&gt; www; DNS NS record</td>
+</tr>
+<tr>
+<td>DNS &gt; Resource Records &gt; <name> &gt; NS Records &gt;
+<value></td>
+<td>DNS record value</td>
+<td>(appears only when configured)</td>
+<td><code>ns.ccna.com</code> ← DNS NS record</td>
+<td>DNS NS record</td>
+</tr>
+<tr>
+<td>DNS &gt; Resource Records &gt; <name> &gt; SOA Records</td>
+<td>DNS SOA records for this name</td>
+<td>(appears only when configured)</td>
+<td></td>
+<td>DNS A record <a href="http://www.ccna.com">www.ccna.com</a>; DNS
+CNAME web -&gt; www; DNS NS record</td>
+</tr>
+<tr>
+<td>DNS &gt; Resource Records &gt; <name> &gt; CNAME Records</td>
+<td>DNS CNAME records for this name</td>
+<td>(appears only when configured)</td>
+<td></td>
+<td>DNS A record <a href="http://www.ccna.com">www.ccna.com</a>; DNS NS
+record</td>
+</tr>
+<tr>
+<td>DNS &gt; Resource Records &gt; <name> &gt; NS Records</td>
+<td>DNS NS records for this name</td>
+<td>(appears only when configured)</td>
+<td></td>
+<td>DNS A record <a href="http://www.ccna.com">www.ccna.com</a>; DNS
+CNAME web -&gt; www</td>
+</tr>
+<tr>
+<td>DNS &gt; Resource Records &gt; <name> &gt; CNAME Records &gt;
+<value></td>
+<td>DNS record value</td>
+<td>(appears only when configured)</td>
+<td><code>www.ccna.com</code> ← DNS CNAME web -&gt; www</td>
+<td>DNS CNAME web -&gt; www</td>
+</tr>
+<tr>
+<td>DNS &gt; Resource Records &gt; <name> &gt; A Records &gt;
+<value></td>
+<td>DNS record value</td>
+<td>(appears only when configured)</td>
+<td><code>10.1.1.20</code> ← DNS A record <a
+href="http://www.ccna.com">www.ccna.com</a></td>
+<td>DNS A record <a href="http://www.ccna.com">www.ccna.com</a></td>
+</tr>
+<tr>
+<td>Email Server &gt; Users &gt; <user> &gt; User Name</td>
+<td>User name</td>
+<td>(appears only when configured)</td>
+<td><code>alice</code> ← Email user alice</td>
+<td>Email user alice</td>
+</tr>
+<tr>
+<td>Email Server &gt; Users &gt; <user> &gt; User Password</td>
+<td>Password</td>
+<td>(appears only when configured)</td>
+<td><code>pw</code> ← Email user alice</td>
+<td>Email user alice</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

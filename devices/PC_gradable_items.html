@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PC (PC-PT): every gradable item (Packet Tracer 9.2)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<h1 id="pc-pc-pt-every-gradable-item-packet-tracer-92">PC (PC-PT): every
+gradable item (Packet Tracer 9.2)</h1>
+<p>110 distinct gradable items. <code>&lt;port&gt;</code>,
+<code>&lt;user&gt;</code>, <code>&lt;pool&gt;</code>,
+<code>&lt;name&gt;</code> and <code>&lt;file&gt;</code> stand for one
+entry of a list. <strong>Set by</strong> names the IPC call or Command
+Prompt command that changed the item in testing (desktop GUI fields map
+to the same items: IP Configuration, Services tabs, Config tab).</p>
+<p>Notes:</p>
+<ul>
+<li><code>ipv6config &lt;address&gt;/&lt;len&gt; &lt;gateway&gt;</code>
+writes the IPv6 gateway into BOTH <code>Default Gateway IPv6</code> and
+<code>Default Gateway</code>. A check on the IPv4 gateway can fail after
+a student sets an IPv6 gateway in the Command Prompt.</li>
+<li>Powering the device off sets every port's <code>Power</code> to 0
+and changes <code>PTP &gt; Mode</code> to <code>e2etransparent</code>;
+on the Server it also sets <code>NTP &gt; Serive</code> and
+<code>NTP &gt; Master</code> to 0.</li>
+<li>Changing a DHCP pool's start IP recalculates <code>Max Users</code>
+(and the end IP inside <code>IPs</code>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it represents</th>
+<th>Default</th>
+<th>Values seen</th>
+<th>Set by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device Model</td>
+<td>Hardware model of the device</td>
+<td><code>PC-PT</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Custom Model Name</td>
+<td>Custom model name set for the device</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Device Type</td>
+<td>Device category code (0 router, 1 switch, 16 multilayer switch,
+...)</td>
+<td><code>8</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Powered on (1) or off (0); on a port, 1 = not administratively shut
+down</td>
+<td><code>1</code></td>
+<td><code>0</code> ← dev setPower false; <code>1</code> ← dev setPower
+true</td>
+<td>dev setPower false; dev setPower true</td>
+</tr>
+<tr>
+<td>In Physical Shape</td>
+<td>Physical-workspace shape the device sits in</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>In Logical Shape</td>
+<td>Logical-workspace shape the device sits in</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Access-group In</td>
+<td>IPv4 ACL applied inbound (ip access-group X in)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Access-group Out</td>
+<td>IPv4 ACL applied outbound (ip access-group X out)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IPv6 Traffic Filter In</td>
+<td>IPv6 ACL applied inbound (ipv6 traffic-filter X in)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IPv6 Traffic Filter Out</td>
+<td>IPv6 ACL applied outbound</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Power</td>
+<td>Powered on (1) or off (0); on a port, 1 = not administratively shut
+down</td>
+<td><code>1</code>, <code>0</code></td>
+<td><code>0</code> ← dev setPower false; <code>1</code> ← dev setPower
+true</td>
+<td>port setPower false; port setPower true; dev setPower false</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Port Type</td>
+<td>Port type code (3 = FastEthernet copper, 19 = RS-232, 44 = USB,
+...)</td>
+<td><code>3</code>, <code>47</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ARP Timeout</td>
+<td>ARP cache timeout, in milliseconds (arp timeout, entered in
+seconds)</td>
+<td><code>14400000</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Bandwidth Auto Negotiate</td>
+<td>Speed setting: autoNegotiate=true/false and bandwidth in kbps (speed
+/ bandwidth)</td>
+<td><code>autoNegotiate=true bandwidth=100000</code></td>
+<td><code>autoNegotiate=true bandwidth=10000</code> ← port setBandwidth
+10000</td>
+<td>port setBandwidth 10000</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Duplex Auto Negotiate</td>
+<td>Duplex setting: autoNegotiate=true/false and isFullDuplex=true/false
+(duplex)</td>
+<td><code>autoNegotiate=true isFullDuplex=false</code></td>
+<td><code>autoNegotiate=true isFullDuplex=true</code> ← port
+setFullDuplex true</td>
+<td>port setFullDuplex true</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; BIA</td>
+<td>Burned-in MAC address</td>
+<td><code>00D0.D37D.A420</code>, <code>0060.47A0.A392</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; MAC Address</td>
+<td>MAC address in use (mac-address overrides the BIA)</td>
+<td><code>00D0.D37D.A420</code>, <code>0060.47A0.A392</code></td>
+<td><code>0000.1111.3333</code> ← port setMacAddress 0000.1111.3333</td>
+<td>port setMacAddress 0000.1111.3333</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Link to</td>
+<td>Device/port this port is cabled to</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Port Up</td>
+<td>Line protocol up (1) or down (0)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IP Address</td>
+<td>IPv4 / IPv6 address</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.10</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1; <code>10.1.1.11</code> ← port setIpSubnetMask
+10.1.1.11/24</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; port setIpSubnetMask
+10.1.1.11/24</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Subnet Mask</td>
+<td>IPv4 subnet mask</td>
+<td><code>0.0.0.0</code></td>
+<td><code>255.255.255.0</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IPv6 Enable</td>
+<td>An IPv6 address is configured / IPv6 on (1)</td>
+<td><code>0</code></td>
+<td><code>1</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Auto Config</td>
+<td>IPv6 set to Automatic (SLAAC) (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Link Local</td>
+<td>IPv6 link-local address</td>
+<td><code>FE80::2D0:D3FF:FE7D:A420</code>, <code>0.0.0.0</code></td>
+<td><code>FE80::5</code> ← port setIpv6LinkLocal FE80::5</td>
+<td>port setIpv6LinkLocal FE80::5</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Addresses</td>
+<td>List of IPv6 address (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Address</td>
+<td>List of IPv6 address (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; mtu</td>
+<td>Interface MTU (mtu)</td>
+<td><code>1500</code></td>
+<td><code>1400</code> ← port setMtu 1400</td>
+<td>port setMtu 1400</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ip mtu</td>
+<td>IP MTU (ip mtu)</td>
+<td><code>1500</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ipv6 mtu</td>
+<td>IPv6 MTU (ipv6 mtu), 0 = not set</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; PPP Authentication</td>
+<td>Legacy PPP authentication field (stays 2; use PPP &gt;
+Authentication)</td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; DHCP client enable</td>
+<td>IP Configuration set to DHCP (1) or Static (0)</td>
+<td><code>0</code></td>
+<td><code>1</code> ← dev setDhcpFlag true (DHCP mode); <code>0</code> ←
+dev setDhcpFlag false (static mode)</td>
+<td>dev setDhcpFlag true (DHCP mode); dev setDhcpFlag false (static
+mode)</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IP Unnumberred Port</td>
+<td>Interface borrowed by ip unnumbered</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; IPv6 Unnumberred Port</td>
+<td>Interface borrowed by ipv6 unnumbered</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; PPPOE Enabled</td>
+<td>PPPoE server enabled on the interface (pppoe enable group X)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; PPPOE Dial Pool Num List</td>
+<td>PPPoE client dial-pool numbers</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; PPPOE Group</td>
+<td>BBA group used by pppoe enable</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; dot1x enabled</td>
+<td>802.1X supplicant on a router port</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; dot1x username</td>
+<td>802.1X username</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; dot1x password</td>
+<td>802.1X password</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ND Suppressed RA</td>
+<td>ipv6 nd ra suppress (1 = RAs suppressed)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; ND IPv6 DNS Addresses</td>
+<td>List of RA DNS server (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Custom Variables &gt; PT_MODEL</td>
+<td>Custom variable: model name</td>
+<td><code>PC-PT</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Custom Variables &gt; PT_VERSION</td>
+<td>Custom variable: model version</td>
+<td><code>1.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Physical Location</td>
+<td>Location path in the physical workspace (city, building, closet,
+rack)</td>
+<td><code>Intercity,Home City,Corporate Office</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS232 &gt; Speed</td>
+<td>Console port speed, baud</td>
+<td><code>9600</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS232 &gt; Data Bits</td>
+<td>Data bits</td>
+<td><code>8</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS232 &gt; Parity</td>
+<td>Parity</td>
+<td><code>2</code></td>
+<td><code>0</code> = even; <code>1</code> = mark; <code>2</code> = none;
+<code>3</code> = odd; <code>4</code> = space</td>
+<td></td>
+</tr>
+<tr>
+<td>RS232 &gt; Stop Bits</td>
+<td>Stop bits</td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS232 &gt; Flow Control</td>
+<td>Flow control</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS232 &gt; Transport Input</td>
+<td>Allowed inbound protocols (transport input), bitmask</td>
+<td><code>2147483647</code></td>
+<td><code>0</code> = none; <code>1</code> = telnet; <code>2</code> =
+ssh; <code>2147483647</code> = all</td>
+<td></td>
+</tr>
+<tr>
+<td>RS232 &gt; Transport Output</td>
+<td>Allowed outbound protocols (transport output), bitmask</td>
+<td><code>2147483647</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS 232 &gt; Access-group In</td>
+<td>IPv4 ACL applied inbound (ip access-group X in)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS 232 &gt; Access-group Out</td>
+<td>IPv4 ACL applied outbound (ip access-group X out)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS 232 &gt; IPv6 Traffic Filter In</td>
+<td>IPv6 ACL applied inbound (ipv6 traffic-filter X in)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS 232 &gt; IPv6 Traffic Filter Out</td>
+<td>IPv6 ACL applied outbound</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS 232 &gt; Port Type</td>
+<td>Port type code (3 = FastEthernet copper, 19 = RS-232, 44 = USB,
+...)</td>
+<td><code>19</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS 232 &gt; ARP Timeout</td>
+<td>ARP cache timeout, in milliseconds (arp timeout, entered in
+seconds)</td>
+<td><code>14400000</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RS 232 &gt; Link to</td>
+<td>Device/port this port is cabled to</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Default Gateway</td>
+<td>IPv4 default gateway (IP Configuration &gt; Gateway). NOTE:
+ipv6config with a gateway also writes the IPv6 gateway here</td>
+<td><code>0.0.0.0</code></td>
+<td><code>10.1.1.1</code> ← cmd ipconfig 10.1.1.10 255.255.255.0
+10.1.1.1; <code>10.1.1.254</code> ← dev setDefaultGateway 10.1.1.254;
+<code>0.0.0.0</code> ← cmd ipv6config 2001:db8:1::10/64;
+<code>2001:DB8:1::1</code> ← cmd ipv6config 2001:db8:1::10/64
+2001:db8:1::1 (with gateway)</td>
+<td>cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; dev setDefaultGateway
+10.1.1.254; cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>DNS Server</td>
+<td>IPv4 DNS server (IP Configuration &gt; DNS Server)</td>
+<td><code>0.0.0.0</code></td>
+<td><code>8.8.8.8</code> ← DNS client server 8.8.8.8</td>
+<td>DNS client server 8.8.8.8</td>
+</tr>
+<tr>
+<td>Default Gateway IPv6</td>
+<td>IPv6 default gateway</td>
+<td><code>0.0.0.0</code></td>
+<td><code>2001:DB8:1::1</code> ← cmd ipv6config 2001:db8:1::10/64
+2001:db8:1::1 (with gateway)</td>
+<td>cmd ipv6config 2001:db8:1::10/64 2001:db8:1::1 (with gateway)</td>
+</tr>
+<tr>
+<td>DNS Server IPv6</td>
+<td>IPv6 DNS server</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ACL</td>
+<td>List of access list (name or number) (empty when none
+configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ACLV6</td>
+<td>List of IPv6 access list (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ISATAPCLIENT &gt; ISATAPCLIENTENABLED</td>
+<td>ISATAP tunnel client on (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ISATAPCLIENT &gt; ISATAPROUTER</td>
+<td>ISATAP router address</td>
+<td><code>0.0.0.0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Accessories &gt; Microphone Connected</td>
+<td>Microphone accessory attached (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Accessories &gt; Headphone Connected</td>
+<td>Headphone accessory attached (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Email Client &gt; Email User &gt; Name</td>
+<td>Name</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Email Client &gt; Email User &gt; Email</td>
+<td>Email client address</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Email Client &gt; Email User &gt; Incoming Mail Server</td>
+<td>Email client POP3 server</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Email Client &gt; Email User &gt; Outgoing Mail Server</td>
+<td>Email client SMTP server</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Email Client &gt; Email User &gt; User Name</td>
+<td>User name</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Email Client &gt; Email User &gt; User Password</td>
+<td>Password</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Algorithm Settings &gt; TCP &gt; Maximum Number of Connections</td>
+<td>Max TCP connections</td>
+<td><code>100</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Algorithm Settings &gt; TCP &gt; Maximum Number of Open
+Sessions</td>
+<td>Max open TCP sessions</td>
+<td><code>1000</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Files &gt; <folder> &gt; <file></td>
+<td>File on the device's file system (value = path)</td>
+<td><code>c:/sampleFile.txt</code>,
+<code>Desktop:/HomeRouter-PT-AC_v1.04.16_fw,0.bin</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bluetooth &gt; Transmit Range</td>
+<td>Bluetooth range, metres</td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bluetooth &gt; Discoverable</td>
+<td>Bluetooth discoverable (1)</td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bluetooth &gt; Paired Devices</td>
+<td>Paired Bluetooth devices</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bluetooth &gt; Beacon Broadcasting</td>
+<td>Bluetooth beacon on (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bluetooth &gt; Beacon Frequency</td>
+<td>Beacon interval</td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bluetooth &gt; Beacon UUID</td>
+<td>Beacon UUID</td>
+<td><code>{9331284c-6570-419d-ab05-22ef3043400b}</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bluetooth &gt; Beacon Data</td>
+<td>Beacon data</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Mode</td>
+<td>PTP clock mode (ordinary; becomes e2etransparent when the device is
+powered off)</td>
+<td><code>ordinary</code></td>
+<td><code>e2etransparent</code> ← dev setPower false</td>
+<td>dev setPower false</td>
+</tr>
+<tr>
+<td>PTP &gt; Priority1</td>
+<td>PTP priority1</td>
+<td><code>128</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Priority2</td>
+<td>PTP priority2</td>
+<td><code>128</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; State</td>
+<td>PTP port state</td>
+<td><code>FAULTY</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Announce Interval</td>
+<td>PTP announce interval</td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Announce Timeout</td>
+<td>PTP announce timeout</td>
+<td><code>3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Delay Request Interval</td>
+<td>PTP delay-request interval</td>
+<td><code>5</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Sync Interval</td>
+<td>PTP sync interval</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; <port> &gt; Sync Fault Limit</td>
+<td>PTP sync fault limit</td>
+<td><code>500000000</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PTP &gt; Port Data &gt; Bluetooth</td>
+<td>(meaning inferred from the item name)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Serive</td>
+<td>NTP service on (1) (PT spelling; Server's Services &gt; NTP
+On/Off)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Authentication</td>
+<td>NTP authentication enabled (1)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Key</td>
+<td>NTP key number</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Password</td>
+<td>NTP key password</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; NTP Authenticate</td>
+<td>ntp authenticate (1 on)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Update Calendar</td>
+<td>ntp update-calendar (1 on)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Authentication Keys</td>
+<td>List of NTP key (empty when none configured)</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Trusted Keys</td>
+<td>ntp trusted-key</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; NTP Server Information</td>
+<td>NTP server</td>
+<td><code>(empty)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP &gt; Master</td>
+<td>NTP server is a time source (1 on a powered-on Server)</td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Addresses &gt; <n> &gt; IP Address</td>
+<td>IPv4 / IPv6 address</td>
+<td>(appears only when configured)</td>
+<td><code>2001:DB8:1::10</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Addresses &gt; <n> &gt; Prefix</td>
+<td>IPv6 prefix length / prefix</td>
+<td>(appears only when configured)</td>
+<td><code>64</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Addresses &gt; <n> &gt; Type</td>
+<td>IPv6 address type code</td>
+<td>(appears only when configured)</td>
+<td><code>0</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Address &gt; <address> &gt; IP
+Address</td>
+<td>IPv4 / IPv6 address</td>
+<td>(appears only when configured)</td>
+<td><code>2001:DB8:1::10</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Address &gt; <address> &gt; Prefix</td>
+<td>IPv6 prefix length / prefix</td>
+<td>(appears only when configured)</td>
+<td><code>64</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Ipv6 Address &gt; <address> &gt; Type</td>
+<td>IPv6 address type code</td>
+<td>(appears only when configured)</td>
+<td><code>0</code> ← cmd ipv6config 2001:db8:1::10/64</td>
+<td>cmd ipv6config 2001:db8:1::10/64</td>
+</tr>
+</tbody>
+</table>
+<h2 id="with-a-wireless-nic">With a wireless NIC</h2>
+<p>If the wired NIC is swapped for a wireless card,
+<code>Ports &gt; FastEthernet0</code> is replaced by
+<code>Ports &gt; Wireless0</code> and a <code>Wireless</code> section
+(SSID, authentication, encryption, keys) is added. See the reference's
+Wireless section (PT92_Gradable_Items_Reference.md).</p>
+</body>
+</html>
