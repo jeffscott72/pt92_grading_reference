@@ -105,5 +105,5 @@ The Activity Wizard can lock interface features. Two had effects worth knowing:
 [PT92_Gradable_Items_Reference.md](PT92_Gradable_Items_Reference.md) has:
 - what the common codes mean (switch port modes, channel modes, port security, VTY settings, wireless security, cable types, port types);
 - notes on hosts, servers, wireless and Physical Mode;
-- links to a per-device file for each of 27 routers and switches plus PC, Laptop, Server, TabletPC, WLC-3504 and the home wireless router,
+- links to a per-device file for each of 27 routers and switches plus PC, Laptop, Server, TabletPC, the wireless LAN controllers, lightweight and autonomous access points, and the home wireless router,
   listing every gradable item, its default, and the commands that change it.

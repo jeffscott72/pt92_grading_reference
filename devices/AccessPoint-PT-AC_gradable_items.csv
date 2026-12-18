@@ -1,0 +1,33 @@
+section,item,meaning,default,values,set_by
+Device Model,Device Model,Hardware model of the device,`AccessPoint-PT-AC`,,
+Custom Model Name,Custom Model Name,Custom model name set for the device,`(empty)`,,
+Device Type,Device Type,"Device category code: 7 access point, 41 wireless LAN controller, 44 lightweight AP",`7`,,
+Power,Power,Device powered on (1) or off (0),`1`,"`0`, `1`",Physical view power switch
+In Physical Shape,In Physical Shape,Workspace shape the device sits in,`(empty)`,,
+In Logical Shape,In Logical Shape,Workspace shape the device sits in,`(empty)`,,
+Ports,Ports > <port> > Access-group In,IPv4 ACL applied to the port (not settable on these devices),`(empty)`,,
+Ports,Ports > <port> > Access-group Out,IPv4 ACL applied to the port (not settable on these devices),`(empty)`,,
+Ports,Ports > <port> > IPv6 Traffic Filter In,IPv6 ACL applied to the port (not settable on these devices),`(empty)`,,
+Ports,Ports > <port> > IPv6 Traffic Filter Out,IPv6 ACL applied to the port (not settable on these devices),`(empty)`,,
+Ports,Ports > <port> > Power,Port on (1) or off (0),`1`,"`0`, `1`",AP: Config > Port 1 > Port Status
+Ports,Ports > <port> > Port Type,"Port media code (3 FastEthernet, 4 GigabitEthernet, 9/10/11/45 AP radio, 17 VLAN interface, 48 WLC logical interface)",`4`,,
+Ports,Ports > <port> > ARP Timeout,"ARP cache timeout, ms",`14400000`,,
+Ports,Ports > <port> > Bandwidth Auto Negotiate,Speed setting,`autoNegotiate=true bandwidth=1000000`,,
+Ports,Ports > <port> > Duplex Auto Negotiate,Duplex setting,`autoNegotiate=true isFullDuplex=false`,,
+Ports,Ports > <port> > BIA,Burned-in MAC address,`0001.6499.2091`,,
+Ports,Ports > <port> > MAC Address,MAC address in use,`0001.6499.2091`,,
+Ports,Ports > <port> > Link to ,Device and port this port is cabled to (sub-items appear when cabled),`(empty)`,,cabling
+Ports,Ports > <port> > Port Up,Line protocol up (1) or down (0),`0`,"`0`, `1`",runtime
+Ports,Ports > <port> > Wireless Links,Wireless associations (sub-items appear per associated client or AP while the simulation runs),`(empty)`,`Wireless Link to <device> > Type` = `5`,runtime
+Custom Variables,Custom Variables > PT_MODEL,Custom variable stored with the model,`AccessPoint-PT-AC`,,
+Custom Variables,Custom Variables > PT_VERSION,Custom variable stored with the model,`1.0.0`,,
+Physical Location,Physical Location,Location path in the physical workspace,"`Intercity,Home City,Corporate Office,Main Wiring Closet,Rack`",comma path,Physical view
+Wireless,Wireless > SSID,Autonomous AP SSID,`Default`,text (default `Default`),AP GUI: Config > Port 1 > SSID
+Wireless,Wireless > Security Mode > Authen Type,Security mode,`0`,"`0` open, `1` WEP, `2` WPA-PSK, `3` WPA Enterprise, `4` WPA2-PSK, `5` WPA2 Enterprise",WLC GUI: WLANs > Edit > Security; AP: Config > Port 1 > Authentication
+Wireless,Wireless > Security Mode > WEP Key,WEP key (on the WLC it mirrors the PSK text),`(empty)`,text,AP GUI (press Return)
+Wireless,Wireless > Security Mode > PassPhrase,"WPA/WPA2 pre-shared key, plain text",`(empty)`,text,WLC GUI; AP GUI
+Wireless,Wireless > Security Mode > Encryption Type,Cipher,`0`,"`0` none, `1` WEP 64-bit, `2` WEP 128-bit, `3` TKIP, `4` AES",same as Authen Type
+Wireless,Wireless > Coverage Range,"Coverage range, meters",`140`,number,AP GUI: Config > Port 1 > Coverage Range
+Wireless,Wireless > 2.4Ghz Channel,2.4 GHz channel number (`0` = model has no 2.4 GHz radio),`0`,`1`–`11`,AP GUI: Config > Port 1 > 2.4 GHz Channel
+Wireless,Wireless > 5Ghz Channel,5 GHz channel number (`0` = model has no 5 GHz radio),`112`,`36`–`165`,AP GUI: Config > Port 1 > 5 GHz Channel
+Wireless,Wireless > SSID BroadCast,SSID broadcast,`1`,"`1` on, `0` hidden",no Config tab control

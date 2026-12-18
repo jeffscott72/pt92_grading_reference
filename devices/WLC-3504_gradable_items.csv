@@ -1,67 +1,67 @@
-item,default (new device)
-Device Model,WLC-3504
-Custom Model Name,
-Device Type,41
-Power,1
-In Physical Shape,
-In Logical Shape,
-Ports > <port> > Access-group In,
-Ports > <port> > Access-group Out,
-Ports > <port> > IPv6 Traffic Filter In,
-Ports > <port> > IPv6 Traffic Filter Out,
-Ports > <port> > Power,1
-Ports > <port> > Port Type,4
-Ports > <port> > ARP Timeout,14400000
-Ports > <port> > Bandwidth Auto Negotiate,autoNegotiate=true bandwidth=1000000
-Ports > <port> > Duplex Auto Negotiate,autoNegotiate=true isFullDuplex=false
-Ports > <port> > BIA,00E0.F764.2C01
-Ports > <port> > MAC Address,00E0.F764.2C01
-Ports > <port> > Link to ,
-Ports > <port> > LLDP Transmit,1
-Ports > <port> > LLDP Receive,1
-Ports > <port> > Port Up,0
-Ports > <port> > Switchport Protected,0
-Ports > <port> > IP Address,192.168.1.1
-Ports > <port> > Subnet Mask,255.255.255.240
-Ports > <port> > IPv6 Enable,0
-Ports > <port> > Auto Config,0
-Ports > <port> > Link Local,0.0.0.0
-Ports > <port> > Ipv6 Addresses,
-Ports > <port> > Ipv6 Address,
-Ports > <port> > mtu,1500
-Ports > <port> > ip mtu,1500
-Ports > <port> > ipv6 mtu,0
-Ports > <port> > PPP Authentication,2
-Ports > <port> > DHCP client enable,0
-Ports > <port> > IP Unnumberred Port,
-Ports > <port> > IPv6 Unnumberred Port,
-Ports > <port> > ND Suppressed RA,0
-Ports > <port> > ND IPv6 DNS Addresses,
-Ports > <port> > IP Proxy-ARP,1
-Ports > <port> > Crypto Map,
-Ports > <port> > Default IP Address Pool,
-Ports > <port> > Default IPv6 Address Pool,
-Ports > <port> > IP Eigrp Authentication,
-Ports > <port> > DHCP Server IP,0.0.0.0
-Ports > <port> > Physical Port Number,1
-Ports > <port> > VLAN Identifier,0
-Ports > <port> > Port Gateway,0.0.0.0
-Custom Variables > PT_MODEL,WLC-3504
-Custom Variables > PT_VERSION,1.0.0
-Physical Location,"Intercity,Home City,Corporate Office,Main Wiring Closet,Rack"
-Default Gateway,0.0.0.0
-DNS > IP Domain Name,
-DNS > IP Domain Lookup,1
-DNS > IP Name Server,0.0.0.0
-DNS > IPv6 Name Server,0.0.0.0
-DNS > IP	Host Header,
-DNS > IPv6 Host Header,
-CAPWAP Wireless > Wireless LANs,
-CAPWAP Wireless > AP Groups > default-group > WLANs,
-CAPWAP Wireless > AP Groups > default-group > Access Points,
-CAPWAP Wireless > Security > RADIUS Servers,
-DHCP Server List > DHCP > DHCP Enable,1
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > IPs,"day0-dhcp-mgmt
+section,item,meaning,default,values,set_by
+Device Model,Device Model,Hardware model of the device,`WLC-3504`,,
+Custom Model Name,Custom Model Name,Custom model name set for the device,`(empty)`,,
+Device Type,Device Type,"Device category code: 7 access point, 41 wireless LAN controller, 44 lightweight AP",`41`,,
+Power,Power,Device powered on (1) or off (0),`1`,"`0`, `1`",Physical view power switch
+In Physical Shape,In Physical Shape,Workspace shape the device sits in,`(empty)`,,
+In Logical Shape,In Logical Shape,Workspace shape the device sits in,`(empty)`,,
+Ports,Ports > <port> > Access-group In,IPv4 ACL applied to the port (not settable on these devices),`(empty)`,,
+Ports,Ports > <port> > Access-group Out,IPv4 ACL applied to the port (not settable on these devices),`(empty)`,,
+Ports,Ports > <port> > IPv6 Traffic Filter In,IPv6 ACL applied to the port (not settable on these devices),`(empty)`,,
+Ports,Ports > <port> > IPv6 Traffic Filter Out,IPv6 ACL applied to the port (not settable on these devices),`(empty)`,,
+Ports,Ports > <port> > Power,Port on (1) or off (0),`1`,"`0`, `1`",AP: Config > Port 1 > Port Status
+Ports,Ports > <port> > Port Type,"Port media code (3 FastEthernet, 4 GigabitEthernet, 9/10/11/45 AP radio, 17 VLAN interface, 48 WLC logical interface)",`4`,,
+Ports,Ports > <port> > ARP Timeout,"ARP cache timeout, ms",`14400000`,,
+Ports,Ports > <port> > Bandwidth Auto Negotiate,Speed setting,`autoNegotiate=true bandwidth=1000000`,,
+Ports,Ports > <port> > Duplex Auto Negotiate,Duplex setting,`autoNegotiate=true isFullDuplex=false`,,
+Ports,Ports > <port> > BIA,Burned-in MAC address,`0007.EC88.1A01`,,
+Ports,Ports > <port> > MAC Address,MAC address in use,`0007.EC88.1A01`,,
+Ports,Ports > <port> > Link to ,Device and port this port is cabled to (sub-items appear when cabled),`(empty)`,,cabling
+Ports,Ports > <port> > LLDP Transmit,LLDP on this port,`1`,,
+Ports,Ports > <port> > LLDP Receive,LLDP on this port,`1`,,
+Ports,Ports > <port> > Port Up,Line protocol up (1) or down (0),`0`,"`0`, `1`",runtime
+Ports,Ports > <port> > Switchport Protected,Protected port,`0`,,
+Ports,Ports > <port> > IP Address,IPv4 address,`192.168.1.1`,address,WLC: GUI / startup wizard; LAP: DHCP at runtime
+Ports,Ports > <port> > Subnet Mask,IPv4 subnet mask,`255.255.255.240`,mask,same as IP Address
+Ports,Ports > <port> > IPv6 Enable,IPv6 interface setting (no IPv6 settings in the WLC GUI; stays at default),`0`,,
+Ports,Ports > <port> > Auto Config,IPv6 interface setting (no IPv6 settings in the WLC GUI; stays at default),`0`,,
+Ports,Ports > <port> > Link Local,IPv6 interface setting (no IPv6 settings in the WLC GUI; stays at default),`0.0.0.0`,,
+Ports,Ports > <port> > Ipv6 Addresses,IPv6 interface setting (no IPv6 settings in the WLC GUI; stays at default),`(empty)`,,
+Ports,Ports > <port> > Ipv6 Address,IPv6 interface setting (no IPv6 settings in the WLC GUI; stays at default),`(empty)`,,
+Ports,Ports > <port> > mtu,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`1500`,,
+Ports,Ports > <port> > ip mtu,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`1500`,,
+Ports,Ports > <port> > ipv6 mtu,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`0`,,
+Ports,Ports > <port> > PPP Authentication,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`2`,,
+Ports,Ports > <port> > DHCP client enable,Interface gets its address by DHCP (1),`0`,"`0`, `1`",
+Ports,Ports > <port> > IP Unnumberred Port,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`(empty)`,,
+Ports,Ports > <port> > IPv6 Unnumberred Port,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`(empty)`,,
+Ports,Ports > <port> > ND Suppressed RA,IPv6 interface setting (no IPv6 settings in the WLC GUI; stays at default),`0`,,
+Ports,Ports > <port> > ND IPv6 DNS Addresses,IPv6 interface setting (no IPv6 settings in the WLC GUI; stays at default),`(empty)`,,
+Ports,Ports > <port> > IP Proxy-ARP,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`1`,,
+Ports,Ports > <port> > Crypto Map,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`(empty)`,,
+Ports,Ports > <port> > Default IP Address Pool,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`(empty)`,,
+Ports,Ports > <port> > Default IPv6 Address Pool,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`(empty)`,,
+Ports,Ports > <port> > IP Eigrp Authentication,"Generic interface setting shared with IOS devices; not configurable on this device, stays at default",`(empty)`,,
+Ports,Ports > <port> > DHCP Server IP,DHCP server the WLC interface relays clients to,`0.0.0.0`,"address, `0.0.0.0` none",WLC GUI: Controller > Interfaces
+Ports,Ports > <port> > Physical Port Number,Physical port the WLC interface uses,`1`,,WLC GUI: Controller > Interfaces
+Ports,Ports > <port> > VLAN Identifier,VLAN tag of the WLC interface (0 = untagged),`0`,"`0`, VLAN number",WLC GUI: Controller > Interfaces
+Ports,Ports > <port> > Port Gateway,Gateway set on the WLC interface,`0.0.0.0`,address,WLC GUI: Controller > Interfaces
+Custom Variables,Custom Variables > PT_MODEL,Custom variable stored with the model,`WLC-3504`,,
+Custom Variables,Custom Variables > PT_VERSION,Custom variable stored with the model,`1.0.0`,,
+Physical Location,Physical Location,Location path in the physical workspace,"`Intercity,Home City,Corporate Office,Main Wiring Closet,Rack`",comma path,Physical view
+Default Gateway,Default Gateway,Device default gateway,`0.0.0.0`,address,WLC GUI / startup wizard
+DNS,DNS > IP Domain Name,DNS client setting,`(empty)`,,
+DNS,DNS > IP Domain Lookup,DNS client setting,`1`,,
+DNS,DNS > IP Name Server,DNS client setting,`0.0.0.0`,,
+DNS,DNS > IPv6 Name Server,DNS client setting,`0.0.0.0`,,
+DNS,DNS > IP	Host Header,DNS client setting,`(empty)`,,
+DNS,DNS > IPv6 Host Header,DNS client setting,`(empty)`,,
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs,Container: one entry per WLAN profile (empty until a WLAN is created),`(empty)`,,WLC GUI: WLANs
+CAPWAP Wireless,CAPWAP Wireless > AP Groups > <group> > WLANs,"WLANs assigned to the AP group (one sub-item per WLAN, value = WLAN profile name)",`(empty)`,profile name,WLC GUI: WLANs > Advanced > AP Groups
+CAPWAP Wireless,CAPWAP Wireless > AP Groups > <group> > Access Points,"Lightweight APs joined in the AP group (one sub-item per AP name; blank in a saved file, filled after the APs join)",`(empty)`,AP display name,runtime (CAPWAP join)
+CAPWAP Wireless,CAPWAP Wireless > Security > RADIUS Servers,"RADIUS authentication servers by index: Address, Port, Secret",`(empty)`,e.g. `1 > Port` = `1645`,WLC GUI: Security > RADIUS > Authentication
+DHCP Server List,DHCP Server List > DHCP > DHCP Enable,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`1`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > IPs,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),"`day0-dhcp-mgmt
 192.168.1.0
 192.168.1.1
 255.255.255.240
@@ -69,21 +69,21 @@ DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > IPs,"day0-dhcp-mgmt
 192.168.1.14
 192.168.1.1
 0.0.0.0
-12"
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Name,day0-dhcp-mgmt
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > DNS Server,192.168.1.1
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Default Gateway,192.168.1.1
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Start IP address,192.168.1.3
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Subnet mask,255.255.255.240
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Max Users,12
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > TFTP Server,0.0.0.0
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > WLC Address,0.0.0.0
-DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Domain Name,
-DHCP Server List > DHCP > Excluded Addresses,
-DHCP Server List > DHCP > Subscriber ID,0
-DHCP Server List > DHCP > DHCP Reservation,
-DHCP Server List > DHCP Server > DHCP Enable,1
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > IPs,"day0-dhcp-mgmt
+12`",pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Name,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`day0-dhcp-mgmt`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > DNS Server,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`192.168.1.1`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Default Gateway,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`192.168.1.1`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Start IP address,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`192.168.1.3`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Subnet mask,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`255.255.255.240`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Max Users,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`12`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > TFTP Server,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`0.0.0.0`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > WLC Address,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`0.0.0.0`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Pools > day0-dhcp-mgmt > Domain Name,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`(empty)`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Excluded Addresses,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`(empty)`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > Subscriber ID,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`0`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP > DHCP Reservation,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`(empty)`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > DHCP Enable,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`1`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > IPs,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),"`day0-dhcp-mgmt
 192.168.1.0
 192.168.1.1
 255.255.255.240
@@ -91,27 +91,41 @@ DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > IPs,"day0-dhcp-mgmt
 192.168.1.14
 192.168.1.1
 0.0.0.0
-12"
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Name,day0-dhcp-mgmt
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > DNS Server,192.168.1.1
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Default Gateway,192.168.1.1
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Start IP address,192.168.1.3
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Network Address,192.168.1.0
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Subnet mask,255.255.255.240
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Max Users,12
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > TFTP Server,0.0.0.0
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > WLC Address,0.0.0.0
-DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Domain Name,
-DHCP Server List > DHCP Server > Excluded Addresses,
-DHCP Server List > DHCP Server > Subscriber ID,0
-DHCP Server List > DHCP Server > DHCP Reservation,
-SNMP > SNMP Communities > public,0
-SNMP > SNMP Communities > private,1
-SNMP > SNMP Trap Configs > Port Status,1
-SNMP > SNMP Trap Configs > Config Save,1
-SNMP > SNMP Trap Configs > Max Clients Limit Reach,1
-SNMP > SNMP Trap Configs > Max Clients Limit Threshold,90
-SNMP > SNMP Trap Configs > AP Register,1
-SNMP > SNMP Trap Configs > User Authentication,1
-SNMP > SNMP Trap Configs > Radius Server Not Responding,1
-SNMP > Trap Receivers,
+12`",pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Name,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`day0-dhcp-mgmt`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > DNS Server,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`192.168.1.1`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Default Gateway,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`192.168.1.1`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Start IP address,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`192.168.1.3`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Network Address,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`192.168.1.0`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Subnet mask,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`255.255.255.240`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Max Users,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`12`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > TFTP Server,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`0.0.0.0`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > WLC Address,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`0.0.0.0`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Pools > day0-dhcp-mgmt > Domain Name,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`(empty)`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Excluded Addresses,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`(empty)`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > Subscriber ID,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`0`,pool values,WLC GUI: Controller > Internal DHCP Server
+DHCP Server List,DHCP Server List > DHCP Server > DHCP Reservation,WLC internal DHCP server (two copies: `DHCP` and `DHCP Server`),`(empty)`,pool values,WLC GUI: Controller > Internal DHCP Server
+SNMP,SNMP > SNMP Communities > public,"SNMP community; value = access (0 read-only, 1 read-write by the defaults public=0, private=1)",`0`,"`0`, `1`",WLC GUI: Management > SNMP > Communities
+SNMP,SNMP > SNMP Communities > private,"SNMP community; value = access (0 read-only, 1 read-write by the defaults public=0, private=1)",`1`,"`0`, `1`",WLC GUI: Management > SNMP > Communities
+SNMP,SNMP > SNMP Trap Configs > Port Status,SNMP trap enabled (1) or off (0),`1`,"`0`, `1`",WLC GUI: Management > SNMP > Trap Controls
+SNMP,SNMP > SNMP Trap Configs > Config Save,SNMP trap enabled (1) or off (0),`1`,"`0`, `1`",WLC GUI: Management > SNMP > Trap Controls
+SNMP,SNMP > SNMP Trap Configs > Max Clients Limit Reach,SNMP trap enabled (1) or off (0),`1`,"`0`, `1`",WLC GUI: Management > SNMP > Trap Controls
+SNMP,SNMP > SNMP Trap Configs > Max Clients Limit Threshold,"Trap threshold, percent",`90`,number,WLC GUI: Management > SNMP > Trap Controls
+SNMP,SNMP > SNMP Trap Configs > AP Register,SNMP trap enabled (1) or off (0),`1`,"`0`, `1`",WLC GUI: Management > SNMP > Trap Controls
+SNMP,SNMP > SNMP Trap Configs > User Authentication,SNMP trap enabled (1) or off (0),`1`,"`0`, `1`",WLC GUI: Management > SNMP > Trap Controls
+SNMP,SNMP > SNMP Trap Configs > Radius Server Not Responding,SNMP trap enabled (1) or off (0),`1`,"`0`, `1`",WLC GUI: Management > SNMP > Trap Controls
+SNMP,SNMP > Trap Receivers,SNMP trap receivers (one sub-item per receiver),`(empty)`,,WLC GUI: Management > SNMP > Trap Receivers
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > SSID,WLAN SSID,(absent until created),text,WLC GUI: WLANs > Edit > General
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > Enabled,WLAN status,(absent until created),"`1` enabled, `0` disabled",WLC GUI: WLANs > Edit > General > Status
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > VLAN,VLAN of the interface the WLAN is mapped to (0 = management/untagged),(absent until created),"`0`, VLAN number",WLC GUI: WLANs > Edit > General > Interface
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > Central Switching,Central switching/authentication flag,(absent until created),"`0`, `1`",WLC GUI (FlexConnect settings); meaning not confirmed
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > Central Authentication,Central switching/authentication flag,(absent until created),"`0`, `1`",WLC GUI (FlexConnect settings); meaning not confirmed
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > Security Mode > Authen Type,Security mode,(absent until created),"`0` open, `1` WEP, `2` WPA-PSK, `3` WPA Enterprise, `4` WPA2-PSK, `5` WPA2 Enterprise",WLC GUI: WLANs > Edit > Security; AP: Config > Port 1 > Authentication
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > Security Mode > Encryption Type,Cipher,(absent until created),"`0` none, `1` WEP 64-bit, `2` WEP 128-bit, `3` TKIP, `4` AES",same as Authen Type
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > Security Mode > PassPhrase,"WPA/WPA2 pre-shared key, plain text",(absent until created),text,WLC GUI; AP GUI
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > Security Mode > WEP Key,WEP key (on the WLC it mirrors the PSK text),(absent until created),text,AP GUI (press Return)
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > Security Mode > Radius Server Address,RADIUS server used by this WLAN,(absent until created),address,WLC GUI: WLANs > Edit > Security > AAA Servers
+CAPWAP Wireless,CAPWAP Wireless > Wireless LANs > <wlan> > Security Mode > Radius Shared Secret,RADIUS shared secret for this WLAN (WLC-PT),(absent until created),text,WLC-PT GUI
+CAPWAP Wireless,CAPWAP Wireless > Security > RADIUS Servers > <n> > Address,"RADIUS authentication servers by index: Address, Port, Secret",(absent until created),e.g. `1 > Port` = `1645`,WLC GUI: Security > RADIUS > Authentication
+CAPWAP Wireless,CAPWAP Wireless > Security > RADIUS Servers > <n> > Port,"RADIUS authentication servers by index: Address, Port, Secret",(absent until created),e.g. `1 > Port` = `1645`,WLC GUI: Security > RADIUS > Authentication
+CAPWAP Wireless,CAPWAP Wireless > Security > RADIUS Servers > <n> > Secret,"RADIUS authentication servers by index: Address, Port, Secret",(absent until created),e.g. `1 > Port` = `1645`,WLC GUI: Security > RADIUS > Authentication

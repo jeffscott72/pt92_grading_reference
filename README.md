@@ -10,7 +10,7 @@ It explains what Packet Tracer 9.2 can grade, what each item's values mean, and 
 | **[Custom PKA Lab Guide](PT92_Custom_PKA_Lab_Guide.md)** | Read first. How grading works, what's safe to grade, 13 traps to check your lab against, author locks, and a checklist for testing a lab before you hand it out. |
 | **[Gradable Items Reference](PT92_Gradable_Items_Reference.md)** | Look-up tables for the numeric codes Packet Tracer shows (port modes, EtherChannel, port security, VTY settings, wireless security, cable and port types). |
 | [PDF of both](PT92_Custom_PKA_Lab_Guide_and_Reference.pdf) | The guide and reference in one printable file. |
-| [`devices/`](devices/) | One file per model: every gradable item, its default, the values seen and the command that produced each one. Covers 27 routers and switches plus PC, Laptop, Server, TabletPC, WLC-3504 and the home wireless router. |
+| [`devices/`](devices/) | One file per model: every gradable item, its default, the values seen and the command that produced each one. Covers 27 routers and switches plus PC, Laptop, Server, TabletPC, the wireless LAN controllers (WLC-3504, WLC-2504, WLC-PT), lightweight and autonomous access points, and the home wireless router. |
 | [Router and switch matrix](router_switch_matrix.md) | Which routers and switches support each group of items. |
 | [`data/`](data/) | `pt92_device_models.csv` (the 172 models PT 9.2 can create) and `pt92_gradable_items.csv` (every item across all models, with defaults). |
 
@@ -28,7 +28,7 @@ Where something wasn't tested, the documents say so. Packet Tracer updates can c
 
 ## Not covered yet
 
-IoT devices, firewalls (ASA), access points, IP phones, and other end devices.
+IoT devices, firewalls (ASA), IP phones, and other end devices.
 
 ## Disclaimer
 

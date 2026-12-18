@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Lightweight access points (LAP-PT, 3702i): gradable items (PT
+9.2)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<h1
+id="lightweight-access-points-lap-pt-3702i-gradable-items-pt-92">Lightweight
+access points (LAP-PT, 3702i): gradable items (PT 9.2)</h1>
+<p>Full item lists with defaults:
+<code>LAP-PT_gradable_items.csv</code>,
+<code>3702i_gradable_items.csv</code>. Both models have the same
+tree.</p>
+<p>A lightweight AP has <strong>no settings of its own to
+grade.</strong> Its SSIDs, security and VLANs come from the WLC it joins
+over CAPWAP; grade those on the WLC (<a
+href="WLC_gradable_items.html">WLC_gradable_items.md</a>). The LAP has
+no CLI.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+<th>Default</th>
+<th>Values seen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Power</code></td>
+<td>Device powered on</td>
+<td><code>1</code></td>
+<td><code>0</code>, <code>1</code></td>
+</tr>
+<tr>
+<td><code>Ports &gt; GigabitEthernet0 &gt; Link to &lt;device&gt; &gt; …</code></td>
+<td>Cabling to the switch (<code>Type</code>,
+<code>Connects to &lt;port&gt;</code>)</td>
+<td>none</td>
+<td>as on any device</td>
+</tr>
+<tr>
+<td><code>Ports &gt; GigabitEthernet0 &gt; DHCP client enable</code></td>
+<td>Gets its address by DHCP</td>
+<td><code>1</code></td>
+<td><code>1</code> in every sample</td>
+</tr>
+<tr>
+<td><code>Ports &gt; GigabitEthernet0 &gt; IP Address</code> /
+<code>Subnet Mask</code></td>
+<td>Address learned by DHCP</td>
+<td><code>0.0.0.0</code></td>
+<td>an address once the simulation runs, e.g. <code>10.0.0.10</code> /
+<code>255.0.0.0</code></td>
+</tr>
+<tr>
+<td><code>Ports &gt; GigabitEthernet0 &gt; Port Up</code></td>
+<td>Wired link up</td>
+<td><code>0</code></td>
+<td><code>1</code> once cabled</td>
+</tr>
+<tr>
+<td><code>Ports &gt; Dot11Radio0 &gt; Wireless Links &gt; Wireless Link to &lt;client&gt; &gt; Connects to Wireless0</code></td>
+<td>A client associated with this AP</td>
+<td>none</td>
+<td><code>&lt;client&gt;-Wireless0</code></td>
+</tr>
+<tr>
+<td><code>Ports &gt; Dot11Radio0 &gt; Wireless Links &gt; Wireless Link to &lt;client&gt; &gt; Type</code></td>
+<td>Link type</td>
+<td>none</td>
+<td><code>5</code> (wireless)</td>
+</tr>
+<tr>
+<td><code>Ports &gt; Dot11Radio0 &gt; Port Up</code></td>
+<td>Radio up</td>
+<td><code>0</code></td>
+<td><code>1</code> once the AP has joined a WLC</td>
+</tr>
+</tbody>
+</table>
+<h2 id="grading-notes">Grading notes</h2>
+<ul>
+<li>The address, <code>Port Up</code> and <code>Wireless Links</code>
+items fill in only while the simulation runs. In a saved file they read
+<code>0.0.0.0</code>, <code>0</code> and blank. Packet Tracer grades the
+live network, so they work in Check Results, but they depend on DHCP,
+the AP joining the WLC and the client connecting.</li>
+<li><strong>A good way to prove a WLAN works:</strong> grade the
+client's <code>Wireless Links &gt; Wireless Link to &lt;AP&gt;</code>
+item, or its DHCP-assigned address, instead of anything on the LAP.</li>
+<li>The AP's name in the WLC's
+<code>AP Groups &gt; … &gt; Access Points</code> list is its display
+name.</li>
+</ul>
+</body>
+</html>

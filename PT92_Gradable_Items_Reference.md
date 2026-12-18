@@ -108,7 +108,7 @@ assessment tree and in Check Results. All values were observed in Packet Tracer 
 
 ## Wireless
 
-Same codes on laptops/PCs, the Linksys and home wireless routers, and the WLC-3504:
+Same codes on laptops/PCs, the Linksys and home wireless routers, the WLCs and the autonomous access points:
 
 | `Authen Type` | Meaning |
 |---|---|
@@ -130,10 +130,23 @@ Other wireless items: `Wireless > SSID`, `… > PassPhrase`, `… > User Id` / `
 router `Wireless > SSID BroadCast`, MAC filter mode and list.
 
 **Can't be graded:** a laptop's 802.1X selection, the router's network mode, radio band, channel and channel width,
-and the Linksys WRT300N's `RADIUS Server IP` (stays empty even after saving).
+and the Linksys WRT300N's `RADIUS Server IP` (stays empty even after saving). Access points, by contrast, do store their channel.
 
-**WLC-3504:** `CAPWAP Wireless > Wireless LANs > <WLAN> > Enabled` and `> Security Mode > Authen Type` / `PassPhrase`.
-Configured only through its https web page.
+**Wireless LAN controllers** (WLC-3504, WLC-2504, WLC-PT), configured only through the https web page:
+each WLAN is `CAPWAP Wireless > Wireless LANs > <profile name> > …` with `SSID`, `Enabled` (`1`/`0`), `VLAN` (`0` = management interface),
+`Security Mode > Authen Type` / `Encryption Type` / `PassPhrase` / `Radius Server Address`.
+Also gradable: AP groups (`AP Groups > <group> > WLANs > <profile>`), RADIUS servers (`Security > RADIUS Servers > 1 > Address / Port / Secret`),
+interfaces (`Ports > management` and dynamic interfaces with `IP Address`, `VLAN Identifier`, `Port Gateway`, `DHCP Server IP`),
+the internal DHCP server, and SNMP communities and traps. Joined APs appear under `AP Groups > <group> > Access Points` only while the simulation runs.
+See [WLC_gradable_items.md](devices/WLC_gradable_items.md).
+
+**Lightweight APs** (LAP-PT, 3702i) have nothing of their own to grade: their WLANs come from the WLC.
+Their DHCP address and associated clients appear only while the simulation runs. See [LAP_gradable_items.md](devices/LAP_gradable_items.md).
+
+**Autonomous access points** (AccessPoint-PT, -A, -N, -AC): `Wireless > SSID`, `SSID BroadCast`, `Security Mode > Authen Type`
+(`0`, `1` WEP, `2` WPA-PSK, `4` WPA2-PSK), `Encryption Type`, `PassPhrase`, `WEP Key`, `Coverage Range` (meters),
+`2.4Ghz Channel` / `5Ghz Channel` (the channel number; `0` = no radio for that band), and `Ports > Port 1 > Power` (radio on/off).
+The authentication change only sticks once the key is entered: a WEP key needs **Return**. See [AccessPoint_gradable_items.md](devices/AccessPoint_gradable_items.md).
 
 **Home wireless router:** `Internet Connection` `0` DHCP, `2` static. `Ports > Internet > DHCP client enable`.
 LAN DHCP under `DHCP Server > Pools > <pool> > …`.
@@ -188,8 +201,8 @@ and the command that produced it. The `.csv` has the same data for sorting and f
 | Switches | [C9200L-24T-4G-E](devices/C9200L-24T-4G-E_gradable_items.md), [2960-24TT](devices/2960-24TT_gradable_items.md), [2950-24](devices/2950-24_gradable_items.md), [2950T-24](devices/2950T-24_gradable_items.md), [3560-24PS](devices/3560-24PS_gradable_items.md), [3650-24PS](devices/3650-24PS_gradable_items.md), [Switch-PT](devices/Switch-PT_gradable_items.md) |
 | Industrial switches | [IE-2000](devices/IE-2000_gradable_items.md), [IE-3400](devices/IE-3400_gradable_items.md), [IE-9320](devices/IE-9320_gradable_items.md) |
 | Hosts | [PC](devices/PC_gradable_items.md), [Laptop](devices/Laptop_gradable_items.md), [Server](devices/Server_gradable_items.md), [TabletPC](devices/TabletPC-PT_gradable_items.md) |
-| Wireless infrastructure | [WLC-3504](devices/WLC-3504_gradable_items.csv) and [HomeRouter-PT-AC](devices/HomeRouter-PT-AC_gradable_items.csv) (item lists with defaults) |
+| Wireless infrastructure | [WLCs](devices/WLC_gradable_items.md) (3504, 2504, PT), [lightweight APs](devices/LAP_gradable_items.md) (LAP-PT, 3702i), [access points](devices/AccessPoint_gradable_items.md) (AccessPoint-PT, -A, -N, -AC), and [HomeRouter-PT-AC](devices/HomeRouter-PT-AC_gradable_items.csv) (item list with defaults) |
 
 [`router_switch_matrix.md`](router_switch_matrix.md) shows which routers and switches support each section of items.
 
-**Not covered yet:** IoT devices, firewalls (ASA), access points, IP phones, and other end devices.
+**Not covered yet:** IoT devices, firewalls (ASA), IP phones, and other end devices.

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Autonomous access points (AccessPoint-PT, -A, -N, -AC):
+gradable items (PT 9.2)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<h1
+id="autonomous-access-points-accesspoint-pt--a--n--ac-gradable-items-pt-92">Autonomous
+access points (AccessPoint-PT, -A, -N, -AC): gradable items (PT
+9.2)</h1>
+<p>Full item lists with defaults:
+<code>AccessPoint-PT_gradable_items.csv</code>,
+<code>AccessPoint-PT-A_gradable_items.csv</code>,
+<code>AccessPoint-PT-N_gradable_items.csv</code>,
+<code>AccessPoint-PT-AC_gradable_items.csv</code>.</p>
+<p>These are the stand-alone access points: Port 0 is Ethernet, Port 1
+is the radio. They're configured on the <strong>Config tab &gt; Port
+1</strong> (no CLI). Values were found by changing each setting and
+reading the tree. All of them survived save and reopen.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+<th>Default</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Wireless &gt; SSID</code></td>
+<td>SSID</td>
+<td><code>Default</code></td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>Wireless &gt; SSID BroadCast</code></td>
+<td>SSID broadcast</td>
+<td><code>1</code></td>
+<td><code>1</code> on, <code>0</code> hidden. The Config tab has no
+control for it, so students can't change it there.</td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; Authen Type</code></td>
+<td>Authentication</td>
+<td><code>0</code></td>
+<td><code>0</code> Disabled, <code>1</code> WEP, <code>2</code> WPA-PSK,
+<code>4</code> WPA2-PSK. The AP offers no Enterprise option.</td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; Encryption Type</code></td>
+<td>Cipher</td>
+<td><code>0</code></td>
+<td><code>1</code> WEP 40/64-bit, <code>4</code> AES (both seen in the
+GUI; AES is the default for WPA/WPA2-PSK). <code>2</code> WEP
+104/128-bit and <code>3</code> TKIP follow the shared code table but
+weren't selected on the AP.</td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; PassPhrase</code></td>
+<td>WPA/WPA2 pre-shared key, plain text</td>
+<td>empty</td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Security Mode &gt; WEP Key</code></td>
+<td>WEP key, plain text</td>
+<td>empty</td>
+<td>10 or 26 hex digits</td>
+</tr>
+<tr>
+<td><code>Wireless &gt; Coverage Range</code></td>
+<td>Coverage range in meters</td>
+<td><code>140</code> (-A <code>120</code>, -N <code>250</code>)</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code>Wireless &gt; 2.4Ghz Channel</code></td>
+<td>2.4 GHz channel number</td>
+<td><code>6</code> (AccessPoint-PT, -N); <code>0</code> on -A and -AC,
+which have no 2.4 GHz radio</td>
+<td><code>1</code>–<code>11</code></td>
+</tr>
+<tr>
+<td><code>Wireless &gt; 5Ghz Channel</code></td>
+<td>5 GHz channel number</td>
+<td><code>112</code> (-A, -N, -AC); <code>0</code> on AccessPoint-PT,
+which has no 5 GHz radio</td>
+<td><code>36</code>–<code>165</code></td>
+</tr>
+<tr>
+<td><code>Ports &gt; Port 1 &gt; Power</code> /
+<code>Port Up</code></td>
+<td>Radio on (Port Status checkbox)</td>
+<td><code>1</code></td>
+<td><code>0</code> off, <code>1</code> on</td>
+</tr>
+<tr>
+<td><code>Ports &gt; Port 1 &gt; Wireless Links &gt; …</code></td>
+<td>Associated clients (while the simulation runs)</td>
+<td>empty</td>
+<td><code>Type</code> = <code>5</code></td>
+</tr>
+<tr>
+<td><code>Ports &gt; Port 0 &gt; Link to &lt;device&gt; &gt; …</code></td>
+<td>Ethernet cabling</td>
+<td>none</td>
+<td>as on any device</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Radios by model</strong> (Port 1 <code>Port Type</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Port 0</th>
+<th>Radio</th>
+<th>Bands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AccessPoint-PT</td>
+<td>FastEthernet (<code>3</code>)</td>
+<td><code>9</code>, 802.11b/g</td>
+<td>2.4 GHz</td>
+</tr>
+<tr>
+<td>AccessPoint-PT-A</td>
+<td>FastEthernet (<code>3</code>)</td>
+<td><code>11</code>, 802.11a</td>
+<td>5 GHz</td>
+</tr>
+<tr>
+<td>AccessPoint-PT-N</td>
+<td>FastEthernet (<code>3</code>)</td>
+<td><code>10</code>, 802.11n</td>
+<td>both items present (2.4 GHz <code>6</code>, 5 GHz
+<code>112</code>)</td>
+</tr>
+<tr>
+<td>AccessPoint-PT-AC</td>
+<td>GigabitEthernet (<code>4</code>)</td>
+<td><code>45</code>, 802.11ac</td>
+<td>5 GHz</td>
+</tr>
+</tbody>
+</table>
+<h2 id="traps">Traps</h2>
+<ul>
+<li><strong>Authentication only changes when the key is
+committed.</strong> Clicking WPA-PSK or WPA2-PSK changed nothing until a
+passphrase was typed. Clicking WEP changed nothing until the WEP key
+field got a <strong>Return</strong>; Tab didn't commit it. Tell students
+to press Return after typing a key, then check the setting stuck.</li>
+<li>Switching from WPA-PSK to WPA2-PSK, once a passphrase exists,
+changes <code>Authen Type</code> right away.</li>
+<li>An old key stays in the live tree after changing modes (a PSK
+<code>PassPhrase</code> was still there with WEP selected). After save
+and reopen only the active mode's key was kept. Don't grade the inactive
+key.</li>
+<li>The AP has no IP address of its own (no IP items), so there's
+nothing to address-grade on it.</li>
+</ul>
+</body>
+</html>

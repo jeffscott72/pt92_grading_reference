@@ -404,8 +404,8 @@ added with the server powered off. It creates
 <code>FastEthernet1</code>.</li>
 </ul>
 <h2 id="wireless">Wireless</h2>
-<p>Same codes on laptops/PCs, the Linksys and home wireless routers, and
-the WLC-3504:</p>
+<p>Same codes on laptops/PCs, the Linksys and home wireless routers, the
+WLCs and the autonomous access points:</p>
 <table>
 <thead>
 <tr>
@@ -473,11 +473,41 @@ the WLC-3504:</p>
 <p><strong>Can't be graded:</strong> a laptop's 802.1X selection, the
 router's network mode, radio band, channel and channel width, and the
 Linksys WRT300N's <code>RADIUS Server IP</code> (stays empty even after
-saving).</p>
-<p><strong>WLC-3504:</strong>
-<code>CAPWAP Wireless &gt; Wireless LANs &gt; &lt;WLAN&gt; &gt; Enabled</code>
-and <code>&gt; Security Mode &gt; Authen Type</code> /
-<code>PassPhrase</code>. Configured only through its https web page.</p>
+saving). Access points, by contrast, do store their channel.</p>
+<p><strong>Wireless LAN controllers</strong> (WLC-3504, WLC-2504,
+WLC-PT), configured only through the https web page: each WLAN is
+<code>CAPWAP Wireless &gt; Wireless LANs &gt; &lt;profile name&gt; &gt; …</code>
+with <code>SSID</code>, <code>Enabled</code>
+(<code>1</code>/<code>0</code>), <code>VLAN</code> (<code>0</code> =
+management interface), <code>Security Mode &gt; Authen Type</code> /
+<code>Encryption Type</code> / <code>PassPhrase</code> /
+<code>Radius Server Address</code>. Also gradable: AP groups
+(<code>AP Groups &gt; &lt;group&gt; &gt; WLANs &gt; &lt;profile&gt;</code>),
+RADIUS servers
+(<code>Security &gt; RADIUS Servers &gt; 1 &gt; Address / Port / Secret</code>),
+interfaces (<code>Ports &gt; management</code> and dynamic interfaces
+with <code>IP Address</code>, <code>VLAN Identifier</code>,
+<code>Port Gateway</code>, <code>DHCP Server IP</code>), the internal
+DHCP server, and SNMP communities and traps. Joined APs appear under
+<code>AP Groups &gt; &lt;group&gt; &gt; Access Points</code> only while
+the simulation runs. See <a
+href="devices/WLC_gradable_items.html">WLC_gradable_items.md</a>.</p>
+<p><strong>Lightweight APs</strong> (LAP-PT, 3702i) have nothing of
+their own to grade: their WLANs come from the WLC. Their DHCP address
+and associated clients appear only while the simulation runs. See <a
+href="devices/LAP_gradable_items.html">LAP_gradable_items.md</a>.</p>
+<p><strong>Autonomous access points</strong> (AccessPoint-PT, -A, -N,
+-AC): <code>Wireless &gt; SSID</code>, <code>SSID BroadCast</code>,
+<code>Security Mode &gt; Authen Type</code> (<code>0</code>,
+<code>1</code> WEP, <code>2</code> WPA-PSK, <code>4</code> WPA2-PSK),
+<code>Encryption Type</code>, <code>PassPhrase</code>,
+<code>WEP Key</code>, <code>Coverage Range</code> (meters),
+<code>2.4Ghz Channel</code> / <code>5Ghz Channel</code> (the channel
+number; <code>0</code> = no radio for that band), and
+<code>Ports &gt; Port 1 &gt; Power</code> (radio on/off). The
+authentication change only sticks once the key is entered: a WEP key
+needs <strong>Return</strong>. See <a
+href="devices/AccessPoint_gradable_items.html">AccessPoint_gradable_items.md</a>.</p>
 <p><strong>Home wireless router:</strong>
 <code>Internet Connection</code> <code>0</code> DHCP, <code>2</code>
 static. <code>Ports &gt; Internet &gt; DHCP client enable</code>. LAN
@@ -658,16 +688,19 @@ href="devices/TabletPC-PT_gradable_items.html">TabletPC</a></td>
 </tr>
 <tr>
 <td>Wireless infrastructure</td>
-<td><a href="devices/WLC-3504_gradable_items.csv">WLC-3504</a> and <a
+<td><a href="devices/WLC_gradable_items.html">WLCs</a> (3504, 2504, PT),
+<a href="devices/LAP_gradable_items.html">lightweight APs</a> (LAP-PT,
+3702i), <a href="devices/AccessPoint_gradable_items.html">access
+points</a> (AccessPoint-PT, -A, -N, -AC), and <a
 href="devices/HomeRouter-PT-AC_gradable_items.csv">HomeRouter-PT-AC</a>
-(item lists with defaults)</td>
+(item list with defaults)</td>
 </tr>
 </tbody>
 </table>
 <p><a
 href="router_switch_matrix.html"><code>router_switch_matrix.md</code></a>
 shows which routers and switches support each section of items.</p>
-<p><strong>Not covered yet:</strong> IoT devices, firewalls (ASA),
-access points, IP phones, and other end devices.</p>
+<p><strong>Not covered yet:</strong> IoT devices, firewalls (ASA), IP
+phones, and other end devices.</p>
 </body>
 </html>

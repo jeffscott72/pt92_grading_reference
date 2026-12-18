@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Wireless LAN controllers (WLC-3504, WLC-2504, WLC-PT): gradable
+items (PT 9.2)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<h1
+id="wireless-lan-controllers-wlc-3504-wlc-2504-wlc-pt-gradable-items-pt-92">Wireless
+LAN controllers (WLC-3504, WLC-2504, WLC-PT): gradable items (PT
+9.2)</h1>
+<p>Full item lists with defaults:
+<code>WLC-3504_gradable_items.csv</code>,
+<code>WLC-2504_gradable_items.csv</code>,
+<code>WLC-PT_gradable_items.csv</code>. Lightweight APs that join a WLC:
+<a href="LAP_gradable_items.html">LAP_gradable_items.md</a>.</p>
+<h2 id="how-the-values-were-found">How the values were found</h2>
+<ul>
+<li><strong>Defaults:</strong> a new device of each model.</li>
+<li><strong>Configured values:</strong> the 17 WLC sample networks that
+ship with Packet Tracer 9.2
+(<code>saves/01 Networking/Wireless/Wireless LAN/WLC</code> and
+<code>saves/01 Networking/SNMP</code>), read as saved and again after
+fast-forwarding, so the APs joined and clients associated.</li>
+<li><strong>Confirmed by changing them:</strong> in a completed Cisco
+lab, enabling a WLAN and switching its security to WPA2-PSK through the
+WLC's web page both graded correctly.</li>
+</ul>
+<p><strong>How a WLC is configured:</strong> only through its web page,
+from a PC on the management network, over <strong>https</strong>
+(<code>https://&lt;management IP&gt;</code>); <code>http://</code>
+doesn't load. The WLC has no CLI (its command line accepts nothing).</p>
+<h2 id="wlans">WLANs</h2>
+<p>Each WLAN appears as
+<code>CAPWAP Wireless &gt; Wireless LANs &gt; &lt;WLAN profile name&gt; &gt; …</code>
+once it's created. A new WLC has none.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+<th>Values seen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>… &gt; SSID</code></td>
+<td>The WLAN's SSID (can differ from the profile name)</td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>… &gt; Enabled</code></td>
+<td>WLAN status</td>
+<td><code>1</code> enabled, <code>0</code> disabled</td>
+</tr>
+<tr>
+<td><code>… &gt; VLAN</code></td>
+<td>VLAN of the interface the WLAN is mapped to</td>
+<td><code>0</code> management (untagged) interface; otherwise the VLAN
+number, e.g. <code>10</code>, <code>20</code></td>
+</tr>
+<tr>
+<td><code>… &gt; Security Mode &gt; Authen Type</code></td>
+<td>Security mode</td>
+<td><code>0</code> open, <code>1</code> WEP, <code>4</code> WPA2-PSK,
+<code>5</code> WPA2 Enterprise (802.1X with RADIUS). Same code table as
+the hosts and APs (<code>2</code> WPA-PSK, <code>3</code> WPA
+Enterprise).</td>
+</tr>
+<tr>
+<td><code>… &gt; Security Mode &gt; Encryption Type</code></td>
+<td>Cipher</td>
+<td><code>1</code> WEP 64-bit, <code>4</code> AES (seen with both
+WPA2-PSK and WPA2 Enterprise)</td>
+</tr>
+<tr>
+<td><code>… &gt; Security Mode &gt; PassPhrase</code></td>
+<td>Pre-shared key, plain text</td>
+<td>text, e.g. an 8+ character PSK, or the WEP key</td>
+</tr>
+<tr>
+<td><code>… &gt; Security Mode &gt; WEP Key</code></td>
+<td>Mirrors the same text as <code>PassPhrase</code></td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>… &gt; Security Mode &gt; Radius Server Address</code></td>
+<td>RADIUS server chosen for this WLAN</td>
+<td>address, blank when none</td>
+</tr>
+<tr>
+<td><code>… &gt; Security Mode &gt; Radius Shared Secret</code></td>
+<td>Shared secret for that server (filled on WLC-PT; blank on the
+3504/2504, which keep it in the RADIUS server list)</td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>… &gt; Central Switching</code> /
+<code>Central Authentication</code></td>
+<td>Central switching / authentication flags</td>
+<td><code>1</code> in the WLC-3504 samples built in its newer GUI,
+<code>0</code> in older samples. Meaning not confirmed (likely
+FlexConnect local switching/authentication = <code>0</code>). Don't
+grade these without testing.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ap-groups">AP groups</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+<th>Values seen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CAPWAP Wireless &gt; AP Groups &gt; &lt;group&gt; &gt; WLANs &gt; &lt;profile&gt;</code></td>
+<td>WLAN assigned to the AP group; value = profile name</td>
+<td><code>default-group</code> always exists; extra groups (e.g.
+<code>group2</code>) appear when created</td>
+</tr>
+<tr>
+<td><code>CAPWAP Wireless &gt; AP Groups &gt; &lt;group&gt; &gt; Access Points &gt; &lt;AP name&gt;</code></td>
+<td>Lightweight AP joined in the group; value = AP display name</td>
+<td><strong>Blank in a saved file.</strong> Filled only after the APs
+join the WLC while the simulation runs (one fast-forward was
+enough).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radius-servers-wlc-3504-and-wlc-2504">RADIUS servers (WLC-3504
+and WLC-2504)</h2>
+<p><code>CAPWAP Wireless &gt; Security &gt; RADIUS Servers &gt; &lt;index&gt; &gt; Address / Port / Secret</code>,
+e.g. <code>1 &gt; Address</code> = <code>10.0.0.1</code>,
+<code>1 &gt; Port</code> = <code>1645</code>, <code>1 &gt; Secret</code>
+= the shared secret in plain text. The WLAN then points at the server
+through <code>Security Mode &gt; Radius Server Address</code>.</p>
+<h2 id="interfaces-and-addressing">Interfaces and addressing</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ports &gt; management &gt; IP Address</code> /
+<code>Subnet Mask</code> / <code>Port Gateway</code></td>
+<td>Management interface address, mask and gateway (set in the startup
+wizard or Controller &gt; Interfaces)</td>
+</tr>
+<tr>
+<td><code>Ports &gt; Vlan1 &gt; IP Address</code> /
+<code>Subnet Mask</code></td>
+<td>Holds the same address as the management interface</td>
+</tr>
+<tr>
+<td><code>Ports &gt; management &gt; VLAN Identifier</code></td>
+<td>Management VLAN tag; <code>0</code> untagged</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;dynamic interface&gt; &gt; …</code></td>
+<td>One entry per dynamic interface, named as created (e.g.
+<code>vlan10</code>): <code>IP Address</code>, <code>Subnet Mask</code>,
+<code>Port Gateway</code>, <code>VLAN Identifier</code> (e.g.
+<code>10</code>), <code>DHCP Server IP</code> (the DHCP server clients
+are relayed to), <code>Physical Port Number</code></td>
+</tr>
+<tr>
+<td><code>Ports &gt; virtual &gt; IP Address</code></td>
+<td>Virtual interface address, e.g. <code>192.0.2.1</code>
+(<code>0.0.0.0</code> on older samples)</td>
+</tr>
+<tr>
+<td><code>Ports &gt; GigabitEthernet1…5 &gt; Link to &lt;device&gt; &gt; …</code></td>
+<td>Cabling items, as on any device (<code>Type</code>,
+<code>Connects to &lt;port&gt;</code>)</td>
+</tr>
+<tr>
+<td><code>Default Gateway</code></td>
+<td>WLC default gateway</td>
+</tr>
+</tbody>
+</table>
+<h2 id="internal-dhcp-server">Internal DHCP server</h2>
+<p><code>DHCP Server List &gt; DHCP Server &gt; Pools &gt; &lt;pool&gt; &gt; …</code>
+(and an identical copy under
+<code>DHCP Server List &gt; DHCP &gt; …</code>):
+<code>Network Address</code>, <code>Default Gateway</code>,
+<code>Subnet mask</code>, <code>Start IP address</code>,
+<code>Max Users</code>, <code>DNS Server</code>,
+<code>TFTP Server</code>, <code>WLC Address</code>,
+<code>Domain Name</code>, and <code>IPs</code> (the whole pool as one
+multi-line text). <code>DHCP Enable</code> is <code>1</code> when the
+internal DHCP server is on. A new WLC-3504 has a
+<code>day0-dhcp-mgmt</code> pool and a WLC-2504 has a
+<code>WebExpressSetup</code> pool, both on 192.168.1.0/28 for first-time
+setup. WLC-PT has none.</p>
+<h2 id="snmp-wlc-3504">SNMP (WLC-3504)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SNMP &gt; SNMP Communities &gt; &lt;name&gt;</code></td>
+<td>Community and its access</td>
+<td><code>public</code> = <code>0</code>, <code>private</code> =
+<code>1</code>, matching Cisco's defaults (public read-only, private
+read-write)</td>
+</tr>
+<tr>
+<td><code>SNMP &gt; SNMP Trap Configs &gt; Port Status / Config Save / Max Clients Limit Reach / AP Register / User Authentication / Radius Server Not Responding</code></td>
+<td>Trap on (<code>1</code>) or off (<code>0</code>)</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>SNMP &gt; SNMP Trap Configs &gt; Max Clients Limit Threshold</code></td>
+<td>Threshold, percent</td>
+<td><code>90</code></td>
+</tr>
+<tr>
+<td><code>SNMP &gt; Trap Receivers &gt; …</code></td>
+<td>One entry per trap receiver</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<p>WLC-2504 and WLC-PT have only empty <code>SNMP Communities</code> and
+<code>Trap Receivers</code> containers.</p>
+<h2 id="model-differences">Model differences</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>WLC-3504</th>
+<th>WLC-2504</th>
+<th>WLC-PT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ethernet ports</td>
+<td>GigabitEthernet1–5</td>
+<td>GigabitEthernet1–4</td>
+<td>GigabitEthernet0</td>
+</tr>
+<tr>
+<td><code>management</code> / <code>virtual</code> interfaces</td>
+<td>yes</td>
+<td>yes</td>
+<td>no (<code>Vlan1</code> only)</td>
+</tr>
+<tr>
+<td>RADIUS server list</td>
+<td>yes</td>
+<td>yes</td>
+<td>no; the server and secret are stored per WLAN</td>
+</tr>
+<tr>
+<td>Day-0 DHCP pool</td>
+<td><code>day0-dhcp-mgmt</code></td>
+<td><code>WebExpressSetup</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>SNMP trap settings</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<h2 id="grading-notes">Grading notes</h2>
+<ul>
+<li>Grade WLAN items by their <strong>profile name</strong> path. If
+students may name the profile differently, the item won't match. Tell
+them the exact profile name, or grade <code>SSID</code> on a profile
+name you give them.</li>
+<li><code>AP Groups &gt; … &gt; Access Points</code> and the LAPs'
+addresses exist only while the simulation runs. Packet Tracer grades the
+live network, so they work in Check Results, but a starter file saved
+before the APs joined shows them blank.</li>
+<li><code>PassPhrase</code>, <code>WEP Key</code> and
+<code>Radius Shared Secret</code> are stored in plain text, so the exact
+key is graded.</li>
+<li>The WLC's web login itself (admin user and password) isn't a
+gradable item.</li>
+</ul>
+</body>
+</html>
