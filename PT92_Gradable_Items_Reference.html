@@ -674,6 +674,92 @@ gateway's values.</li>
 <li>The thermostat's temperature changes on its own; don't grade
 it.</li>
 </ul>
+<h3 id="asa-firewalls">ASA firewalls</h3>
+<p>The 5506-X, 5505 and ISA-3000 store most of their settings as
+items:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Set by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; NameIf</code> /
+<code>Security Level</code> / <code>IP Address</code></td>
+<td><code>nameif</code>, <code>security-level</code> (<code>-1</code>
+when unset), <code>ip address</code></td>
+</tr>
+<tr>
+<td><code>Routes &gt; Static Routes &gt; 0.0.0.0-0-&lt;port&gt;-0</code></td>
+<td><code>route outside 0.0.0.0 0.0.0.0 &lt;next hop&gt;</code>:
+<strong>the next hop isn't in the item</strong></td>
+</tr>
+<tr>
+<td><code>Asa Object List &gt; &lt;name&gt; &gt; Address</code> /
+<code>Nat</code></td>
+<td><code>object network &lt;name&gt;</code> with
+<code>subnet</code>/<code>host</code> and
+<code>nat (…) dynamic interface</code> or
+<code>static &lt;ip&gt;</code></td>
+</tr>
+<tr>
+<td><code>ACL &gt; &lt;name&gt;</code></td>
+<td>all <code>access-list &lt;name&gt; extended …</code> statements, in
+order; <code>eq 80</code> is stored as <code>eq www</code></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Access-group In</code>,
+<code>Access-Group List &gt; &lt;n&gt;</code></td>
+<td><code>access-group &lt;acl&gt; in interface &lt;nameif&gt;</code></td>
+</tr>
+<tr>
+<td><code>User Names &gt; &lt;user&gt;</code></td>
+<td><code>username … password …</code> (hashed; a different password
+fails)</td>
+</tr>
+<tr>
+<td><code>AAA &gt; Authentication &gt; Authentication SSH</code></td>
+<td><code>aaa authentication ssh console LOCAL</code>
+(<code>1</code>)</td>
+</tr>
+<tr>
+<td><code>Management Access List &gt; &lt;n&gt;</code> /
+<code>Ssh Timeout</code> / <code>Telnet Timeout</code></td>
+<td><code>ssh …</code>, <code>telnet …</code> lines (numbered telnet
+first, then ssh), and the timeouts</td>
+</tr>
+<tr>
+<td><code>DHCP Server List &gt; DHCP Server (&lt;nameif&gt;) &gt; …</code></td>
+<td><code>dhcpd address</code>, <code>dhcpd dns</code>,
+<code>dhcpd enable</code></td>
+</tr>
+<tr>
+<td>5505
+<code>Ports &gt; Ethernet0/&lt;n&gt; &gt; Access VLAN</code></td>
+<td><code>switchport access vlan</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>No item of their own:</strong> <code>enable password</code>,
+<code>inspect …</code> lines, <code>dhcpd option 3</code>,
+<code>banner motd</code>. They appear only as saved startup-config lines
+(<code>IOS Configuration &gt; Startup Configuration &gt; LINES</code>)
+after <code>write memory</code>. The running-config has no line items on
+an ASA.</p>
+<p>How they compare (tested in a graded activity):</p>
+<ul>
+<li>Wrong security levels, interface names (case too), object names, ACL
+order, DHCP ranges and access-group interfaces all failed as
+expected.</li>
+<li>A default route to the wrong next hop <strong>passed</strong>. Grade
+the saved <code>route</code> line or a connectivity test instead.</li>
+<li>Typing ssh and telnet lines in another order didn't matter.</li>
+<li><strong>5505:</strong> changing the inside address while the factory
+DHCP pool is enabled silently sets it to <code>0.0.0.0</code>; students
+should run <code>no dhcpd enable inside</code> first.</li>
+</ul>
 <h2 id="wireless">Wireless</h2>
 <p>Same codes on laptops/PCs, the Linksys and home wireless routers, the
 WLCs and the autonomous access points:</p>
@@ -971,7 +1057,7 @@ href="devices/HomeRouter-PT-AC_gradable_items.csv">HomeRouter-PT-AC</a>
 <p><a
 href="router_switch_matrix.html"><code>router_switch_matrix.md</code></a>
 shows which routers and switches support each section of items.</p>
-<p><strong>Not covered yet:</strong> firewalls (ASA), other end devices,
-and IoT programming (MCU/SBC code, server rules).</p>
+<p><strong>Not covered yet:</strong> other end devices, IoT programming
+(MCU/SBC code, server rules), and ASA VPN and WebVPN.</p>
 </body>
 </html>

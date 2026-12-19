@@ -42,6 +42,7 @@ graded with correct and incorrect answers. The reference lists what each one acc
 Server services (DHCP, DNS, FTP, AAA, email, NTP, HTTP) were tested the same way; see "Server services" in the reference.
 So was Call Manager Express on a router; see "IP phones and voice" in the reference.
 IoT registration and device states were tested in a new Activity Wizard activity; see "IoT devices" in the reference.
+So were ASA firewalls (5506-X and 5505); see "ASA firewalls" in the reference.
 
 **Passwords and secrets grade by hash, and that works.** Packet Tracer uses a fixed salt (`$1$mERr$…`), so a student
 who types the right password produces exactly the expected hash. Students choosing their own password won't match, so give them the password.
@@ -75,6 +76,8 @@ Check your lab against this list. Each item was seen in testing.
 | **Voice tags and ranges are in the item path** | `ephone-dn 1`, `ephone 1`, `dial-peer voice 10` and `auto assign 1 to 5` each name their items, so a student who picks other tag numbers or another range fails those items. Ephones created by phones registering are numbered in boot order. | Give the tags and range in the instructions, and check DNs rather than an auto-registered phone's MAC. No item records a call: use a screenshot. |
 | **IoT values the wizard stores can be empty** | When the answer network was taken into the Activity Wizard, a Home Gateway thing's address, username and password were stored empty and the connection statuses `0`, so an exact answer failed them. | Check the expected values of the IoT items before you publish, and untick any you can't correct. |
 | **IoT door open/closed can't be graded** | The Door is drawn closed each time the file opens, and its `door state` item didn't change when a student closed it. Fan and Webcam states graded correctly. | Don't grade the Door's state; use a screenshot. |
+| **ASA next hops aren't graded** | The ASA's static route item holds the network, mask and interface but not the next hop, so a wrong next hop still passed. | Grade the saved `route` line (after `write memory`) or add a connectivity test. |
+| **Saved-config lines can already be right** | Some ASA settings (`enable password`, `inspect icmp`) exist only as saved startup-config lines. With the initial network copied from the answer network, those lines were already there, so a student who never saved still passed. | Start from an unconfigured initial network when you grade saved lines, and tell students to `write memory`. |
 | **Names in Check Results differ a little** | Check Results labels can differ from the Activity Wizard tree (for example `DNS Server IP` vs `DNS Server`, `Pool linksysPool` vs `linksysPool`). | Nothing to fix. Just don't be surprised. |
 | **Score lags after a change** | Right after a change, the score can briefly still reflect the old value. | Students should fast-forward time once before checking. |
 | **IOS-XE syntax varies by model** | The C9200L accepts only `ip domain name` and `no ip domain lookup` (no hyphen). | Use commands every model in your lab accepts. |

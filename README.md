@@ -28,7 +28,7 @@ Where something wasn't tested, the documents say so. Packet Tracer updates can c
 
 ## Not covered yet
 
-Firewalls (ASA), other end devices, and IoT programming (MCU/SBC code, server rules).
+Other end devices, IoT programming (MCU/SBC code, server rules), and ASA VPN and WebVPN.
 
 ## Disclaimer
 

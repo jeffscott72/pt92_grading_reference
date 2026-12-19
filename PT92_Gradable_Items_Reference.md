@@ -193,6 +193,33 @@ How they grade (tested in an Activity Wizard activity with correct and wrong cop
 - Switching a thing from Home Gateway to Remote Server without connecting failed only `IoT Server`; the other items kept the gateway's values.
 - The thermostat's temperature changes on its own; don't grade it.
 
+### ASA firewalls
+
+The 5506-X, 5505 and ISA-3000 store most of their settings as items:
+
+| Item | Set by |
+|---|---|
+| `Ports > <port> > NameIf` / `Security Level` / `IP Address` | `nameif`, `security-level` (`-1` when unset), `ip address` |
+| `Routes > Static Routes > 0.0.0.0-0-<port>-0` | `route outside 0.0.0.0 0.0.0.0 <next hop>`: **the next hop isn't in the item** |
+| `Asa Object List > <name> > Address` / `Nat` | `object network <name>` with `subnet`/`host` and `nat (…) dynamic interface` or `static <ip>` |
+| `ACL > <name>` | all `access-list <name> extended …` statements, in order; `eq 80` is stored as `eq www` |
+| `Ports > <port> > Access-group In`, `Access-Group List > <n>` | `access-group <acl> in interface <nameif>` |
+| `User Names > <user>` | `username … password …` (hashed; a different password fails) |
+| `AAA > Authentication > Authentication SSH` | `aaa authentication ssh console LOCAL` (`1`) |
+| `Management Access List > <n>` / `Ssh Timeout` / `Telnet Timeout` | `ssh …`, `telnet …` lines (numbered telnet first, then ssh), and the timeouts |
+| `DHCP Server List > DHCP Server (<nameif>) > …` | `dhcpd address`, `dhcpd dns`, `dhcpd enable` |
+| 5505 `Ports > Ethernet0/<n> > Access VLAN` | `switchport access vlan` |
+
+**No item of their own:** `enable password`, `inspect …` lines, `dhcpd option 3`, `banner motd`.
+They appear only as saved startup-config lines (`IOS Configuration > Startup Configuration > LINES`) after `write memory`. The running-config has no line items on an ASA.
+
+How they compare (tested in a graded activity):
+
+- Wrong security levels, interface names (case too), object names, ACL order, DHCP ranges and access-group interfaces all failed as expected.
+- A default route to the wrong next hop **passed**. Grade the saved `route` line or a connectivity test instead.
+- Typing ssh and telnet lines in another order didn't matter.
+- **5505:** changing the inside address while the factory DHCP pool is enabled silently sets it to `0.0.0.0`; students should run `no dhcpd enable inside` first.
+
 ## Wireless
 
 Same codes on laptops/PCs, the Linksys and home wireless routers, the WLCs and the autonomous access points:
@@ -292,4 +319,4 @@ and the command that produced it. The `.csv` has the same data for sorting and f
 
 [`router_switch_matrix.md`](router_switch_matrix.md) shows which routers and switches support each section of items.
 
-**Not covered yet:** firewalls (ASA), other end devices, and IoT programming (MCU/SBC code, server rules).
+**Not covered yet:** other end devices, IoT programming (MCU/SBC code, server rules), and ASA VPN and WebVPN.

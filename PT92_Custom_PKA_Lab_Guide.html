@@ -134,7 +134,8 @@ one accepts ("How routing and security items compare"). Server services
 "Server services" in the reference. So was Call Manager Express on a
 router; see "IP phones and voice" in the reference. IoT registration and
 device states were tested in a new Activity Wizard activity; see "IoT
-devices" in the reference.</p>
+devices" in the reference. So were ASA firewalls (5506-X and 5505); see
+"ASA firewalls" in the reference.</p>
 <p><strong>Passwords and secrets grade by hash, and that works.</strong>
 Packet Tracer uses a fixed salt (<code>$1$mERr$…</code>), so a student
 who types the right password produces exactly the expected hash.
@@ -290,6 +291,22 @@ untick any you can't correct.</td>
 <code>door state</code> item didn't change when a student closed it. Fan
 and Webcam states graded correctly.</td>
 <td>Don't grade the Door's state; use a screenshot.</td>
+</tr>
+<tr>
+<td><strong>ASA next hops aren't graded</strong></td>
+<td>The ASA's static route item holds the network, mask and interface
+but not the next hop, so a wrong next hop still passed.</td>
+<td>Grade the saved <code>route</code> line (after
+<code>write memory</code>) or add a connectivity test.</td>
+</tr>
+<tr>
+<td><strong>Saved-config lines can already be right</strong></td>
+<td>Some ASA settings (<code>enable password</code>,
+<code>inspect icmp</code>) exist only as saved startup-config lines.
+With the initial network copied from the answer network, those lines
+were already there, so a student who never saved still passed.</td>
+<td>Start from an unconfigured initial network when you grade saved
+lines, and tell students to <code>write memory</code>.</td>
 </tr>
 <tr>
 <td><strong>Names in Check Results differ a little</strong></td>
