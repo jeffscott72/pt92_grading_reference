@@ -454,6 +454,95 @@ to <code>1</code>)</td>
 added with the server powered off. It creates
 <code>FastEthernet1</code>.</li>
 </ul>
+<h3 id="server-services">Server services</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DHCP Server List &gt; DHCP Server (&lt;port&gt;) &gt; DHCP Enable</code></td>
+<td><code>1</code> on</td>
+</tr>
+<tr>
+<td><code>… &gt; Pools &gt; &lt;pool&gt; &gt; Default Gateway</code> /
+<code>DNS Server</code> / <code>Start IP address</code> /
+<code>Subnet mask</code> / <code>Max Users</code></td>
+<td>as typed</td>
+</tr>
+<tr>
+<td><code>DNS &gt; DNS Enable</code></td>
+<td><code>1</code> on</td>
+</tr>
+<tr>
+<td><code>DNS &gt; Resource Records &gt; &lt;name&gt; &gt; A Records &gt; &lt;address&gt;</code>
+/ <code>CNAME Records &gt; &lt;target&gt;</code> /
+<code>NS Records &gt; &lt;server&gt;</code></td>
+<td>the address / target / server</td>
+</tr>
+<tr>
+<td><code>FTP &gt; User Accounts &gt; &lt;user&gt; &gt; User Password</code>
+/ <code>User Permission</code></td>
+<td>plain text / letters <code>R W D N L</code></td>
+</tr>
+<tr>
+<td><code>ACS &gt; ACS Enabled</code></td>
+<td><code>1</code> on (AAA service; default <code>0</code>)</td>
+</tr>
+<tr>
+<td><code>ACS &gt; Client Records &gt; &lt;client IP&gt;::R</code> (or
+<code>::T</code>) <code>&gt; Client Name</code> /
+<code>Secret String</code> / <code>Server Type</code></td>
+<td><code>R</code>/<code>1</code> RADIUS, <code>T</code>/<code>0</code>
+TACACS+; secret in plain text</td>
+</tr>
+<tr>
+<td><code>ACS &gt; User Setup &gt; &lt;user&gt; &gt; User Password</code></td>
+<td>plain text</td>
+</tr>
+<tr>
+<td><code>Email Server &gt; Domain Name</code>,
+<code>Email Server &gt; Users &gt; &lt;user&gt; &gt; User Password</code></td>
+<td>as typed</td>
+</tr>
+<tr>
+<td><code>NTP &gt; Authentication</code> / <code>Key</code> /
+<code>Password</code></td>
+<td><code>1</code> on / key number / plain text</td>
+</tr>
+<tr>
+<td><code>HTTP &gt; HTTP Enable</code>,
+<code>HTTPS &gt; HTTPS Enable</code>, <code>FTP &gt; FTP Enable</code>,
+<code>TFTP &gt; TFTP Enable</code>,
+<code>SYSLOG Server &gt; Service</code></td>
+<td><code>1</code> on (all on by default)</td>
+</tr>
+<tr>
+<td><code>TFTP &gt; ServerFiles &gt; &lt;file&gt;</code></td>
+<td><code>tftp:/&lt;name&gt;</code>: a config copied to the server</td>
+</tr>
+</tbody>
+</table>
+<p>How they compare (tested in a graded activity):</p>
+<ul>
+<li><strong>Names are case-sensitive, except DNS record names.</strong>
+A DHCP pool name, FTP user, AAA client name or email domain in a
+different case failed; <code>WWW.LAB.COM</code> matched an A record for
+<code>www.lab.com</code>. A CNAME <strong>target</strong> in capitals
+failed, and a trailing dot on a record name failed.</li>
+<li><strong>The pool name is in the item path,</strong> so a pool named
+differently fails every item in it, even with the right addresses.</li>
+<li><strong>An AAA client is identified by its IP and type.</strong>
+Adding it as TACACS+ instead of RADIUS failed its name, type and
+secret.</li>
+<li><strong>Secrets and passwords are compared exactly</strong>, case
+included.</li>
+<li>DHCP excluded addresses have no item on a server. DHCPv6 and IoE
+registration weren't tested.</li>
+</ul>
 <h2 id="wireless">Wireless</h2>
 <p>Same codes on laptops/PCs, the Linksys and home wireless routers, the
 WLCs and the autonomous access points:</p>

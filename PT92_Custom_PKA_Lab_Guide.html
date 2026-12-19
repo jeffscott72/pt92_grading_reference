@@ -129,7 +129,9 @@ home router WAN DHCP and LAN DHCP DNS, host DHCP client</td>
 <p>Router-on-a-stick subinterfaces and static routes were also checked
 in graded Cisco activities, and OSPF, ACLs and NAT in a test activity
 graded with correct and incorrect answers. The reference lists what each
-one accepts ("How routing and security items compare").</p>
+one accepts ("How routing and security items compare"). Server services
+(DHCP, DNS, FTP, AAA, email, NTP, HTTP) were tested the same way; see
+"Server services" in the reference.</p>
 <p><strong>Passwords and secrets grade by hash, and that works.</strong>
 Packet Tracer uses a fixed salt (<code>$1$mERr$…</code>), so a student
 who types the right password produces exactly the expected hash.
@@ -251,6 +253,14 @@ without it still passed. Setting only the OSPF hello interval leaves the
 dead interval at <code>40</code>.</td>
 <td>Grade the running-config line
 <code>ip nat inside source list … overload</code> to require PAT.</td>
+</tr>
+<tr>
+<td><strong>Names typed in server services</strong></td>
+<td>A DHCP pool name, FTP user, AAA client name or email domain in a
+different letter case failed, and a misnamed pool fails every item in
+it. DNS record names were the exception (case didn't matter), but a
+CNAME target did.</td>
+<td>Give exact names in the instructions, including case.</td>
 </tr>
 <tr>
 <td><strong>Names in Check Results differ a little</strong></td>

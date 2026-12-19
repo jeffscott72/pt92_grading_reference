@@ -123,6 +123,32 @@ assessment tree and in Check Results. All values were observed in Packet Tracer 
 - `ipv6config` writes its gateway into the IPv4 `Default Gateway` too. Have students run `ipconfig` last.
 - A Server-PT's second NIC (`PT-HOST-NM-1CFE`) can only be added with the server powered off. It creates `FastEthernet1`.
 
+### Server services
+
+| Item | Values |
+|---|---|
+| `DHCP Server List > DHCP Server (<port>) > DHCP Enable` | `1` on |
+| `… > Pools > <pool> > Default Gateway` / `DNS Server` / `Start IP address` / `Subnet mask` / `Max Users` | as typed |
+| `DNS > DNS Enable` | `1` on |
+| `DNS > Resource Records > <name> > A Records > <address>` / `CNAME Records > <target>` / `NS Records > <server>` | the address / target / server |
+| `FTP > User Accounts > <user> > User Password` / `User Permission` | plain text / letters `R W D N L` |
+| `ACS > ACS Enabled` | `1` on (AAA service; default `0`) |
+| `ACS > Client Records > <client IP>::R` (or `::T`) `> Client Name` / `Secret String` / `Server Type` | `R`/`1` RADIUS, `T`/`0` TACACS+; secret in plain text |
+| `ACS > User Setup > <user> > User Password` | plain text |
+| `Email Server > Domain Name`, `Email Server > Users > <user> > User Password` | as typed |
+| `NTP > Authentication` / `Key` / `Password` | `1` on / key number / plain text |
+| `HTTP > HTTP Enable`, `HTTPS > HTTPS Enable`, `FTP > FTP Enable`, `TFTP > TFTP Enable`, `SYSLOG Server > Service` | `1` on (all on by default) |
+| `TFTP > ServerFiles > <file>` | `tftp:/<name>`: a config copied to the server |
+
+How they compare (tested in a graded activity):
+
+- **Names are case-sensitive, except DNS record names.** A DHCP pool name, FTP user, AAA client name or email domain in a different case
+  failed; `WWW.LAB.COM` matched an A record for `www.lab.com`. A CNAME **target** in capitals failed, and a trailing dot on a record name failed.
+- **The pool name is in the item path,** so a pool named differently fails every item in it, even with the right addresses.
+- **An AAA client is identified by its IP and type.** Adding it as TACACS+ instead of RADIUS failed its name, type and secret.
+- **Secrets and passwords are compared exactly**, case included.
+- DHCP excluded addresses have no item on a server. DHCPv6 and IoE registration weren't tested.
+
 ## Wireless
 
 Same codes on laptops/PCs, the Linksys and home wireless routers, the WLCs and the autonomous access points:
