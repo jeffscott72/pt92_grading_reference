@@ -286,6 +286,23 @@ Cable items appear on **both** ends while a cable is connected:
 
 Packet Tracer lets any cable join any two ports, so `Type` records what the student picked even when it can't work.
 
+## Connectivity tests
+
+| Setting | Values |
+|---|---|
+| Source | the PDUs (Simple or Complex) in the answer network's **first scenario** |
+| Test Condition | `Do Not Test` (not counted), `Successful`, `Fail` |
+| Points | per test, default `1` |
+
+Tested in a graded activity:
+
+- Tests run when the student clicks Check Results and are counted there with the items; the Completion line leaves them out.
+- The answer network's PDUs are used. The student deleting their own PDUs changed nothing.
+- Tests caught an ACL that was defined but not applied, and an interface left shut down, which the items didn't.
+  They also passed working alternatives (a different ACL, a default route) that failed the items.
+- A `Fail` test passed whenever the path was broken for any reason.
+- Router static route items include the next hop; ASA route items don't.
+
 ## Port Type codes
 
 `Ports > <port> > Port Type` is the port's media, whatever its name:

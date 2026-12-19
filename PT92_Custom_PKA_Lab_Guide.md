@@ -18,7 +18,10 @@ and the codes Packet Tracer uses for its values.
   and SSH-only VTY lines show `Transport Input = 2`. Check Results shows these numbers, so keep the reference handy.
 - **Two percentages.** *Items* percentage = items correct ÷ items ticked. *Points* percentage weights each item by
   the points you give it. A troubleshooting lab can differ noticeably between the two (one CCNA1 starter showed 9.1% of items but 6.25% of points).
-- **Connectivity tests** (Activity Wizard > Connectivity Tests) are graded too. Their expected value is simply pass.
+- **Connectivity tests** are the PDUs in the answer network's first scenario. In Activity Wizard > Answer Network > Connectivity Test,
+  set each one to `Successful` or `Fail` (or `Do Not Test`) and give it points. They are sent through the student's network when the student
+  clicks **Check Results**, and they count there (3 items + 3 tests showed `5/6`). The Completion line doesn't include them: it shows `100%*`
+  until every item is right, whatever the tests say.
 - **Devices are matched by the device, not its label.** Renaming a device the student added (display name or hostname) did
   not lower the score in testing. Grade `Host Name` explicitly if the name matters.
 - **Items only exist when something creates them.** A port-security, EtherChannel, HSRP, ACL or cable item appears in the
@@ -78,6 +81,9 @@ Check your lab against this list. Each item was seen in testing.
 | **IoT door open/closed can't be graded** | The Door is drawn closed each time the file opens, and its `door state` item didn't change when a student closed it. Fan and Webcam states graded correctly. | Don't grade the Door's state; use a screenshot. |
 | **ASA next hops aren't graded** | The ASA's static route item holds the network, mask and interface but not the next hop, so a wrong next hop still passed. | Grade the saved `route` line (after `write memory`) or add a connectivity test. |
 | **Saved-config lines can already be right** | Some ASA settings (`enable password`, `inspect icmp`) exist only as saved startup-config lines. With the initial network copied from the answer network, those lines were already there, so a student who never saved still passed. | Start from an unconfigured initial network when you grade saved lines, and tell students to `write memory`. |
+| **Completion ignores connectivity tests** | With every item right and a test failing, Completion showed `100%*` while Check Results showed `5/6` and "incomplete". | Tell students to use Check Results, not the Completion line, to see if they're done. |
+| **A `Fail` test passes on any broken network** | A test expecting PC1→SRV2 to be blocked by an ACL also passed when PC1 had no route at all. | Pair every `Fail` test with a `Successful` test from the same source. |
+| **Tests run too soon can fail** | Right after opening, a test that needed ARP failed and passed on a second run. | Tell students to fast-forward time once before Check Results. |
 | **Names in Check Results differ a little** | Check Results labels can differ from the Activity Wizard tree (for example `DNS Server IP` vs `DNS Server`, `Pool linksysPool` vs `linksysPool`). | Nothing to fix. Just don't be surprised. |
 | **Score lags after a change** | Right after a change, the score can briefly still reflect the old value. | Students should fast-forward time once before checking. |
 | **IOS-XE syntax varies by model** | The C9200L accepts only `ip domain name` and `no ip domain lookup` (no hyphen). | Use commands every model in your lab accepts. |

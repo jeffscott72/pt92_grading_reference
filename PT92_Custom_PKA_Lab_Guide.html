@@ -65,9 +65,15 @@ correct ÷ items ticked. <em>Points</em> percentage weights each item by
 the points you give it. A troubleshooting lab can differ noticeably
 between the two (one CCNA1 starter showed 9.1% of items but 6.25% of
 points).</li>
-<li><strong>Connectivity tests</strong> (Activity Wizard &gt;
-Connectivity Tests) are graded too. Their expected value is simply
-pass.</li>
+<li><strong>Connectivity tests</strong> are the PDUs in the answer
+network's first scenario. In Activity Wizard &gt; Answer Network &gt;
+Connectivity Test, set each one to <code>Successful</code> or
+<code>Fail</code> (or <code>Do Not Test</code>) and give it points. They
+are sent through the student's network when the student clicks
+<strong>Check Results</strong>, and they count there (3 items + 3 tests
+showed <code>5/6</code>). The Completion line doesn't include them: it
+shows <code>100%*</code> until every item is right, whatever the tests
+say.</li>
 <li><strong>Devices are matched by the device, not its label.</strong>
 Renaming a device the student added (display name or hostname) did not
 lower the score in testing. Grade <code>Host Name</code> explicitly if
@@ -307,6 +313,28 @@ With the initial network copied from the answer network, those lines
 were already there, so a student who never saved still passed.</td>
 <td>Start from an unconfigured initial network when you grade saved
 lines, and tell students to <code>write memory</code>.</td>
+</tr>
+<tr>
+<td><strong>Completion ignores connectivity tests</strong></td>
+<td>With every item right and a test failing, Completion showed
+<code>100%*</code> while Check Results showed <code>5/6</code> and
+"incomplete".</td>
+<td>Tell students to use Check Results, not the Completion line, to see
+if they're done.</td>
+</tr>
+<tr>
+<td><strong>A <code>Fail</code> test passes on any broken
+network</strong></td>
+<td>A test expecting PC1→SRV2 to be blocked by an ACL also passed when
+PC1 had no route at all.</td>
+<td>Pair every <code>Fail</code> test with a <code>Successful</code>
+test from the same source.</td>
+</tr>
+<tr>
+<td><strong>Tests run too soon can fail</strong></td>
+<td>Right after opening, a test that needed ARP failed and passed on a
+second run.</td>
+<td>Tell students to fast-forward time once before Check Results.</td>
 </tr>
 <tr>
 <td><strong>Names in Check Results differ a little</strong></td>

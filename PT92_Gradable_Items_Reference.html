@@ -932,6 +932,46 @@ anywhere except the shelf.</td>
 </table>
 <p>Packet Tracer lets any cable join any two ports, so <code>Type</code>
 records what the student picked even when it can't work.</p>
+<h2 id="connectivity-tests">Connectivity tests</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>the PDUs (Simple or Complex) in the answer network's <strong>first
+scenario</strong></td>
+</tr>
+<tr>
+<td>Test Condition</td>
+<td><code>Do Not Test</code> (not counted), <code>Successful</code>,
+<code>Fail</code></td>
+</tr>
+<tr>
+<td>Points</td>
+<td>per test, default <code>1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tested in a graded activity:</p>
+<ul>
+<li>Tests run when the student clicks Check Results and are counted
+there with the items; the Completion line leaves them out.</li>
+<li>The answer network's PDUs are used. The student deleting their own
+PDUs changed nothing.</li>
+<li>Tests caught an ACL that was defined but not applied, and an
+interface left shut down, which the items didn't. They also passed
+working alternatives (a different ACL, a default route) that failed the
+items.</li>
+<li>A <code>Fail</code> test passed whenever the path was broken for any
+reason.</li>
+<li>Router static route items include the next hop; ASA route items
+don't.</li>
+</ul>
 <h2 id="port-type-codes">Port Type codes</h2>
 <p><code>Ports &gt; &lt;port&gt; &gt; Port Type</code> is the port's
 media, whatever its name:</p>
