@@ -116,7 +116,7 @@ Notes:
 | DHCPv6 > DHCPv6 Pools | List of DHCPv6 pool (empty when none configured) | `(empty)` |  |  |
 | DHCPv6 > Local Pools | List of IPv6 local pool (empty when none configured) | `(empty)` |  |  |
 | DNS > DNS Enable | DNS service on (1) | `0` | `1` ← DNS service on; `0` ← DNS service off | DNS service on; DNS service off |
-| DNS > Resource Records | DNS records, one entry per name | `(empty)` |  | DNS A record www.ccna.com |
+| DNS > Resource Records | DNS records, one entry per name | `(empty)` |  | DNS A record `www.ccna.com` |
 | HTTP > HTTP Enable | HTTP service on (1) | `1` | `0` ← HTTP off | HTTP off |
 | HTTP > Server Files > <file> | File stored on the server's service (value = path) | `http:/copyrights.html`, `http:/cscoptlogo177x111.jpg` |  |  |
 | HTTPS > HTTPS Enable | HTTPS service on (1) | `1` | `0` ← HTTPS off | HTTPS off |
@@ -148,10 +148,10 @@ Notes:
 | Ports > <port> > Ipv6 Address > <address> > Type | IPv6 address type code | (appears only when configured) | `0` ← cmd ipv6config 2001:db8:1::10/64 | cmd ipv6config 2001:db8:1::10/64 |
 | DNS > Resource Records > <name> > A Records | DNS A records for this name | (appears only when configured) |  | DNS CNAME web -> www; DNS NS record |
 | DNS > Resource Records > <name> > NS Records > <value> | DNS record value | (appears only when configured) | `ns.ccna.com` ← DNS NS record | DNS NS record |
-| DNS > Resource Records > <name> > SOA Records | DNS SOA records for this name | (appears only when configured) |  | DNS A record www.ccna.com; DNS CNAME web -> www; DNS NS record |
-| DNS > Resource Records > <name> > CNAME Records | DNS CNAME records for this name | (appears only when configured) |  | DNS A record www.ccna.com; DNS NS record |
-| DNS > Resource Records > <name> > NS Records | DNS NS records for this name | (appears only when configured) |  | DNS A record www.ccna.com; DNS CNAME web -> www |
+| DNS > Resource Records > <name> > SOA Records | DNS SOA records for this name | (appears only when configured) |  | DNS A record `www.ccna.com`; DNS CNAME web -> www; DNS NS record |
+| DNS > Resource Records > <name> > CNAME Records | DNS CNAME records for this name | (appears only when configured) |  | DNS A record `www.ccna.com`; DNS NS record |
+| DNS > Resource Records > <name> > NS Records | DNS NS records for this name | (appears only when configured) |  | DNS A record `www.ccna.com`; DNS CNAME web -> www |
 | DNS > Resource Records > <name> > CNAME Records > <value> | DNS record value | (appears only when configured) | `www.ccna.com` ← DNS CNAME web -> www | DNS CNAME web -> www |
-| DNS > Resource Records > <name> > A Records > <value> | DNS record value | (appears only when configured) | `10.1.1.20` ← DNS A record www.ccna.com | DNS A record www.ccna.com |
+| DNS > Resource Records > <name> > A Records > <value> | DNS record value | (appears only when configured) | `10.1.1.20` ← DNS A record `www.ccna.com` | DNS A record `www.ccna.com` |
 | Email Server > Users > <user> > User Name | User name | (appears only when configured) | `alice` ← Email user alice | Email user alice |
 | Email Server > Users > <user> > User Password | Password | (appears only when configured) | `pw` ← Email user alice | Email user alice |
