@@ -131,7 +131,8 @@ in graded Cisco activities, and OSPF, ACLs and NAT in a test activity
 graded with correct and incorrect answers. The reference lists what each
 one accepts ("How routing and security items compare"). Server services
 (DHCP, DNS, FTP, AAA, email, NTP, HTTP) were tested the same way; see
-"Server services" in the reference.</p>
+"Server services" in the reference. So was Call Manager Express on a
+router; see "IP phones and voice" in the reference.</p>
 <p><strong>Passwords and secrets grade by hash, and that works.</strong>
 Packet Tracer uses a fixed salt (<code>$1$mERr$…</code>), so a student
 who types the right password produces exactly the expected hash.
@@ -261,6 +262,17 @@ different letter case failed, and a misnamed pool fails every item in
 it. DNS record names were the exception (case didn't matter), but a
 CNAME target did.</td>
 <td>Give exact names in the instructions, including case.</td>
+</tr>
+<tr>
+<td><strong>Voice tags and ranges are in the item path</strong></td>
+<td><code>ephone-dn 1</code>, <code>ephone 1</code>,
+<code>dial-peer voice 10</code> and <code>auto assign 1 to 5</code> each
+name their items, so a student who picks other tag numbers or another
+range fails those items. Ephones created by phones registering are
+numbered in boot order.</td>
+<td>Give the tags and range in the instructions, and check DNs rather
+than an auto-registered phone's MAC. No item records a call: use a
+screenshot.</td>
 </tr>
 <tr>
 <td><strong>Names in Check Results differ a little</strong></td>

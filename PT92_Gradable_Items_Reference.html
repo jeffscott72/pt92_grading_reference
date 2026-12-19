@@ -543,6 +543,75 @@ included.</li>
 <li>DHCP excluded addresses have no item on a server. DHCPv6 and IoE
 registration weren't tested.</li>
 </ul>
+<h3 id="ip-phones-and-voice">IP phones and voice</h3>
+<p>Call Manager Express runs on the <strong>PT8200, 2811 and
+IR1101</strong> (the IR8340 takes only <code>telephony-service</code>
+settings; the ISR4321/4331, 1841, 1941, 2901, 2911 and Router-PT reject
+it).</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Call Manager Express &gt; Telephony Service &gt; Maximum Directory Number</code>
+/ <code>Maximum EPhone Number</code></td>
+<td><code>max-dn</code> / <code>max-ephones</code></td>
+</tr>
+<tr>
+<td><code>… &gt; Telephony Service &gt; Source IP</code> /
+<code>Source Port</code></td>
+<td><code>ip source-address &lt;ip&gt; port &lt;port&gt;</code> (PT
+rejects it without <code>port</code>)</td>
+</tr>
+<tr>
+<td><code>… &gt; Telephony Service &gt; Auto Assign Commands &gt; 1-5</code></td>
+<td><code>auto assign 1 to 5</code>: the range is the item name</td>
+</tr>
+<tr>
+<td><code>… &gt; EPhone Directories &gt; &lt;dn tag&gt; &gt; Directory Line Number</code></td>
+<td>the <code>number</code> under
+<code>ephone-dn &lt;tag&gt;</code></td>
+</tr>
+<tr>
+<td><code>… &gt; EPhones &gt; &lt;tag&gt; &gt; MAC Address</code></td>
+<td>stored in capitals, so case doesn't matter</td>
+</tr>
+<tr>
+<td><code>… &gt; EPhones &gt; &lt;tag&gt; &gt; Buttons &gt; 1 &gt; &lt;dn tag&gt; &gt; Directory Line Number</code></td>
+<td>the number on the button (<code>button 1:&lt;dn tag&gt;</code>)</td>
+</tr>
+<tr>
+<td><code>… &gt; Dial Peers &gt; &lt;tag&gt; &gt; Destination Pattern</code>
+/ <code>Session Target</code></td>
+<td><code>2...</code> / the target IP</td>
+</tr>
+<tr>
+<td>Switch <code>Ports &gt; &lt;port&gt; &gt; Voice Vlan</code></td>
+<td>voice VLAN number (<code>0</code> = none)</td>
+</tr>
+<tr>
+<td>Router or server DHCP pool <code>TFTP Server</code></td>
+<td>option 150</td>
+</tr>
+<tr>
+<td>7960 <code>Ports &gt; Switch &gt; Power</code></td>
+<td><code>1</code> when powered (adapter or PoE)</td>
+</tr>
+</tbody>
+</table>
+<p>How they compare (tested in a graded activity): every setting is its
+own item, and the tag numbers (<code>ephone-dn</code>,
+<code>ephone</code>, <code>dial-peer voice</code>) and the auto-assign
+range are in the paths, so a different tag or range fails. The order the
+DNs are created in doesn't matter. Phones that register through
+<code>auto assign</code> add their own <code>EPhones</code> entries in
+boot order, so check DNs rather than an auto-registered ephone's MAC. No
+item records a call, so "make a call" needs a screenshot or a lab
+question.</p>
 <h2 id="wireless">Wireless</h2>
 <p>Same codes on laptops/PCs, the Linksys and home wireless routers, the
 WLCs and the autonomous access points:</p>
@@ -840,7 +909,7 @@ href="devices/HomeRouter-PT-AC_gradable_items.csv">HomeRouter-PT-AC</a>
 <p><a
 href="router_switch_matrix.html"><code>router_switch_matrix.md</code></a>
 shows which routers and switches support each section of items.</p>
-<p><strong>Not covered yet:</strong> IoT devices, firewalls (ASA), IP
-phones, and other end devices.</p>
+<p><strong>Not covered yet:</strong> IoT devices, firewalls (ASA), and
+other end devices.</p>
 </body>
 </html>

@@ -149,6 +149,27 @@ How they compare (tested in a graded activity):
 - **Secrets and passwords are compared exactly**, case included.
 - DHCP excluded addresses have no item on a server. DHCPv6 and IoE registration weren't tested.
 
+### IP phones and voice
+
+Call Manager Express runs on the **PT8200, 2811 and IR1101** (the IR8340 takes only `telephony-service` settings; the ISR4321/4331, 1841, 1941, 2901, 2911 and Router-PT reject it).
+
+| Item | Values |
+|---|---|
+| `Call Manager Express > Telephony Service > Maximum Directory Number` / `Maximum EPhone Number` | `max-dn` / `max-ephones` |
+| `… > Telephony Service > Source IP` / `Source Port` | `ip source-address <ip> port <port>` (PT rejects it without `port`) |
+| `… > Telephony Service > Auto Assign Commands > 1-5` | `auto assign 1 to 5`: the range is the item name |
+| `… > EPhone Directories > <dn tag> > Directory Line Number` | the `number` under `ephone-dn <tag>` |
+| `… > EPhones > <tag> > MAC Address` | stored in capitals, so case doesn't matter |
+| `… > EPhones > <tag> > Buttons > 1 > <dn tag> > Directory Line Number` | the number on the button (`button 1:<dn tag>`) |
+| `… > Dial Peers > <tag> > Destination Pattern` / `Session Target` | `2...` / the target IP |
+| Switch `Ports > <port> > Voice Vlan` | voice VLAN number (`0` = none) |
+| Router or server DHCP pool `TFTP Server` | option 150 |
+| 7960 `Ports > Switch > Power` | `1` when powered (adapter or PoE) |
+
+How they compare (tested in a graded activity): every setting is its own item, and the tag numbers (`ephone-dn`, `ephone`, `dial-peer voice`) and the auto-assign range are in the paths, so a different tag or range fails.
+The order the DNs are created in doesn't matter. Phones that register through `auto assign` add their own `EPhones` entries in boot order, so check DNs rather than an auto-registered ephone's MAC.
+No item records a call, so "make a call" needs a screenshot or a lab question.
+
 ## Wireless
 
 Same codes on laptops/PCs, the Linksys and home wireless routers, the WLCs and the autonomous access points:
@@ -248,4 +269,4 @@ and the command that produced it. The `.csv` has the same data for sorting and f
 
 [`router_switch_matrix.md`](router_switch_matrix.md) shows which routers and switches support each section of items.
 
-**Not covered yet:** IoT devices, firewalls (ASA), IP phones, and other end devices.
+**Not covered yet:** IoT devices, firewalls (ASA), and other end devices.

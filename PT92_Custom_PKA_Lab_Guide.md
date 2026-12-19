@@ -40,6 +40,7 @@ These were confirmed in complete labs that scored 100 when done correctly:
 Router-on-a-stick subinterfaces and static routes were also checked in graded Cisco activities, and OSPF, ACLs and NAT in a test activity
 graded with correct and incorrect answers. The reference lists what each one accepts ("How routing and security items compare").
 Server services (DHCP, DNS, FTP, AAA, email, NTP, HTTP) were tested the same way; see "Server services" in the reference.
+So was Call Manager Express on a router; see "IP phones and voice" in the reference.
 
 **Passwords and secrets grade by hash, and that works.** Packet Tracer uses a fixed salt (`$1$mERr$…`), so a student
 who types the right password produces exactly the expected hash. Students choosing their own password won't match, so give them the password.
@@ -70,6 +71,7 @@ Check your lab against this list. Each item was seen in testing.
 | **ACLs are compared as whole text** | Statements in another order, an added `remark` or `deny any`, or a named ACL in another letter case failed. `eq 80` vs `eq www`, and host bits in the address, didn't matter. | Give the exact statements and order, and say whether remarks are allowed. |
 | **Settings with no item** | `overload` isn't stored in the NAT section, so NAT without it still passed. Setting only the OSPF hello interval leaves the dead interval at `40`. | Grade the running-config line `ip nat inside source list … overload` to require PAT. |
 | **Names typed in server services** | A DHCP pool name, FTP user, AAA client name or email domain in a different letter case failed, and a misnamed pool fails every item in it. DNS record names were the exception (case didn't matter), but a CNAME target did. | Give exact names in the instructions, including case. |
+| **Voice tags and ranges are in the item path** | `ephone-dn 1`, `ephone 1`, `dial-peer voice 10` and `auto assign 1 to 5` each name their items, so a student who picks other tag numbers or another range fails those items. Ephones created by phones registering are numbered in boot order. | Give the tags and range in the instructions, and check DNs rather than an auto-registered phone's MAC. No item records a call: use a screenshot. |
 | **Names in Check Results differ a little** | Check Results labels can differ from the Activity Wizard tree (for example `DNS Server IP` vs `DNS Server`, `Pool linksysPool` vs `linksysPool`). | Nothing to fix. Just don't be surprised. |
 | **Score lags after a change** | Right after a change, the score can briefly still reflect the old value. | Students should fast-forward time once before checking. |
 | **IOS-XE syntax varies by model** | The C9200L accepts only `ip domain name` and `no ip domain lookup` (no hyphen). | Use commands every model in your lab accepts. |

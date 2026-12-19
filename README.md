@@ -28,7 +28,7 @@ Where something wasn't tested, the documents say so. Packet Tracer updates can c
 
 ## Not covered yet
 
-IoT devices, firewalls (ASA), IP phones, and other end devices.
+IoT devices, firewalls (ASA), and other end devices.
 
 ## Disclaimer
 
