@@ -140,8 +140,10 @@ one accepts ("How routing and security items compare"). Server services
 "Server services" in the reference. So was Call Manager Express on a
 router; see "IP phones and voice" in the reference. IoT registration and
 device states were tested in a new Activity Wizard activity; see "IoT
-devices" in the reference. So were ASA firewalls (5506-X and 5505); see
-"ASA firewalls" in the reference.</p>
+devices" in the reference. IoT programs can be graded through values the
+program sets and through Code Testing; see "IoT programming" in the
+reference. So were ASA firewalls (5506-X and 5505); see "ASA firewalls"
+in the reference.</p>
 <p><strong>Passwords and secrets grade by hash, and that works.</strong>
 Packet Tracer uses a fixed salt (<code>$1$mERr$…</code>), so a student
 who types the right password produces exactly the expected hash.
@@ -297,6 +299,27 @@ untick any you can't correct.</td>
 <code>door state</code> item didn't change when a student closed it. Fan
 and Webcam states graded correctly.</td>
 <td>Don't grade the Door's state; use a screenshot.</td>
+</tr>
+<tr>
+<td><strong>Code tests need Dynamic Checking</strong></td>
+<td>A code test with only the default Check Results trigger never runs
+in the grader, so it scored wrong on an exact answer (50% on a 2-item
+activity), while Check Results showed it correct.</td>
+<td>Tick <strong>Dynamic Checking</strong> on every code test.</td>
+</tr>
+<tr>
+<td><strong>Program values can already be right</strong></td>
+<td>A value set by <code>setDeviceProperty</code> is saved in the file.
+With the initial network copied from the answer, an untouched starter
+scored 100%.</td>
+<td>Clear or change the value in the initial network. Pair it with a
+code test, which checks that the program still runs.</td>
+</tr>
+<tr>
+<td><strong>Programs restart with the last-run code</strong></td>
+<td>Code fixed in the editor but not run before saving still ran the old
+version when the file was opened.</td>
+<td>Tell students to click Run after their last change, then save.</td>
 </tr>
 <tr>
 <td><strong>ASA next hops aren't graded</strong></td>

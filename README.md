@@ -28,7 +28,7 @@ Where something wasn't tested, the documents say so. Packet Tracer updates can c
 
 ## Not covered yet
 
-Other end devices, IoT programming (MCU/SBC code, server rules), and ASA VPN and WebVPN.
+Other end devices, MCU and JavaScript/Visual programs (only SBC Python was tested), and ASA VPN and WebVPN.
 
 ## Disclaimer
 

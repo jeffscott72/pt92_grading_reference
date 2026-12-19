@@ -674,6 +674,67 @@ gateway's values.</li>
 <li>The thermostat's temperature changes on its own; don't grade
 it.</li>
 </ul>
+<h3 id="iot-programming-sbc-and-mcu-code">IoT programming (SBC and MCU
+code)</h3>
+<p>Program code and IoT server rules are <strong>not items</strong>. A
+program can be graded three ways:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How</th>
+<th>What the grader sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A value the program sets</td>
+<td>The program calls
+<code>setDeviceProperty(getName(), "&lt;name&gt;", "&lt;value&gt;")</code>
+(<code>from physical import *</code>). This adds
+<code>&lt;device&gt; &gt; Custom Device Properties &gt; &lt;name&gt;</code>.</td>
+<td>The value saved in the file. It stays even if the program later
+crashes.</td>
+</tr>
+<tr>
+<td>A code test</td>
+<td>Activity Wizard &gt; Answer Network &gt; <strong>Code
+Testing</strong>: device, application, a condition (Basic:
+<code>digitalRead(n)</code>, <code>analogRead(n)</code>,
+<code>HIGH</code>, <code>LOW</code>, device variables, compared with
+less/equal/greater; or Scripting: a Python <code>_doCodeTest()</code>
+returning True/False) and triggers. Tick
+<code>CodeTesting &gt; Test Case &lt;n&gt;</code> in the Assessment
+Tree.</td>
+<td><strong>Only with the Dynamic Checking trigger ticked.</strong> With
+just the default Check Results trigger, the grader scored the test wrong
+on an exact answer.</td>
+</tr>
+<tr>
+<td>The program's printed output</td>
+<td>Not an item. Over IPC, the device's <code>getSerialOutputs</code>
+returns what the program printed.</td>
+<td>Usable by a custom script.</td>
+</tr>
+</tbody>
+</table>
+<p>Tested in an Activity Wizard activity with an SBC Python program:</p>
+<ul>
+<li>A ticked code test counts as one item in Check Results, the
+Completion line and the grader.</li>
+<li>A Scripting-mode test runs <strong>inside the student's running
+program</strong>. Imports inside <code>_doCodeTest()</code> fail; use
+the program's own imports.</li>
+<li>The program restarts by itself when the file opens, with the
+<strong>last-run</strong> code. Code fixed in the editor but not run
+before saving still ran the old code.</li>
+<li>A program that crashed didn't restart, so its code test failed. Its
+<code>setDeviceProperty</code> value from an earlier run still
+passed.</li>
+<li>If the initial network was copied from the answer, the starter
+already holds the right <code>setDeviceProperty</code> value and scored
+100%.</li>
+</ul>
 <h3 id="asa-firewalls">ASA firewalls</h3>
 <p>The 5506-X, 5505 and ISA-3000 store most of their settings as
 items:</p>
@@ -1097,7 +1158,8 @@ href="devices/HomeRouter-PT-AC_gradable_items.csv">HomeRouter-PT-AC</a>
 <p><a
 href="router_switch_matrix.html"><code>router_switch_matrix.md</code></a>
 shows which routers and switches support each section of items.</p>
-<p><strong>Not covered yet:</strong> other end devices, IoT programming
-(MCU/SBC code, server rules), and ASA VPN and WebVPN.</p>
+<p><strong>Not covered yet:</strong> other end devices, MCU and
+JavaScript/Visual programs (only SBC Python was tested), and ASA VPN and
+WebVPN.</p>
 </body>
 </html>

@@ -193,6 +193,24 @@ How they grade (tested in an Activity Wizard activity with correct and wrong cop
 - Switching a thing from Home Gateway to Remote Server without connecting failed only `IoT Server`; the other items kept the gateway's values.
 - The thermostat's temperature changes on its own; don't grade it.
 
+### IoT programming (SBC and MCU code)
+
+Program code and IoT server rules are **not items**. A program can be graded three ways:
+
+| Method | How | What the grader sees |
+|---|---|---|
+| A value the program sets | The program calls `setDeviceProperty(getName(), "<name>", "<value>")` (`from physical import *`). This adds `<device> > Custom Device Properties > <name>`. | The value saved in the file. It stays even if the program later crashes. |
+| A code test | Activity Wizard > Answer Network > **Code Testing**: device, application, a condition (Basic: `digitalRead(n)`, `analogRead(n)`, `HIGH`, `LOW`, device variables, compared with less/equal/greater; or Scripting: a Python `_doCodeTest()` returning True/False) and triggers. Tick `CodeTesting > Test Case <n>` in the Assessment Tree. | **Only with the Dynamic Checking trigger ticked.** With just the default Check Results trigger, the grader scored the test wrong on an exact answer. |
+| The program's printed output | Not an item. Over IPC, the device's `getSerialOutputs` returns what the program printed. | Usable by a custom script. |
+
+Tested in an Activity Wizard activity with an SBC Python program:
+
+- A ticked code test counts as one item in Check Results, the Completion line and the grader.
+- A Scripting-mode test runs **inside the student's running program**. Imports inside `_doCodeTest()` fail; use the program's own imports.
+- The program restarts by itself when the file opens, with the **last-run** code. Code fixed in the editor but not run before saving still ran the old code.
+- A program that crashed didn't restart, so its code test failed. Its `setDeviceProperty` value from an earlier run still passed.
+- If the initial network was copied from the answer, the starter already holds the right `setDeviceProperty` value and scored 100%.
+
 ### ASA firewalls
 
 The 5506-X, 5505 and ISA-3000 store most of their settings as items:
@@ -336,4 +354,4 @@ and the command that produced it. The `.csv` has the same data for sorting and f
 
 [`router_switch_matrix.md`](router_switch_matrix.md) shows which routers and switches support each section of items.
 
-**Not covered yet:** other end devices, IoT programming (MCU/SBC code, server rules), and ASA VPN and WebVPN.
+**Not covered yet:** other end devices, MCU and JavaScript/Visual programs (only SBC Python was tested), and ASA VPN and WebVPN.
