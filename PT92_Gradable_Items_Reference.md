@@ -170,6 +170,29 @@ How they compare (tested in a graded activity): every setting is its own item, a
 The order the DNs are created in doesn't matter. Phones that register through `auto assign` add their own `EPhones` entries in boot order, so check DNs rather than an auto-registered ephone's MAC.
 No item records a call, so "make a call" needs a screenshot or a lab question.
 
+### IoT devices
+
+Every IoT thing (Fan, Door, Webcam, sensors and so on) has the same registration items. Check Results shows them as:
+
+| Item | Values |
+|---|---|
+| `IoT Server` | `0` none, `1` Home Gateway, `2` Remote Server |
+| `IoT Server Address` / `IoT Server Username` / `IoT Server Password` | as typed for Remote Server; `192.168.25.1` and `admin` / `admin` for Home Gateway, **only while connected** |
+| `IoT Server Connection Status` | `1` only when registration succeeded (a wrong password stays `0`) |
+| `Custom Device Properties > <name>` | the device state: Fan `state` `0` off / `1` low / `2` high; Webcam `state` `0` / `1`; Door `door state` `0` closed / `1` open |
+| Server-PT `IoT Server > IoT Enable` | `1` when Services > IoT is On |
+
+The Home Gateway (DLC100) has the home wireless router's items (SSID, security codes as in "Wireless" below, LAN `192.168.25.1`, DHCP pool) but **no list of registered devices**; check registration on each thing.
+A thing's own wireless settings (SSID, WPA2 key) have no item: grade the connection status instead.
+
+How they grade (tested in an Activity Wizard activity with correct and wrong copies):
+
+- Registration mode, address, username, password and connection status all graded as expected. Turning the server's IoT service Off failed each Remote Server thing's connection status as well.
+- Fan and Webcam states graded correctly after save and reopen.
+- **The Door can't be graded open or closed.** It is drawn closed every time the file opens, and its `door state` kept the answer's value even after a student closed it.
+- Switching a thing from Home Gateway to Remote Server without connecting failed only `IoT Server`; the other items kept the gateway's values.
+- The thermostat's temperature changes on its own; don't grade it.
+
 ## Wireless
 
 Same codes on laptops/PCs, the Linksys and home wireless routers, the WLCs and the autonomous access points:
@@ -269,4 +292,4 @@ and the command that produced it. The `.csv` has the same data for sorting and f
 
 [`router_switch_matrix.md`](router_switch_matrix.md) shows which routers and switches support each section of items.
 
-**Not covered yet:** IoT devices, firewalls (ASA), and other end devices.
+**Not covered yet:** firewalls (ASA), other end devices, and IoT programming (MCU/SBC code, server rules).

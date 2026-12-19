@@ -28,7 +28,7 @@ Where something wasn't tested, the documents say so. Packet Tracer updates can c
 
 ## Not covered yet
 
-IoT devices, firewalls (ASA), and other end devices.
+Firewalls (ASA), other end devices, and IoT programming (MCU/SBC code, server rules).
 
 ## Disclaimer
 
