@@ -100,4 +100,4 @@ Switches: C9200L-24T-4G-E, 3650-24PS, 3560-24PS, IE-3400, IE-9320, IE-2000, 2960
 | Zone based firewall | 5 | 5 | 5 |  |  |  | 5 | 5 |  |  |  | 5 | 5 | 5 | 5 | 5 | 5 |  |  |  |  |  |  |  |  |  |  |
 | **Total settable** | **555** | **527** | **528** | **453** | **451** | **453** | **524** | **539** | **293** | **293** | **293** | **527** | **527** | **520** | **523** | **543** | **521** | **553** | **540** | **478** | **551** | **551** | **486** | **190** | **178** | **178** | **182** |
 
-802.1Q on subinterfaces (`Ports > <port> > 802.1Q > VLAN ID` / `Native VLAN`) was added by hand on 2026-12-21 for the ISR4331, ISR4321, 1941 and 2911 (seen on fresh routers in `scripts/untested/models_probe.py`; the matrix experiments had built subinterfaces only on the PT8200). The per-model files list these as template rows.
+802.1Q on subinterfaces (`Ports > <port> > 802.1Q > VLAN ID` / `Native VLAN`) was added by hand on 2026-12-21 for the ISR4331, ISR4321, 1941 and 2911 (seen on fresh routers; the matrix experiments had built subinterfaces only on the PT8200). The per-model files list these as template rows.
