@@ -120,6 +120,12 @@ trunk</td>
 passive (LACP)</td>
 </tr>
 <tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Channel protocol</code></td>
+<td><code>0</code> unless <code>channel-protocol</code> is typed
+(<code>1</code> lacp, <code>2</code> pagp), so LACP, PAgP and
+<code>on</code> all show <code>0</code> by default</td>
+</tr>
+<tr>
 <td><code>Ports &gt; Port-channel&lt;n&gt; &gt; …</code></td>
 <td>the port-channel interface has its own Port Mode, Native VLAN and so
 on: grade both the member ports and the port-channel if both matter</td>
@@ -335,6 +341,15 @@ that port</td>
 <code>0.0.0.0-0-10.1.1.2-0-1</code> for
 <code>ip route 0.0.0.0 0.0.0.0 10.1.1.2</code>. An AD or an exit
 interface changes the value</td>
+</tr>
+<tr>
+<td><code>Routesv6 &gt; Static RoutesV2 &gt; &lt;route&gt;</code></td>
+<td><code>prefix-len-nexthop-0-AD</code>, e.g.
+<code>::-0-2001:DB8:21::1-0-1</code>. Only prefix, length and next hop
+are compared: the AD isn't, and a next hop typed for an exit interface
+passes. To require them, grade the
+<code>IOS Configuration &gt; Running Configuration &gt; LINES &gt; ipv6 route …</code>
+line, which must match whole</td>
 </tr>
 <tr>
 <td><code>OSPF &gt; &lt;process&gt; &gt; Router ID</code> /

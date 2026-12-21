@@ -903,8 +903,8 @@ Policy Maps,Policy Maps > Policy Map List > <policy map> > <class> > Priority,S,
 Policy Maps,Policy Maps > Policy Map List > <policy map> > <class> > Queue Limit,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,,,,
 Policy Maps,Policy Maps > Policy Map List > <policy map> > Policy Map Name,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,,,,
 Policy Maps,Policy Maps > Policy Map List > <policy map> > Policy Map Type,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,,,,
-Ports,Ports > <port> > 802.1Q > Native VLAN,S,,,,,,,,,,,,,,,,,,,,,,,,,,
-Ports,Ports > <port> > 802.1Q > VLAN ID,S,,,,,,,,,,,,,,,,,,,,,,,,,,
+Ports,Ports > <port> > 802.1Q > Native VLAN,S,S,S,S,,S,,,,,,,,,,,,,,,,,,,,,
+Ports,Ports > <port> > 802.1Q > VLAN ID,S,S,S,S,,S,,,,,,,,,,,,,,,,,,,,,
 Ports,Ports > <port> > ARP Timeout,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
 Ports,Ports > <port> > Access VLAN,,,,,,,,,,,,o,o,,,o,o,S,S,S,S,S,S,S,S,S,S
 Ports,Ports > <port> > Access-group In,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S

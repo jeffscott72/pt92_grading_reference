@@ -1286,33 +1286,85 @@ subinterface .20 dot1Q 20 + IP</td>
 20 + IP</td>
 </tr>
 <tr>
-<td>Ports &gt; <port> &gt; 802.1Q &gt; VLAN ID</td>
-<td>(meaning inferred from the item name)</td>
-<td>number / code</td>
-<td>(appears only when configured)</td>
-<td><code>10</code> = subinterface .10 dot1Q 10 + IP; <code>20</code> =
-subinterface .20 dot1Q 20 + IP; <code>99</code> = subinterface .99 dot1Q
-99 native</td>
-<td>created by: subinterface .10 dot1Q 10 + IP; subinterface .20 dot1Q
-20 + IP</td>
-</tr>
-<tr>
-<td>Ports &gt; <port> &gt; 802.1Q &gt; Native VLAN</td>
-<td>switchport trunk native vlan</td>
-<td>number / code</td>
-<td>(appears only when configured)</td>
-<td><code>0</code> = subinterface .10 dot1Q 10 + IP / subinterface .20
-dot1Q 20 + IP; <code>99</code> = subinterface .99 dot1Q 99 native (side
-effect) / subinterface .99 dot1Q 99 native</td>
-<td>subinterface .99 dot1Q 99 native</td>
-</tr>
-<tr>
 <td>Ports &gt; <port> &gt; DHCPV6 Client &gt;</td>
 <td>(meaning inferred from the item name)</td>
 <td>text / list (empty by default)</td>
 <td>(appears only when configured)</td>
 <td></td>
 <td>created by: ipv6 address dhcp (client)</td>
+</tr>
+<tr>
+<td>Ports &gt; <port>.<n> &gt; Encapsulation</td>
+<td><strong>Template row</strong> (graded 2026-12-21,
+<code>routing_security_grading.md</code>): encapsulation process of a
+dot1Q subinterface</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>EthernetEncapProcess</code> on every dot1Q subinterface</td>
+<td>created by: interface <port>.<n> + encapsulation dot1Q <n></td>
+</tr>
+<tr>
+<td>Ports &gt; <port>.<n> &gt; 802.1Q &gt; VLAN ID</td>
+<td><strong>Template row</strong> (graded 2026-12-21,
+<code>routing_security_grading.md</code>): VLAN of
+<code>encapsulation dot1Q</code> on this subinterface</td>
+<td>number</td>
+<td>(appears only when configured)</td>
+<td><code>10</code> = encapsulation dot1Q 10; <code>99</code> =
+encapsulation dot1Q 99 native. Wrong VLAN: Incorrect</td>
+<td>encapsulation dot1Q <vlan> [native]</td>
+</tr>
+<tr>
+<td>Ports &gt; <port>.<n> &gt; 802.1Q &gt; Native VLAN</td>
+<td><strong>Template row</strong> (graded 2026-12-21,
+<code>routing_security_grading.md</code>): the parent port's native
+VLAN, repeated on every subinterface</td>
+<td>number</td>
+<td>(appears only when configured)</td>
+<td><code>99</code> on .10 and .99 when .99 is
+<code>encapsulation dot1Q 99 native</code>; <code>1</code> when no
+subinterface is native (<code>0</code> on a fresh device). Wrong or
+missing <code>native</code>: Incorrect on every subinterface</td>
+<td>encapsulation dot1Q <vlan> native (any subinterface of the
+port)</td>
+</tr>
+<tr>
+<td>Ports &gt; <port>.<n> &gt; Hot Standby &gt; Standby <group> &gt;
+Priority</td>
+<td><strong>Template row</strong> (graded 2026-12-21,
+<code>routing_security_grading.md</code>): HSRP priority on a
+subinterface. ID has two spaces after <code>Standby</code> and a
+trailing space</td>
+<td>number</td>
+<td>(appears only when configured)</td>
+<td><code>150</code> = standby 10 priority 150; <code>100</code>
+default. Wrong priority: Incorrect</td>
+<td>standby <group> priority <n></td>
+</tr>
+<tr>
+<td>Ports &gt; <port>.<n> &gt; Hot Standby &gt; Standby <group> &gt;
+Preempt</td>
+<td><strong>Template row</strong> (graded 2026-12-21,
+<code>routing_security_grading.md</code>): HSRP preempt on a
+subinterface (1 on)</td>
+<td>0/1 flag</td>
+<td>(appears only when configured)</td>
+<td><code>1</code> = standby 10 preempt; <code>0</code> = off. Missing
+preempt: Incorrect</td>
+<td>standby <group> preempt</td>
+</tr>
+<tr>
+<td>Ports &gt; <port>.<n> &gt; Hot Standby &gt; Standby <group> &gt;
+Virtual IP</td>
+<td><strong>Template row</strong> (graded 2026-12-21,
+<code>routing_security_grading.md</code>): HSRP virtual IP on a
+subinterface. The group number is in the path, so a wrong group fails
+all three</td>
+<td>IPv4 address</td>
+<td>(appears only when configured)</td>
+<td><code>10.10.10.254</code> = standby 10 ip 10.10.10.254. Wrong VIP or
+group: Incorrect</td>
+<td>standby <group> ip <addr></td>
 </tr>
 </tbody>
 </table>

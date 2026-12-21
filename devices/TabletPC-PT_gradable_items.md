@@ -1,7 +1,7 @@
 # TabletPC-PT: gradable items (PT 9.2)
 
 Built-in ports: **Wireless0** (Port Type 13, 802.11n 2.4 GHz), **3G/4G Cell1** (Port Type 37), **Bluetooth** (Port Type 47). No Ethernet or RS 232 port, so no cabling items.
-Wireless security items and codes work as in the [reference's Wireless section](../PT92_Gradable_Items_Reference.md#wireless).
+Wireless security items and codes work as in the [reference's Wireless section](../PT92_Gradable_Items_Reference.md#wireless). Graded in CCNA1 17.2.2: Wireless0 IP address and mask, Default Gateway, DNS Server.
 
 | Item | Meaning | Default | Values |
 |---|---|---|---|

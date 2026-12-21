@@ -31,6 +31,7 @@ assessment tree and in Check Results. All values were observed in Packet Tracer 
 |---|---|
 | `Ports > <port> > Channel Group` | group number |
 | `Ports > <port> > Channel mode` | `1` active (LACP), `2` auto (PAgP), `3` desirable (PAgP), `4` on, `5` passive (LACP) |
+| `Ports > <port> > Channel protocol` | `0` unless `channel-protocol` is typed (`1` lacp, `2` pagp), so LACP, PAgP and `on` all show `0` by default |
 | `Ports > Port-channel<n> > …` | the port-channel interface has its own Port Mode, Native VLAN and so on: grade both the member ports and the port-channel if both matter |
 
 ### Port security
@@ -87,6 +88,7 @@ assessment tree and in Check Results. All values were observed in Packet Tracer 
 | `Ports > <port>.<n> > 802.1Q > VLAN ID` | router-on-a-stick subinterface VLAN. `encapsulation dot1Q 99 native` writes `Native VLAN = 99` on **every** subinterface of that port |
 | `Ports > <port> > Hot Standby > <group> > Virtual IP` / `Priority` / `Preempt` | HSRP: priority default `100`, preempt `0` / `1` |
 | `Routes > Static RoutesV2 > <route>` | `network-prefixlen-nexthop-0-AD`, e.g. `0.0.0.0-0-10.1.1.2-0-1` for `ip route 0.0.0.0 0.0.0.0 10.1.1.2`. An AD or an exit interface changes the value |
+| `Routesv6 > Static RoutesV2 > <route>` | `prefix-len-nexthop-0-AD`, e.g. `::-0-2001:DB8:21::1-0-1`. Only prefix, length and next hop are compared: the AD isn't, and a next hop typed for an exit interface passes. To require them, grade the `IOS Configuration > Running Configuration > LINES > ipv6 route …` line, which must match whole |
 | `OSPF > <process> > Router ID` / `Networks > <statement>` / `Passive Interface > <if>` / `Default Information` | text / `network wildcard area` (e.g. `64.100.1.0 0.0.0.3 0`) / `0` or `1` / `1` = `default-information originate` |
 | `Ports > <port> > OSPF Cost` / `OSPF Hello Interval` / `OSPF Dead Interval` | numbers; cost is the computed value, so `bandwidth` changes it too |
 | `DHCP > Pools > <pool> > Default Gateway` / `DNS Server` / `Start IP address` | addresses |
