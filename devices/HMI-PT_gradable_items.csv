@@ -1,0 +1,75 @@
+item,default (new device)
+Device Model,HMI-PT
+Custom Model Name,
+Device Type,56
+Power,1
+In Physical Shape,
+In Logical Shape,
+Ports > GigabitEthernet0 > Access-group In,
+Ports > GigabitEthernet0 > Access-group Out,
+Ports > GigabitEthernet0 > IPv6 Traffic Filter In,
+Ports > GigabitEthernet0 > IPv6 Traffic Filter Out,
+Ports > GigabitEthernet0 > Power,0
+Ports > GigabitEthernet0 > Port Type,4
+Ports > GigabitEthernet0 > ARP Timeout,14400000
+Ports > GigabitEthernet0 > Bandwidth Auto Negotiate,autoNegotiate=true bandwidth=1000000
+Ports > GigabitEthernet0 > Duplex Auto Negotiate,autoNegotiate=true isFullDuplex=false
+Ports > GigabitEthernet0 > BIA,00D0.58B6.ABE4
+Ports > GigabitEthernet0 > MAC Address,00D0.58B6.ABE4
+Ports > GigabitEthernet0 > Link to ,
+Ports > GigabitEthernet0 > Port Up,0
+Ports > GigabitEthernet0 > IP Address,0.0.0.0
+Ports > GigabitEthernet0 > Subnet Mask,0.0.0.0
+Ports > GigabitEthernet0 > IPv6 Enable,0
+Ports > GigabitEthernet0 > Auto Config,0
+Ports > GigabitEthernet0 > Link Local,FE80::2D0:58FF:FEB6:ABE4
+Ports > GigabitEthernet0 > Ipv6 Addresses,
+Ports > GigabitEthernet0 > Ipv6 Address,
+Ports > GigabitEthernet0 > mtu,1500
+Ports > GigabitEthernet0 > ip mtu,1500
+Ports > GigabitEthernet0 > ipv6 mtu,0
+Ports > GigabitEthernet0 > PPP Authentication,2
+Ports > GigabitEthernet0 > DHCP client enable,0
+Ports > GigabitEthernet0 > IP Unnumberred Port,
+Ports > GigabitEthernet0 > IPv6 Unnumberred Port,
+Ports > GigabitEthernet0 > PPPOE Enabled,0
+Ports > GigabitEthernet0 > PPPOE Dial Pool Num List,
+Ports > GigabitEthernet0 > PPPOE Group,
+Ports > GigabitEthernet0 > dot1x enabled,0
+Ports > GigabitEthernet0 > dot1x username,
+Ports > GigabitEthernet0 > dot1x password,
+Ports > GigabitEthernet0 > ND Suppressed RA,0
+Ports > GigabitEthernet0 > ND IPv6 DNS Addresses,
+Ports > USB0 > Access-group In,
+Ports > USB0 > Access-group Out,
+Ports > USB0 > IPv6 Traffic Filter In,
+Ports > USB0 > IPv6 Traffic Filter Out,
+Ports > USB0 > Power,0
+Ports > USB0 > Port Type,38
+Ports > USB0 > ARP Timeout,14400000
+Ports > USB0 > Link to ,
+Ports > USB0 > Port Up,0
+Custom Variables > PT_MODEL,HMI-PT
+Custom Variables > PT_VERSION,1.0.0
+Physical Location,"Intercity,Home City,Corporate Office,Main Industrial Control Panel,ICP Cabinet Door"
+Thing Model > Sub Component,
+IoE Server,0
+IoT Server Address,
+IoE Server Username,
+IoE Server Password,
+IoE Server Connection Status,0
+PTP > Mode,ordinary
+PTP > Priority1,128
+PTP > Priority2,128
+PTP > Port Data > GigabitEthernet0 > State,FAULTY
+PTP > Port Data > GigabitEthernet0 > Announce Interval,1
+PTP > Port Data > GigabitEthernet0 > Announce Timeout,3
+PTP > Port Data > GigabitEthernet0 > Delay Request Interval,5
+PTP > Port Data > GigabitEthernet0 > Sync Interval,0
+PTP > Port Data > GigabitEthernet0 > Sync Fault Limit,500000000
+NTP > NTP Authenticate,0
+NTP > Update Calendar,0
+NTP > Authentication Keys,
+NTP > Trusted Keys,
+NTP > NTP Server Information,
+NTP > Master,0

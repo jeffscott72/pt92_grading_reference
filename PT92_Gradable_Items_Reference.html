@@ -683,6 +683,53 @@ to <code>1</code>)</td>
 added with the server powered off. It creates
 <code>FastEthernet1</code>.</li>
 </ul>
+<h3 id="printer-smartphone-tv-plc-and-hmi-2026-12-22">Printer,
+smartphone, TV, PLC and HMI (2026-12-22)</h3>
+<p>The printer, smartphone and TV were graded with right and wrong
+answers. The PLC and HMI were only configured, not graded.</p>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Worth ticking</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Printer</td>
+<td>IP, mask, gateway, DNS, IPv6 address and prefix, cable</td>
+<td><code>ipv6config</code> run last overwrites the IPv4
+<code>Default Gateway</code>; long and short IPv6 forms both pass</td>
+</tr>
+<tr>
+<td>Smartphone</td>
+<td><code>Wireless &gt; SSID</code>, <code>Security Mode &gt; …</code>,
+addresses on <code>Wireless0</code> and <code>3G/4G Cell1</code>,
+gateway, DNS</td>
+<td>SSID and passphrase must match exactly;
+<code>Cellular Provider Name</code> passes untouched</td>
+</tr>
+<tr>
+<td>TV</td>
+<td><code>Power</code> (<code>1</code> on, <code>0</code> off), coaxial
+cable (<code>Type</code> <code>6</code>)</td>
+<td>no channel or picture item</td>
+</tr>
+<tr>
+<td>PLC, HMI</td>
+<td>IP, mask, cable, <code>Power</code>,
+<code>Custom Variables &gt; &lt;name&gt;</code></td>
+<td>no gateway or DNS item, and <strong>no item for ladder logic or the
+HMI screen</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A wrong switch port fails only <code>Connects to …</code>; a
+crossover cable instead of straight-through fails only
+<code>Type</code>. On the printer, tick
+<code>Ipv6 Addresses &gt; Ipv6 Address1</code>, not the deprecated
+<code>Ipv6 Address &gt; &lt;address&gt;</code> copies.</p>
 <h3 id="server-services">Server services</h3>
 <table>
 <thead>
@@ -1482,6 +1529,18 @@ href="devices/Server_gradable_items.html">Server</a>, <a
 href="devices/TabletPC-PT_gradable_items.html">TabletPC</a></td>
 </tr>
 <tr>
+<td>Other end devices (item lists with defaults)</td>
+<td><a href="devices/Printer-PT_gradable_items.csv">Printer</a>, <a
+href="devices/WiredEndDevice-PT_gradable_items.csv">Wired End
+Device</a>, <a
+href="devices/WirelessEndDevice-PT_gradable_items.csv">Wireless End
+Device</a>, <a
+href="devices/SMARTPHONE-PT_gradable_items.csv">Smartphone</a>, <a
+href="devices/TV-PT_gradable_items.csv">TV</a>, <a
+href="devices/PLC-PT_gradable_items.csv">PLC</a>, <a
+href="devices/HMI-PT_gradable_items.csv">HMI</a></td>
+</tr>
+<tr>
 <td>Wireless infrastructure</td>
 <td><a href="devices/WLC_gradable_items.html">WLCs</a> (3504, 2504, PT),
 <a href="devices/LAP_gradable_items.html">lightweight APs</a> (LAP-PT,
@@ -1495,7 +1554,7 @@ href="devices/HomeRouter-PT-AC_gradable_items.csv">HomeRouter-PT-AC</a>
 <p><a
 href="router_switch_matrix.html"><code>router_switch_matrix.md</code></a>
 shows which routers and switches support each section of items.</p>
-<p><strong>Not covered yet:</strong> other end devices, MCU and
+<p><strong>Not covered yet:</strong> grading a PLC or HMI, MCU and
 JavaScript/Visual programs (only SBC Python was tested), and logging in
 to an ASA's WebVPN from a browser.</p>
 </body>

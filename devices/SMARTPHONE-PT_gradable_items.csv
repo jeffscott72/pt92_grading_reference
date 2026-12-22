@@ -1,0 +1,152 @@
+item,default (new device)
+Device Model,SMARTPHONE-PT
+Custom Model Name,
+Device Type,20
+Power,1
+In Physical Shape,
+In Logical Shape,
+Ports > Wireless0 > Access-group In,
+Ports > Wireless0 > Access-group Out,
+Ports > Wireless0 > IPv6 Traffic Filter In,
+Ports > Wireless0 > IPv6 Traffic Filter Out,
+Ports > Wireless0 > Power,1
+Ports > Wireless0 > Port Type,13
+Ports > Wireless0 > ARP Timeout,14400000
+Ports > Wireless0 > BIA,0002.17D4.0021
+Ports > Wireless0 > MAC Address,0002.17D4.0021
+Ports > Wireless0 > Wireless Links,
+Ports > Wireless0 > Port Up,1
+Ports > Wireless0 > IP Address,0.0.0.0
+Ports > Wireless0 > Subnet Mask,0.0.0.0
+Ports > Wireless0 > IPv6 Enable,0
+Ports > Wireless0 > Auto Config,0
+Ports > Wireless0 > Link Local,FE80::202:17FF:FED4:21
+Ports > Wireless0 > Ipv6 Addresses,
+Ports > Wireless0 > Ipv6 Address,
+Ports > Wireless0 > mtu,1500
+Ports > Wireless0 > ip mtu,1500
+Ports > Wireless0 > ipv6 mtu,0
+Ports > Wireless0 > PPP Authentication,2
+Ports > Wireless0 > DHCP client enable,1
+Ports > Wireless0 > IP Unnumberred Port,
+Ports > Wireless0 > IPv6 Unnumberred Port,
+Ports > Wireless0 > ND Suppressed RA,0
+Ports > Wireless0 > ND IPv6 DNS Addresses,
+Ports > 3G/4G Cell1 > Access-group In,
+Ports > 3G/4G Cell1 > Access-group Out,
+Ports > 3G/4G Cell1 > IPv6 Traffic Filter In,
+Ports > 3G/4G Cell1 > IPv6 Traffic Filter Out,
+Ports > 3G/4G Cell1 > Power,1
+Ports > 3G/4G Cell1 > Port Type,37
+Ports > 3G/4G Cell1 > ARP Timeout,14400000
+Ports > 3G/4G Cell1 > BIA,000C.8508.90D7
+Ports > 3G/4G Cell1 > MAC Address,000C.8508.90D7
+Ports > 3G/4G Cell1 > Wireless Links,
+Ports > 3G/4G Cell1 > Port Up,1
+Ports > 3G/4G Cell1 > IP Address,0.0.0.0
+Ports > 3G/4G Cell1 > Subnet Mask,0.0.0.0
+Ports > 3G/4G Cell1 > IPv6 Enable,0
+Ports > 3G/4G Cell1 > Auto Config,0
+Ports > 3G/4G Cell1 > Link Local,FE80::20C:85FF:FE08:90D7
+Ports > 3G/4G Cell1 > Ipv6 Addresses,
+Ports > 3G/4G Cell1 > Ipv6 Address,
+Ports > 3G/4G Cell1 > mtu,1500
+Ports > 3G/4G Cell1 > ip mtu,1500
+Ports > 3G/4G Cell1 > ipv6 mtu,0
+Ports > 3G/4G Cell1 > PPP Authentication,2
+Ports > 3G/4G Cell1 > DHCP client enable,1
+Ports > 3G/4G Cell1 > Cellular Provider Name,ptcellular
+Ports > 3G/4G Cell1 > IP Unnumberred Port,
+Ports > 3G/4G Cell1 > IPv6 Unnumberred Port,
+Ports > 3G/4G Cell1 > ND Suppressed RA,0
+Ports > 3G/4G Cell1 > ND IPv6 DNS Addresses,
+Ports > 3G/4G Cell1 > Crypto Map,
+Ports > 3G/4G Cell1 > Virtual Reassembly,0
+Ports > 3G/4G Cell1 > Default IP Address Pool,
+Ports > 3G/4G Cell1 > Default IPv6 Address Pool,
+Ports > 3G/4G Cell1 > IP Eigrp Authentication,
+Ports > Bluetooth > Access-group In,
+Ports > Bluetooth > Access-group Out,
+Ports > Bluetooth > IPv6 Traffic Filter In,
+Ports > Bluetooth > IPv6 Traffic Filter Out,
+Ports > Bluetooth > Power,0
+Ports > Bluetooth > Port Type,47
+Ports > Bluetooth > ARP Timeout,14400000
+Ports > Bluetooth > BIA,000B.BE15.D0D0
+Ports > Bluetooth > MAC Address,000B.BE15.D0D0
+Ports > Bluetooth > Port Up,0
+Ports > Bluetooth > IP Address,0.0.0.0
+Ports > Bluetooth > Subnet Mask,0.0.0.0
+Ports > Bluetooth > IPv6 Enable,0
+Ports > Bluetooth > Auto Config,0
+Ports > Bluetooth > Link Local,0.0.0.0
+Ports > Bluetooth > Ipv6 Addresses,
+Ports > Bluetooth > Ipv6 Address,
+Ports > Bluetooth > mtu,1500
+Ports > Bluetooth > ip mtu,1500
+Ports > Bluetooth > ipv6 mtu,0
+Ports > Bluetooth > PPP Authentication,2
+Ports > Bluetooth > DHCP client enable,0
+Ports > Bluetooth > IP Unnumberred Port,
+Ports > Bluetooth > IPv6 Unnumberred Port,
+Ports > Bluetooth > ND Suppressed RA,0
+Ports > Bluetooth > ND IPv6 DNS Addresses,
+Ports > Bluetooth > Crypto Map,
+Ports > Bluetooth > Virtual Reassembly,0
+Ports > Bluetooth > Default IP Address Pool,
+Ports > Bluetooth > Default IPv6 Address Pool,
+Ports > Bluetooth > IP Eigrp Authentication,
+Custom Variables > PT_MODEL,SMARTPHONE-PT
+Custom Variables > PT_VERSION,1.0.0
+Physical Location,"Intercity,Home City,Corporate Office"
+Default Gateway,0.0.0.0
+DNS Server,0.0.0.0
+Default Gateway IPv6,0.0.0.0
+DNS Server IPv6,0.0.0.0
+Wireless > SSID,Default
+Wireless > Security Mode > Authen Type,0
+Wireless > Security Mode > WEP Key,
+Wireless > Security Mode > PassPhrase,
+Wireless > Security Mode > Encryption Type,0
+Wireless > Security Mode > User Id,
+Wireless > Security Mode > Password,
+ACL,
+ACLV6,
+ISATAPCLIENT > ISATAPCLIENTENABLED,0
+ISATAPCLIENT > ISATAPROUTER,0.0.0.0
+Email Client > Email User > Name,
+Email Client > Email User > Email,
+Email Client > Email User > Incoming Mail Server,
+Email Client > Email User > Outgoing Mail Server,
+Email Client > Email User > User Name,
+Email Client > Email User > User Password,
+Algorithm Settings > TCP > Maximum Number of Connections,100
+Algorithm Settings > TCP > Maximum Number of Open Sessions,1000
+Files > C Directory > sampleFile.txt,c:/sampleFile.txt
+"Files > Desktop > HomeRouter-PT-AC_v1.04.16_fw,0.bin","Desktop:/HomeRouter-PT-AC_v1.04.16_fw,0.bin"
+"Files > Desktop > HomeRouter-PT-AC_v2.0_10.1.17_fw,0.bin","Desktop:/HomeRouter-PT-AC_v2.0_10.1.17_fw,0.bin"
+"Files > Desktop > WRT300N-v1.03.6_fw,0.bin","Desktop:/WRT300N-v1.03.6_fw,0.bin"
+"Files > Desktop > WRT300N-v1.1_1.51.2_fw,0.bin","Desktop:/WRT300N-v1.1_1.51.2_fw,0.bin"
+Bluetooth > Transmit Range,10
+Bluetooth > Discoverable,1
+Bluetooth > Paired Devices,
+Bluetooth > Beacon Broadcasting,0
+Bluetooth > Beacon Frequency,10
+Bluetooth > Beacon UUID,{26bba966-cab8-4634-8f0b-9a459ffe417e}
+Bluetooth > Beacon Data,
+PTP > Mode,ordinary
+PTP > Priority1,128
+PTP > Priority2,128
+PTP > Port Data > Wireless0,
+PTP > Port Data > 3G/4G Cell1,
+PTP > Port Data > Bluetooth,
+NTP > Serive,0
+NTP > Authentication,0
+NTP > Key,0
+NTP > Password,
+NTP > NTP Authenticate,0
+NTP > Update Calendar,0
+NTP > Authentication Keys,
+NTP > Trusted Keys,
+NTP > NTP Server Information,
+NTP > Master,0

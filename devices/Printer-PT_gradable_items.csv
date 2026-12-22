@@ -1,0 +1,74 @@
+item,default (new device)
+Device Model,Printer-PT
+Custom Model Name,
+Device Type,10
+Power,1
+In Physical Shape,
+In Logical Shape,
+Ports > FastEthernet0 > Access-group In,
+Ports > FastEthernet0 > Access-group Out,
+Ports > FastEthernet0 > IPv6 Traffic Filter In,
+Ports > FastEthernet0 > IPv6 Traffic Filter Out,
+Ports > FastEthernet0 > Power,1
+Ports > FastEthernet0 > Port Type,3
+Ports > FastEthernet0 > ARP Timeout,14400000
+Ports > FastEthernet0 > Bandwidth Auto Negotiate,autoNegotiate=true bandwidth=100000
+Ports > FastEthernet0 > Duplex Auto Negotiate,autoNegotiate=true isFullDuplex=false
+Ports > FastEthernet0 > BIA,0006.2AC8.ACC8
+Ports > FastEthernet0 > MAC Address,0006.2AC8.ACC8
+Ports > FastEthernet0 > Link to ,
+Ports > FastEthernet0 > Port Up,0
+Ports > FastEthernet0 > IP Address,0.0.0.0
+Ports > FastEthernet0 > Subnet Mask,0.0.0.0
+Ports > FastEthernet0 > IPv6 Enable,0
+Ports > FastEthernet0 > Auto Config,0
+Ports > FastEthernet0 > Link Local,FE80::206:2AFF:FEC8:ACC8
+Ports > FastEthernet0 > Ipv6 Addresses,
+Ports > FastEthernet0 > Ipv6 Address,
+Ports > FastEthernet0 > mtu,1500
+Ports > FastEthernet0 > ip mtu,1500
+Ports > FastEthernet0 > ipv6 mtu,0
+Ports > FastEthernet0 > PPP Authentication,2
+Ports > FastEthernet0 > DHCP client enable,0
+Ports > FastEthernet0 > IP Unnumberred Port,
+Ports > FastEthernet0 > IPv6 Unnumberred Port,
+Ports > FastEthernet0 > PPPOE Enabled,0
+Ports > FastEthernet0 > PPPOE Dial Pool Num List,
+Ports > FastEthernet0 > PPPOE Group,
+Ports > FastEthernet0 > dot1x enabled,0
+Ports > FastEthernet0 > dot1x username,
+Ports > FastEthernet0 > dot1x password,
+Ports > FastEthernet0 > ND Suppressed RA,0
+Ports > FastEthernet0 > ND IPv6 DNS Addresses,
+Custom Variables > PT_MODEL,Printer-PT
+Custom Variables > PT_VERSION,1.0.0
+Physical Location,"Intercity,Home City,Corporate Office"
+Default Gateway,0.0.0.0
+DNS Server,0.0.0.0
+Default Gateway IPv6,0.0.0.0
+DNS Server IPv6,0.0.0.0
+ACL,
+ACLV6,
+ISATAPCLIENT > ISATAPCLIENTENABLED,0
+ISATAPCLIENT > ISATAPROUTER,0.0.0.0
+Algorithm Settings > TCP > Maximum Number of Connections,100
+Algorithm Settings > TCP > Maximum Number of Open Sessions,1000
+PTP > Mode,ordinary
+PTP > Priority1,128
+PTP > Priority2,128
+PTP > Port Data > FastEthernet0 > State,FAULTY
+PTP > Port Data > FastEthernet0 > Announce Interval,1
+PTP > Port Data > FastEthernet0 > Announce Timeout,3
+PTP > Port Data > FastEthernet0 > Delay Request Interval,5
+PTP > Port Data > FastEthernet0 > Sync Interval,0
+PTP > Port Data > FastEthernet0 > Sync Fault Limit,500000000
+NTP > Serive,0
+NTP > Authentication,0
+NTP > Key,0
+NTP > Password,
+NTP > NTP Authenticate,0
+NTP > Update Calendar,0
+NTP > Authentication Keys,
+NTP > Trusted Keys,
+NTP > NTP Server Information,
+NTP > Master,0

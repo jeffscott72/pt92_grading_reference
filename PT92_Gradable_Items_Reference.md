@@ -187,6 +187,20 @@ Some items appear twice, with one copy labeled `(deprecated)` by Packet Tracer (
 - `ipv6config` writes its gateway into the IPv4 `Default Gateway` too. Have students run `ipconfig` last.
 - A Server-PT's second NIC (`PT-HOST-NM-1CFE`) can only be added with the server powered off. It creates `FastEthernet1`.
 
+### Printer, smartphone, TV, PLC and HMI (2026-12-22)
+
+The printer, smartphone and TV were graded with right and wrong answers. The PLC and HMI were only configured, not graded.
+
+| Device | Worth ticking | Watch for |
+|---|---|---|
+| Printer | IP, mask, gateway, DNS, IPv6 address and prefix, cable | `ipv6config` run last overwrites the IPv4 `Default Gateway`; long and short IPv6 forms both pass |
+| Smartphone | `Wireless > SSID`, `Security Mode > …`, addresses on `Wireless0` and `3G/4G Cell1`, gateway, DNS | SSID and passphrase must match exactly; `Cellular Provider Name` passes untouched |
+| TV | `Power` (`1` on, `0` off), coaxial cable (`Type` `6`) | no channel or picture item |
+| PLC, HMI | IP, mask, cable, `Power`, `Custom Variables > <name>` | no gateway or DNS item, and **no item for ladder logic or the HMI screen** |
+
+A wrong switch port fails only `Connects to …`; a crossover cable instead of straight-through fails only `Type`.
+On the printer, tick `Ipv6 Addresses > Ipv6 Address1`, not the deprecated `Ipv6 Address > <address>` copies.
+
 ### Server services
 
 | Item | Values |
@@ -446,8 +460,9 @@ and the command that produced it. The `.csv` has the same data for sorting and f
 | Switches | [C9200L-24T-4G-E](devices/C9200L-24T-4G-E_gradable_items.md), [2960-24TT](devices/2960-24TT_gradable_items.md), [2950-24](devices/2950-24_gradable_items.md), [2950T-24](devices/2950T-24_gradable_items.md), [3560-24PS](devices/3560-24PS_gradable_items.md), [3650-24PS](devices/3650-24PS_gradable_items.md), [Switch-PT](devices/Switch-PT_gradable_items.md) |
 | Industrial switches | [IE-2000](devices/IE-2000_gradable_items.md), [IE-3400](devices/IE-3400_gradable_items.md), [IE-9320](devices/IE-9320_gradable_items.md) |
 | Hosts | [PC](devices/PC_gradable_items.md), [Laptop](devices/Laptop_gradable_items.md), [Server](devices/Server_gradable_items.md), [TabletPC](devices/TabletPC-PT_gradable_items.md) |
+| Other end devices (item lists with defaults) | [Printer](devices/Printer-PT_gradable_items.csv), [Wired End Device](devices/WiredEndDevice-PT_gradable_items.csv), [Wireless End Device](devices/WirelessEndDevice-PT_gradable_items.csv), [Smartphone](devices/SMARTPHONE-PT_gradable_items.csv), [TV](devices/TV-PT_gradable_items.csv), [PLC](devices/PLC-PT_gradable_items.csv), [HMI](devices/HMI-PT_gradable_items.csv) |
 | Wireless infrastructure | [WLCs](devices/WLC_gradable_items.md) (3504, 2504, PT), [lightweight APs](devices/LAP_gradable_items.md) (LAP-PT, 3702i), [access points](devices/AccessPoint_gradable_items.md) (AccessPoint-PT, -A, -N, -AC), and [HomeRouter-PT-AC](devices/HomeRouter-PT-AC_gradable_items.csv) (item list with defaults) |
 
 [`router_switch_matrix.md`](router_switch_matrix.md) shows which routers and switches support each section of items.
 
-**Not covered yet:** other end devices, MCU and JavaScript/Visual programs (only SBC Python was tested), and logging in to an ASA's WebVPN from a browser.
+**Not covered yet:** grading a PLC or HMI, MCU and JavaScript/Visual programs (only SBC Python was tested), and logging in to an ASA's WebVPN from a browser.
