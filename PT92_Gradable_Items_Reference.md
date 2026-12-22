@@ -201,6 +201,9 @@ The printer, smartphone and TV were graded with right and wrong answers. The PLC
 A wrong switch port fails only `Connects to …`; a crossover cable instead of straight-through fails only `Type`.
 On the printer, tick `Ipv6 Addresses > Ipv6 Address1`, not the deprecated `Ipv6 Address > <address>` copies.
 
+**Smartphone files:** the smartphone was graded live. Some settings made through Packet Tracer's remote control interface (IPC) were lost or changed when the file was saved and reopened.
+An address set with the phone's own `ipconfig` was kept. Wi-Fi settings typed in the phone's window are untested. Check one saved phone file before relying on this in a lab.
+
 ### Server services
 
 | Item | Values |
