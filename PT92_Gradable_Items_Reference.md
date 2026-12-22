@@ -150,6 +150,28 @@ Some items appear twice, with one copy labeled `(deprecated)` by Packet Tracer (
 | Frame Relay subinterface `Type`, `DLCI` | `1` point-to-point, `0` multipoint; the DLCI number |
 | `Dot11 Configuration > SSID Configurations > <SSID>` | SSID, WPA key management, EAP method and list, key in plain text, guest mode |
 
+### VPN, SNMP, syslog, NTP and QoS (graded 2026-12-22, PT8200 and C9200L)
+
+| Topic | Items | Values |
+|---|---|---|
+| GRE | `Ports > Tunnel0 > Source` / `Destination` / `Mode` | interface name / address / `gre ip` |
+| IPsec phase 1 | `IKE > Crypto ISAKMP Policy > <n> > …` | encryption as typed (`aes 256`), `SHA` or `Md5`, `PreShare Key`, group `1` `2` `5`, lifetime |
+| | `IKE > Crypto ISAKMP Key Address Pairs > <key>` | peer address |
+| IPsec phase 2 | `IKE > Crypto Transform Sets > <name> > ESP Encryption Transform` | `4` esp-aes, `1` aes 128, `2` aes 192, `3` aes 256, `5` des, `6` 3des |
+| | `… > ESP Authentication Transform` | `1` MD5, `2` SHA |
+| Crypto map | `IKE > Crypto Map Sets > …`, `Ports > <port> > Crypto Map` | number, peer, transform set, ACL; map name |
+| SNMP | `SNMP > SNMP Communities > <name>` | `0` RO, `1` RW |
+| | `SNMP > Trap Receivers > …` | receiver address (C9200L only) |
+| Syslog | `Trap Debug` | level `0` to `7`, `6` default |
+| NTP | `NTP > NTP Server Information > Address0` / `Key0`, `NTP Authenticate` | address / key number, `1` on |
+| QoS | `Class Maps > … > Statements`, `Policy Maps > … > Priority` / `Bandwidth` | match text, kb/s |
+
+- **Several syslog hosts or NTP trusted keys: tick the running-config lines, not these items.** The entries share one name, so with two ticked, a fully right answer still loses one.
+- `set pfs`, SNMP location, match-any or match-all, `set`, `shape` and percentages have no item. Tick the running-config lines.
+- `esp-aes 128` doesn't match `esp-aes`, so give students the exact command. DH group 14 and up aren't supported.
+- The crypto map stores only the ACL number. Tick the ACL too.
+- A second `ntp server` replaces the first. Don't name a class map `C`: `class C` is read as `class-default`.
+
 ## Hosts: PC, Laptop, Server, TabletPC
 
 | Item | Values |
@@ -354,7 +376,7 @@ Packet Tracer lets any cable join any two ports, so `Type` records what the stud
 - The match is exact and case-sensitive. A different fault, or no cable at all, is Incorrect.
 - Tick `Cable Fault` itself. `Type` and `Connects to` stay Correct on a faulty cable.
 - `OverLengthCopper` needs Preferences > Interface > Enable Cable Length Effects on, and devices more than 100 m apart in the Physical view. The preference is saved in the file, so turn it on before saving.
-  With it on, healthy cables over 100 m can go down too.
+  With it on, a healthy cable over 100 m goes down, so the fix is a new cable **and** devices within 100 m. The CRC counters rise only on the C9200L and PT8200; other models we tried just drop pings.
 - Students can diagnose faults on the C9200L with `test cable-diagnostics tdr interface <port>`, then `show cable-diagnostics tdr interface <port>`, and fiber with `show interfaces transceiver`.
 - Packet Tracer's help (Activity Wizard > Initial Network Setup > Faulty Cables, `activityWizard_initialNetwork.htm#Faulty-Cables`) says the fault can't be scored separately from the connection. Our graded files show it can.
 - One faulty cable fails the item on both ends. Tick one end if it should cost one item.

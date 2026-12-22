@@ -544,6 +544,98 @@ guest mode</td>
 </tr>
 </tbody>
 </table>
+<h3
+id="vpn-snmp-syslog-ntp-and-qos-graded-2026-12-22-pt8200-and-c9200l">VPN,
+SNMP, syslog, NTP and QoS (graded 2026-12-22, PT8200 and C9200L)</h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Items</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GRE</td>
+<td><code>Ports &gt; Tunnel0 &gt; Source</code> /
+<code>Destination</code> / <code>Mode</code></td>
+<td>interface name / address / <code>gre ip</code></td>
+</tr>
+<tr>
+<td>IPsec phase 1</td>
+<td><code>IKE &gt; Crypto ISAKMP Policy &gt; &lt;n&gt; &gt; …</code></td>
+<td>encryption as typed (<code>aes 256</code>), <code>SHA</code> or
+<code>Md5</code>, <code>PreShare Key</code>, group <code>1</code>
+<code>2</code> <code>5</code>, lifetime</td>
+</tr>
+<tr>
+<td></td>
+<td><code>IKE &gt; Crypto ISAKMP Key Address Pairs &gt; &lt;key&gt;</code></td>
+<td>peer address</td>
+</tr>
+<tr>
+<td>IPsec phase 2</td>
+<td><code>IKE &gt; Crypto Transform Sets &gt; &lt;name&gt; &gt; ESP Encryption Transform</code></td>
+<td><code>4</code> esp-aes, <code>1</code> aes 128, <code>2</code> aes
+192, <code>3</code> aes 256, <code>5</code> des, <code>6</code>
+3des</td>
+</tr>
+<tr>
+<td></td>
+<td><code>… &gt; ESP Authentication Transform</code></td>
+<td><code>1</code> MD5, <code>2</code> SHA</td>
+</tr>
+<tr>
+<td>Crypto map</td>
+<td><code>IKE &gt; Crypto Map Sets &gt; …</code>,
+<code>Ports &gt; &lt;port&gt; &gt; Crypto Map</code></td>
+<td>number, peer, transform set, ACL; map name</td>
+</tr>
+<tr>
+<td>SNMP</td>
+<td><code>SNMP &gt; SNMP Communities &gt; &lt;name&gt;</code></td>
+<td><code>0</code> RO, <code>1</code> RW</td>
+</tr>
+<tr>
+<td></td>
+<td><code>SNMP &gt; Trap Receivers &gt; …</code></td>
+<td>receiver address (C9200L only)</td>
+</tr>
+<tr>
+<td>Syslog</td>
+<td><code>Trap Debug</code></td>
+<td>level <code>0</code> to <code>7</code>, <code>6</code> default</td>
+</tr>
+<tr>
+<td>NTP</td>
+<td><code>NTP &gt; NTP Server Information &gt; Address0</code> /
+<code>Key0</code>, <code>NTP Authenticate</code></td>
+<td>address / key number, <code>1</code> on</td>
+</tr>
+<tr>
+<td>QoS</td>
+<td><code>Class Maps &gt; … &gt; Statements</code>,
+<code>Policy Maps &gt; … &gt; Priority</code> /
+<code>Bandwidth</code></td>
+<td>match text, kb/s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Several syslog hosts or NTP trusted keys: tick the
+running-config lines, not these items.</strong> The entries share one
+name, so with two ticked, a fully right answer still loses one.</li>
+<li><code>set pfs</code>, SNMP location, match-any or match-all,
+<code>set</code>, <code>shape</code> and percentages have no item. Tick
+the running-config lines.</li>
+<li><code>esp-aes 128</code> doesn't match <code>esp-aes</code>, so give
+students the exact command. DH group 14 and up aren't supported.</li>
+<li>The crypto map stores only the ACL number. Tick the ACL too.</li>
+<li>A second <code>ntp server</code> replaces the first. Don't name a
+class map <code>C</code>: <code>class C</code> is read as
+<code>class-default</code>.</li>
+</ul>
 <h2 id="hosts-pc-laptop-server-tabletpc">Hosts: PC, Laptop, Server,
 TabletPC</h2>
 <table>
@@ -1157,7 +1249,10 @@ cable at all, is Incorrect.</li>
 <li><code>OverLengthCopper</code> needs Preferences &gt; Interface &gt;
 Enable Cable Length Effects on, and devices more than 100 m apart in the
 Physical view. The preference is saved in the file, so turn it on before
-saving. With it on, healthy cables over 100 m can go down too.</li>
+saving. With it on, a healthy cable over 100 m goes down, so the fix is
+a new cable <strong>and</strong> devices within 100 m. The CRC counters
+rise only on the C9200L and PT8200; other models we tried just drop
+pings.</li>
 <li>Students can diagnose faults on the C9200L with
 <code>test cable-diagnostics tdr interface &lt;port&gt;</code>, then
 <code>show cable-diagnostics tdr interface &lt;port&gt;</code>, and
