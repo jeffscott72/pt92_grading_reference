@@ -150,6 +150,12 @@ Notes:
 | DNS > Resource Records > <name> > A Records | DNS A records for this name | (appears only when configured) |  | DNS CNAME web -> www; DNS NS record |
 | DNS > Resource Records > <name> > NS Records > <value> | DNS record value | (appears only when configured) | `ns.ccna.com` ← DNS NS record | DNS NS record |
 | DNS > Resource Records > <name> > SOA Records | DNS SOA records for this name | (appears only when configured) |  | DNS A record `www.ccna.com`; DNS CNAME web -> www; DNS NS record |
+| DNS > Resource Records > <name> > SOA Records > <mailbox> > Primary Server Name | **Template row** (graded 2026-12-22): primary name server | (appears only when configured) | `ns1.lab.com`. Case-sensitive | Server Services tab > DNS > SOA record |
+| DNS > Resource Records > <name> > SOA Records > <mailbox> > Mailbox | **Template row** (graded 2026-12-22): mailbox; it is also the entry's name, so another mailbox fails all six | (appears only when configured) | `admin.lab.com` | Server Services tab > DNS > SOA record |
+| DNS > Resource Records > <name> > SOA Records > <mailbox> > Min TTL | **Template row** (graded 2026-12-22): minimum TTL | (appears only when configured) | `3600` | Server Services tab > DNS > SOA record |
+| DNS > Resource Records > <name> > SOA Records > <mailbox> > Refresh Time | **Template row** (graded 2026-12-22): refresh time | (appears only when configured) | `900` | Server Services tab > DNS > SOA record |
+| DNS > Resource Records > <name> > SOA Records > <mailbox> > Retry Time | **Template row** (graded 2026-12-22): retry time | (appears only when configured) | `600` | Server Services tab > DNS > SOA record |
+| DNS > Resource Records > <name> > SOA Records > <mailbox> > Expire Time | **Template row** (graded 2026-12-22): expire time | (appears only when configured) | `86400` | Server Services tab > DNS > SOA record |
 | DNS > Resource Records > <name> > CNAME Records | DNS CNAME records for this name | (appears only when configured) |  | DNS A record `www.ccna.com`; DNS NS record |
 | DNS > Resource Records > <name> > NS Records | DNS NS records for this name | (appears only when configured) |  | DNS A record `www.ccna.com`; DNS CNAME web -> www |
 | DNS > Resource Records > <name> > CNAME Records > <value> | DNS record value | (appears only when configured) | `www.ccna.com` ← DNS CNAME web -> www | DNS CNAME web -> www |

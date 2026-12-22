@@ -13,6 +13,32 @@ assessment tree and in Check Results. All values were observed in Packet Tracer 
 
 ---
 
+## Accepting more than one answer
+
+In the Activity Wizard's Assessment Items tab, an item's value can be replaced by a variable or a pattern. Tested in graded files:
+
+| Type this as the value | Accepts | Good for |
+|---|---|---|
+| `[[name]]`, an "Entire Range" variable made in the Variable Manager | any value in the variable's pool | any free host address in a subnet |
+| `{{RegEx:^(?!\s*$).+}}` | any text that isn't blank | descriptions and banners |
+
+- Without one of these, the match is exact, and names are case-sensitive.
+- Leave true/false items at `0` or `1`.
+
+## Names in the wizard and in these files
+
+The wizard and Check Results show friendlier names than the paths used here. Common ones:
+
+| Path here | Shown as |
+|---|---|
+| `Ports > <port> > NAT` | NAT Mode |
+| `DHCP Snooping > MAC Address` | MAC Address Verified |
+| `Access Class In` | Access Control In |
+| `Exec-timeout` | Terminal Line timed out |
+| `Auth Port-Control Auto` | Authentication Port-Control Auto |
+
+Some items appear twice, with one copy labeled `(deprecated)` by Packet Tracer (server DHCP pools, for example). Prefer the other copy; we haven't compared how they grade.
+
 ## Switch ports
 
 | Item | Values |
@@ -111,6 +137,18 @@ assessment tree and in Check Results. All values were observed in Packet Tracer 
 - **Some settings have no item of their own.** `overload` isn't stored in the NAT section, so a pool with or without it grades the same.
   To require PAT, grade the running-config line (`IOS Configuration > Running Configuration > LINES > ip nat inside source list 1 pool P overload`).
   Setting only `ip ospf hello-interval` leaves the dead interval at `40`.
+
+### More router and switch items (graded 2026-12-22)
+
+| Item | Values |
+|---|---|
+| 802.1X: `Dot1x System-Auth-Control`, `Auth Port-Control Auto`, `Dot1x Pae Authenticator` | `1` on. 2960 only: the C9200L, 3560, 3650 and IE-3400 reject the commands |
+| `DHCP Snooping > MAC Address` | `1` default, `0` after `no ip dhcp snooping verify mac-address` |
+| DHCPv6 `Prefix Delegations > <prefix>` | DUID and lifetimes. `lifetime 3600 1800` stores Preferred `3600`, Valid `1800` |
+| DHCPv6 `Prefix Delegation Pool > <pool>` | the other way round: `lifetime 7200 3600` stores Valid `7200`, Preferred `3600` |
+| `Ports > <port> > Hold Queue`, `Service Policy Input` | the number, the policy name |
+| Frame Relay subinterface `Type`, `DLCI` | `1` point-to-point, `0` multipoint; the DLCI number |
+| `Dot11 Configuration > SSID Configurations > <SSID>` | SSID, WPA key management, EAP method and list, key in plain text, guest mode |
 
 ## Hosts: PC, Laptop, Server, TabletPC
 

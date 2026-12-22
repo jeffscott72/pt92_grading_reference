@@ -1198,6 +1198,53 @@ helper-address</td>
 <td>created by: service-policy output QOS on interface</td>
 </tr>
 <tr>
+<td>Ports &gt; <port> &gt; DHCPV6 Client &gt; <prefix name></td>
+<td><strong>Template row</strong> (graded 2026-12-22): prefix name of
+the DHCPv6 PD client</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>MYPD</code>. Case-sensitive</td>
+<td>ipv6 dhcp client pd MYPD</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Hold Queue</td>
+<td><strong>Template row</strong> (graded 2026-12-22): output hold
+queue</td>
+<td>number</td>
+<td>(appears only when configured)</td>
+<td><code>100</code>. <code>hold-queue … in</code> is rejected</td>
+<td>hold-queue 100 out</td>
+</tr>
+<tr>
+<td>Ports &gt; <port> &gt; Service Policy Input</td>
+<td><strong>Template row</strong> (graded 2026-12-22): QoS policy
+applied inbound</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>PM</code>. Case-sensitive</td>
+<td>service-policy input PM</td>
+</tr>
+<tr>
+<td>Ports &gt; <serial port>.<n> &gt; Type (Point-to-Point/
+MultiPoint)</td>
+<td><strong>Template row</strong> (graded 2026-12-22): Frame Relay
+subinterface type (needs a serial module such as NIM-2T)</td>
+<td>number / code</td>
+<td>(appears only when configured)</td>
+<td><code>1</code> point-to-point, <code>0</code> multipoint</td>
+<td>interface Serial0/1/0.102 point-to-point</td>
+</tr>
+<tr>
+<td>Ports &gt; <serial port>.<n> &gt; DLCI &gt; <DLCI></td>
+<td><strong>Template row</strong> (graded 2026-12-22): DLCI of the
+subinterface; the DLCI is also the entry's name, so another DLCI fails
+it</td>
+<td>number</td>
+<td>(appears only when configured)</td>
+<td><code>102</code></td>
+<td>frame-relay interface-dlci 102</td>
+</tr>
+<tr>
 <td>Ports &gt; <port> &gt; IP Eigrp Authentication &gt;
 Autonomous-System &gt; MD5</td>
 <td>EIGRP MD5 authentication (1 on)</td>
@@ -5088,6 +5135,70 @@ Pool</td>
 nd other-config-flag</td>
 </tr>
 <tr>
+<td>DHCPv6 &gt; DHCPv6 Pools &gt; <DHCPv6 pool> &gt; Prefix Delegations
+&gt; <prefix> &gt; DUID</td>
+<td><strong>Template row</strong> (graded 2026-12-22): DUID in a static
+prefix-delegation</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>0003000100D0BC123456</code></td>
+<td>prefix-delegation <prefix>/<len> <DUID></td>
+</tr>
+<tr>
+<td>DHCPv6 &gt; DHCPv6 Pools &gt; <DHCPv6 pool> &gt; Prefix Delegations
+&gt; <prefix> &gt; Static Preferred Lifetime</td>
+<td><strong>Template row</strong> (graded 2026-12-22): first number
+after <code>lifetime</code></td>
+<td>number</td>
+<td>(appears only when configured)</td>
+<td><code>3600</code> = lifetime 3600 1800; <code>604800</code> when not
+typed</td>
+<td>prefix-delegation … lifetime 3600 1800</td>
+</tr>
+<tr>
+<td>DHCPv6 &gt; DHCPv6 Pools &gt; <DHCPv6 pool> &gt; Prefix Delegations
+&gt; <prefix> &gt; Static Valid Lifetime</td>
+<td><strong>Template row</strong> (graded 2026-12-22): second number
+after <code>lifetime</code></td>
+<td>number</td>
+<td>(appears only when configured)</td>
+<td><code>1800</code> = lifetime 3600 1800; <code>2592000</code> when
+not typed</td>
+<td>prefix-delegation … lifetime 3600 1800</td>
+</tr>
+<tr>
+<td>DHCPv6 &gt; DHCPv6 Pools &gt; <DHCPv6 pool> &gt; Prefix Delegation
+Pool &gt; <local pool> &gt; Name</td>
+<td><strong>Template row</strong> (graded 2026-12-22): local pool used
+for delegation</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>LP</code>. Case-sensitive</td>
+<td>prefix-delegation pool LP</td>
+</tr>
+<tr>
+<td>DHCPv6 &gt; DHCPv6 Pools &gt; <DHCPv6 pool> &gt; Prefix Delegation
+Pool &gt; <local pool> &gt; Dynamic Valid Lifetime</td>
+<td><strong>Template row</strong> (graded 2026-12-22): first number
+after <code>lifetime</code></td>
+<td>number</td>
+<td>(appears only when configured)</td>
+<td><code>7200</code> = lifetime 7200 3600; <code>2592000</code> when
+not typed</td>
+<td>prefix-delegation pool LP lifetime 7200 3600</td>
+</tr>
+<tr>
+<td>DHCPv6 &gt; DHCPv6 Pools &gt; <DHCPv6 pool> &gt; Prefix Delegation
+Pool &gt; <local pool> &gt; Dynamic Preferred Lifetime</td>
+<td><strong>Template row</strong> (graded 2026-12-22): second number
+after <code>lifetime</code></td>
+<td>number</td>
+<td>(appears only when configured)</td>
+<td><code>3600</code> = lifetime 7200 3600; <code>604800</code> when not
+typed</td>
+<td>prefix-delegation pool LP lifetime 7200 3600</td>
+</tr>
+<tr>
 <td>DHCPv6 &gt; Local Pools &gt; <IPv6 local pool> &gt; Local Pool
 Name</td>
 <td>Local pool name</td>
@@ -7703,6 +7814,93 @@ effect)</td>
 <td><code>(empty)</code></td>
 <td></td>
 <td></td>
+</tr>
+<tr>
+<td>Dot11 Configuration &gt; SSID Configurations &gt; <SSID> &gt; SSID
+name</td>
+<td><strong>Template row</strong> (graded 2026-12-22): SSID</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>OFFICE</code>. Case-sensitive</td>
+<td>dot11 ssid OFFICE</td>
+</tr>
+<tr>
+<td>Dot11 Configuration &gt; SSID Configurations &gt; <SSID> &gt;
+Authentication &gt; WPA key management</td>
+<td><strong>Template row</strong> (graded 2026-12-22): WPA key
+management</td>
+<td>0/1 flag</td>
+<td>(appears only when configured)</td>
+<td><code>1</code> = on</td>
+<td>authentication key-management wpa</td>
+</tr>
+<tr>
+<td>Dot11 Configuration &gt; SSID Configurations &gt; <SSID> &gt;
+Authentication &gt; Open Authentication</td>
+<td><strong>Template row</strong> (graded 2026-12-22): open
+authentication</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>open</code>; empty with an EAP list</td>
+<td>authentication open</td>
+</tr>
+<tr>
+<td>Dot11 Configuration &gt; SSID Configurations &gt; <SSID> &gt;
+Authentication &gt; EAP method</td>
+<td><strong>Template row</strong> (graded 2026-12-22): EAP method</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>open eap</code> or <code>network-eap</code></td>
+<td>authentication open eap <list> / network-eap <list></td>
+</tr>
+<tr>
+<td>Dot11 Configuration &gt; SSID Configurations &gt; <SSID> &gt;
+Authentication &gt; Open eap</td>
+<td><strong>Template row</strong> (graded 2026-12-22): EAP list name,
+for either method</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>EAPLIST</code></td>
+<td>authentication open eap EAPLIST</td>
+</tr>
+<tr>
+<td>Dot11 Configuration &gt; SSID Configurations &gt; <SSID> &gt;
+Wpa-psk &gt; Key entered as</td>
+<td><strong>Template row</strong> (graded 2026-12-22): key format</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td><code>ascii</code></td>
+<td>wpa-psk ascii 0 <key></td>
+</tr>
+<tr>
+<td>Dot11 Configuration &gt; SSID Configurations &gt; <SSID> &gt;
+Wpa-psk &gt; Unencrypted</td>
+<td><strong>Template row</strong> (graded 2026-12-22): key typed
+unencrypted</td>
+<td>0/1 flag</td>
+<td>(appears only when configured)</td>
+<td><code>1</code> = <code>0</code> before the key</td>
+<td>wpa-psk ascii 0 <key></td>
+</tr>
+<tr>
+<td>Dot11 Configuration &gt; SSID Configurations &gt; <SSID> &gt;
+Wpa-psk &gt; Key</td>
+<td><strong>Template row</strong> (graded 2026-12-22): the key, in plain
+text; stays empty unless WPA key management is on</td>
+<td>text</td>
+<td>(appears only when configured)</td>
+<td>as typed</td>
+<td>wpa-psk ascii 0 <key></td>
+</tr>
+<tr>
+<td>Dot11 Configuration &gt; SSID Configurations &gt; <SSID> &gt; Guest
+mode</td>
+<td><strong>Template row</strong> (graded 2026-12-22): SSID broadcast in
+beacons</td>
+<td>0/1 flag</td>
+<td>(appears only when configured)</td>
+<td><code>1</code> = on</td>
+<td>guest-mode</td>
 </tr>
 <tr>
 <td>Dot11 Configuration &gt; Dot11Radio Configurations</td>

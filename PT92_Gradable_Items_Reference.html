@@ -55,6 +55,74 @@ says otherwise.</li>
 security, EtherChannel, HSRP, ACLs, local users, cables.</li>
 </ul>
 <hr />
+<h2 id="accepting-more-than-one-answer">Accepting more than one
+answer</h2>
+<p>In the Activity Wizard's Assessment Items tab, an item's value can be
+replaced by a variable or a pattern. Tested in graded files:</p>
+<table>
+<thead>
+<tr>
+<th>Type this as the value</th>
+<th>Accepts</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[[name]]</code>, an "Entire Range" variable made in the
+Variable Manager</td>
+<td>any value in the variable's pool</td>
+<td>any free host address in a subnet</td>
+</tr>
+<tr>
+<td><code>{{RegEx:^(?!\s*$).+}}</code></td>
+<td>any text that isn't blank</td>
+<td>descriptions and banners</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Without one of these, the match is exact, and names are
+case-sensitive.</li>
+<li>Leave true/false items at <code>0</code> or <code>1</code>.</li>
+</ul>
+<h2 id="names-in-the-wizard-and-in-these-files">Names in the wizard and
+in these files</h2>
+<p>The wizard and Check Results show friendlier names than the paths
+used here. Common ones:</p>
+<table>
+<thead>
+<tr>
+<th>Path here</th>
+<th>Shown as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; NAT</code></td>
+<td>NAT Mode</td>
+</tr>
+<tr>
+<td><code>DHCP Snooping &gt; MAC Address</code></td>
+<td>MAC Address Verified</td>
+</tr>
+<tr>
+<td><code>Access Class In</code></td>
+<td>Access Control In</td>
+</tr>
+<tr>
+<td><code>Exec-timeout</code></td>
+<td>Terminal Line timed out</td>
+</tr>
+<tr>
+<td><code>Auth Port-Control Auto</code></td>
+<td>Authentication Port-Control Auto</td>
+</tr>
+</tbody>
+</table>
+<p>Some items appear twice, with one copy labeled
+<code>(deprecated)</code> by Packet Tracer (server DHCP pools, for
+example). Prefer the other copy; we haven't compared how they grade.</p>
 <h2 id="switch-ports">Switch ports</h2>
 <table>
 <thead>
@@ -427,6 +495,55 @@ line
 Setting only <code>ip ospf hello-interval</code> leaves the dead
 interval at <code>40</code>.</li>
 </ul>
+<h3 id="more-router-and-switch-items-graded-2026-12-22">More router and
+switch items (graded 2026-12-22)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>802.1X: <code>Dot1x System-Auth-Control</code>,
+<code>Auth Port-Control Auto</code>,
+<code>Dot1x Pae Authenticator</code></td>
+<td><code>1</code> on. 2960 only: the C9200L, 3560, 3650 and IE-3400
+reject the commands</td>
+</tr>
+<tr>
+<td><code>DHCP Snooping &gt; MAC Address</code></td>
+<td><code>1</code> default, <code>0</code> after
+<code>no ip dhcp snooping verify mac-address</code></td>
+</tr>
+<tr>
+<td>DHCPv6 <code>Prefix Delegations &gt; &lt;prefix&gt;</code></td>
+<td>DUID and lifetimes. <code>lifetime 3600 1800</code> stores Preferred
+<code>3600</code>, Valid <code>1800</code></td>
+</tr>
+<tr>
+<td>DHCPv6 <code>Prefix Delegation Pool &gt; &lt;pool&gt;</code></td>
+<td>the other way round: <code>lifetime 7200 3600</code> stores Valid
+<code>7200</code>, Preferred <code>3600</code></td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Hold Queue</code>,
+<code>Service Policy Input</code></td>
+<td>the number, the policy name</td>
+</tr>
+<tr>
+<td>Frame Relay subinterface <code>Type</code>, <code>DLCI</code></td>
+<td><code>1</code> point-to-point, <code>0</code> multipoint; the DLCI
+number</td>
+</tr>
+<tr>
+<td><code>Dot11 Configuration &gt; SSID Configurations &gt; &lt;SSID&gt;</code></td>
+<td>SSID, WPA key management, EAP method and list, key in plain text,
+guest mode</td>
+</tr>
+</tbody>
+</table>
 <h2 id="hosts-pc-laptop-server-tabletpc">Hosts: PC, Laptop, Server,
 TabletPC</h2>
 <table>
