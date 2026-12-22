@@ -985,6 +985,7 @@ Ports,Ports > <port> > LLDP Receive,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,
 Ports,Ports > <port> > LLDP Transmit,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
 Ports,Ports > <port> > Link Local,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
 Ports,Ports > <port> > Link to ,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+Ports,Ports > <port> > Link to <device> > Cable Fault,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o
 Ports,Ports > <port> > Link to EmbeddedCiscoAccessPoint > Cable Fault,,,,,,,,,,,,o,,o,,,,,,,,,,,,,
 Ports,Ports > <port> > Link to EmbeddedCiscoAccessPoint > Connects to GigabitEthernet0,,,,,,,,,,,,o,,o,,,,,,,,,,,,,
 Ports,Ports > <port> > Link to EmbeddedCiscoAccessPoint > Is Managed in Wiring Closet,,,,,,,,,,,,o,,o,,,,,,,,,,,,,

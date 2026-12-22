@@ -1008,6 +1008,51 @@ anywhere except the shelf.</td>
 </table>
 <p>Packet Tracer lets any cable join any two ports, so <code>Type</code>
 records what the student picked even when it can't work.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Link to &lt;far device&gt; &gt; Cable Fault</code></td>
+<td><code>None</code> = healthy (default). <code>CopperOpen</code>,
+<code>FiberBreak</code>: link down. <code>TwoPair</code>: 100 Mb/s on
+auto, down if speed is forced to 1000. <code>OverLengthCopper</code>:
+link up, but frames drop and CRC errors rise</td>
+</tr>
+</tbody>
+</table>
+<p><code>Cable Fault</code> is on every router and switch model, and on
+wired end devices (PC, laptop, server, printer, IP phone, access point,
+WLC, ASA), once a cable is connected (graded 2026-12-22 on the PT8200
+and C9200L):</p>
+<ul>
+<li>Set the starting fault in Activity Wizard &gt; Initial Network Setup
+&gt; Cable Connections, and leave the answer as <code>None</code>. The
+student fixes it by deleting the cable and drawing a new one.</li>
+<li>The match is exact and case-sensitive. A different fault, or no
+cable at all, is Incorrect.</li>
+<li>Tick <code>Cable Fault</code> itself. <code>Type</code> and
+<code>Connects to</code> stay Correct on a faulty cable.</li>
+<li><code>OverLengthCopper</code> needs Preferences &gt; Interface &gt;
+Enable Cable Length Effects on, and devices more than 100 m apart in the
+Physical view. The preference is saved in the file, so turn it on before
+saving. With it on, healthy cables over 100 m can go down too.</li>
+<li>Students can diagnose faults on the C9200L with
+<code>test cable-diagnostics tdr interface &lt;port&gt;</code>, then
+<code>show cable-diagnostics tdr interface &lt;port&gt;</code>, and
+fiber with <code>show interfaces transceiver</code>.</li>
+<li>Packet Tracer's help (Activity Wizard &gt; Initial Network Setup
+&gt; Faulty Cables,
+<code>activityWizard_initialNetwork.htm#Faulty-Cables</code>) says the
+fault can't be scored separately from the connection. Our graded files
+show it can.</li>
+<li>One faulty cable fails the item on both ends. Tick one end if it
+should cost one item.</li>
+</ul>
 <h2 id="connectivity-tests">Connectivity tests</h2>
 <table>
 <thead>

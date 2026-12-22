@@ -306,6 +306,21 @@ Cable items appear on **both** ends while a cable is connected:
 
 Packet Tracer lets any cable join any two ports, so `Type` records what the student picked even when it can't work.
 
+| Item | Values |
+|---|---|
+| `Ports > <port> > Link to <far device> > Cable Fault` | `None` = healthy (default). `CopperOpen`, `FiberBreak`: link down. `TwoPair`: 100 Mb/s on auto, down if speed is forced to 1000. `OverLengthCopper`: link up, but frames drop and CRC errors rise |
+
+`Cable Fault` is on every router and switch model, and on wired end devices (PC, laptop, server, printer, IP phone, access point, WLC, ASA), once a cable is connected (graded 2026-12-22 on the PT8200 and C9200L):
+
+- Set the starting fault in Activity Wizard > Initial Network Setup > Cable Connections, and leave the answer as `None`. The student fixes it by deleting the cable and drawing a new one.
+- The match is exact and case-sensitive. A different fault, or no cable at all, is Incorrect.
+- Tick `Cable Fault` itself. `Type` and `Connects to` stay Correct on a faulty cable.
+- `OverLengthCopper` needs Preferences > Interface > Enable Cable Length Effects on, and devices more than 100 m apart in the Physical view. The preference is saved in the file, so turn it on before saving.
+  With it on, healthy cables over 100 m can go down too.
+- Students can diagnose faults on the C9200L with `test cable-diagnostics tdr interface <port>`, then `show cable-diagnostics tdr interface <port>`, and fiber with `show interfaces transceiver`.
+- Packet Tracer's help (Activity Wizard > Initial Network Setup > Faulty Cables, `activityWizard_initialNetwork.htm#Faulty-Cables`) says the fault can't be scored separately from the connection. Our graded files show it can.
+- One faulty cable fails the item on both ends. Tick one end if it should cost one item.
+
 ## Connectivity tests
 
 | Setting | Values |

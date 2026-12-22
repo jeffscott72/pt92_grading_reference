@@ -345,6 +345,20 @@ half</td>
 <td>created by: interface tunnel 0 (GRE); bba-group pppoe GLOBAL</td>
 </tr>
 <tr>
+<td>Ports &gt; <port> &gt; Link to <device> &gt; Cable Fault</td>
+<td><strong>Template row</strong> (seen on a live link 2026-12-22;
+graded on the PT8200, C9200L and PC): the cable's authored fault, on
+both ends of the cable; appears only while a cable is connected</td>
+<td>text</td>
+<td><code>None</code></td>
+<td><code>None</code>, <code>CopperOpen</code>, <code>FiberBreak</code>,
+<code>TwoPair</code>, <code>OverLengthCopper</code> (also accepted:
+<code>CopperShort</code>, <code>SplitPair</code>,
+<code>FiberOverLength</code>, <code>FiberDirtyConnector</code>). Exact,
+case-sensitive match; a missing cable is Incorrect</td>
+<td>no command; the student deletes the cable and draws a new one</td>
+</tr>
+<tr>
 <td>Ports &gt; <port> &gt; Port Keepalive &gt; Keepalive interval</td>
 <td>Keepalive interval, ms</td>
 <td>number / code</td>
@@ -1255,8 +1269,8 @@ Autonomous-System &gt; Keychain</td>
 </tr>
 <tr>
 <td>Ports &gt; <port>.<n> &gt; Encapsulation</td>
-<td><strong>Template row</strong> (graded 2026-12-21): encapsulation process of a
-dot1Q subinterface</td>
+<td><strong>Template row</strong> (graded 2026-12-21): encapsulation
+process of a dot1Q subinterface</td>
 <td>text</td>
 <td>(appears only when configured)</td>
 <td><code>EthernetEncapProcess</code> on every dot1Q subinterface</td>
@@ -1274,8 +1288,8 @@ encapsulation dot1Q 99 native. Wrong VLAN: Incorrect</td>
 </tr>
 <tr>
 <td>Ports &gt; <port>.<n> &gt; 802.1Q &gt; Native VLAN</td>
-<td><strong>Template row</strong> (graded 2026-12-21): the parent port's native
-VLAN, repeated on every subinterface</td>
+<td><strong>Template row</strong> (graded 2026-12-21): the parent port's
+native VLAN, repeated on every subinterface</td>
 <td>number</td>
 <td>(appears only when configured)</td>
 <td><code>99</code> on .10 and .99 when .99 is
@@ -1288,8 +1302,8 @@ port)</td>
 <tr>
 <td>Ports &gt; <port>.<n> &gt; Hot Standby &gt; Standby <group> &gt;
 Priority</td>
-<td><strong>Template row</strong> (graded 2026-12-21): HSRP priority on a
-subinterface. ID has two spaces after <code>Standby</code> and a
+<td><strong>Template row</strong> (graded 2026-12-21): HSRP priority on
+a subinterface. ID has two spaces after <code>Standby</code> and a
 trailing space</td>
 <td>number</td>
 <td>(appears only when configured)</td>
@@ -1311,9 +1325,9 @@ preempt: Incorrect</td>
 <tr>
 <td>Ports &gt; <port>.<n> &gt; Hot Standby &gt; Standby <group> &gt;
 Virtual IP</td>
-<td><strong>Template row</strong> (graded 2026-12-21): HSRP virtual IP on a
-subinterface. The group number is in the path, so a wrong group fails
-all three</td>
+<td><strong>Template row</strong> (graded 2026-12-21): HSRP virtual IP
+on a subinterface. The group number is in the path, so a wrong group
+fails all three</td>
 <td>IPv4 address</td>
 <td>(appears only when configured)</td>
 <td><code>10.10.10.254</code> = standby 10 ip 10.10.10.254. Wrong VIP or

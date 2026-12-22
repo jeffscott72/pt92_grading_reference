@@ -349,6 +349,20 @@ passive</td>
 passive</td>
 </tr>
 <tr>
+<td>Ports &gt; <port> &gt; Link to <device> &gt; Cable Fault</td>
+<td><strong>Template row</strong> (seen on a live link 2026-12-22;
+graded on the PT8200, C9200L and PC): the cable's authored fault, on
+both ends of the cable; appears only while a cable is connected</td>
+<td>text</td>
+<td><code>None</code></td>
+<td><code>None</code>, <code>CopperOpen</code>, <code>FiberBreak</code>,
+<code>TwoPair</code>, <code>OverLengthCopper</code> (also accepted:
+<code>CopperShort</code>, <code>SplitPair</code>,
+<code>FiberOverLength</code>, <code>FiberDirtyConnector</code>). Exact,
+case-sensitive match; a missing cable is Incorrect</td>
+<td>no command; the student deletes the cable and draws a new one</td>
+</tr>
+<tr>
 <td>Ports &gt; <port> &gt; Tx Ring Limit</td>
 <td>tx-ring-limit value</td>
 <td>number / code</td>

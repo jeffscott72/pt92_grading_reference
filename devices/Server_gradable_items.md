@@ -28,6 +28,7 @@ Notes:
 | Ports > <port> > BIA | Burned-in MAC address | `00D0.D313.63B5` |  |  |
 | Ports > <port> > MAC Address | MAC address in use (mac-address overrides the BIA) | `00D0.D313.63B5` | `0000.1111.3333` ← port setMacAddress 0000.1111.3333 | port setMacAddress 0000.1111.3333 |
 | Ports > <port> > Link to  | Device/port this port is cabled to | `(empty)` |  |  |
+| Ports > <port> > Link to <device> > Cable Fault | **Template row** (seen on a live link 2026-12-22; graded on the PT8200, C9200L and PC): the cable's authored fault, on both ends of the cable; appears only while a cable is connected | `None` | `None`, `CopperOpen`, `FiberBreak`, `TwoPair`, `OverLengthCopper` (also accepted: `CopperShort`, `SplitPair`, `FiberOverLength`, `FiberDirtyConnector`). Exact, case-sensitive match; a missing cable is Incorrect | no command; the student deletes the cable and draws a new one |
 | Ports > <port> > Port Up | Line protocol up (1) or down (0) | `0` |  |  |
 | Ports > <port> > IP Address | IPv4 / IPv6 address | `0.0.0.0` | `10.1.1.10` ← cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; `10.1.1.11` ← port setIpSubnetMask 10.1.1.11/24 | cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1; port setIpSubnetMask 10.1.1.11/24 |
 | Ports > <port> > Subnet Mask | IPv4 subnet mask | `0.0.0.0` | `255.255.255.0` ← cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1 | cmd ipconfig 10.1.1.10 255.255.255.0 10.1.1.1 |
