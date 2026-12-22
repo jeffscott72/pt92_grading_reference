@@ -21,9 +21,13 @@ In the Activity Wizard's Assessment Items tab, an item's value can be replaced b
 |---|---|---|
 | `[[name]]`, an "Entire Range" variable made in the Variable Manager | any value in the variable's pool | any free host address in a subnet |
 | `{{RegEx:^(?!\s*$).+}}` | any text that isn't blank | descriptions and banners |
+| `{{RegExMatch:^192\.168\.1\.(5\|6)$}}` | any value that matches the pattern | a short list of allowed values |
 
 - Without one of these, the match is exact, and names are case-sensitive.
-- Leave true/false items at `0` or `1`.
+- Leave true/false items at `0` or `1`. An expected `5` didn't match `1`.
+- Seed variables give each student a different version: new values on every open of the original file, kept once the student saves. The saved copy grades against that student's values (tested 2026-12-22). Random variables do the same. Element Position variables never change; positions start at 0.
+- **A variable can also choose a cable fault:** Initial Network > Initial Network Setup > Cable Connections > `Cable Fault`. To move one fault between two cables, tie two string variables to one seed, over the pools `None;CopperOpen` and `CopperOpen;None`.
+- **Empty the Keyword box and click Filter before you save.** Saving while the Assessment Tree is filtered dropped ticked items: a 10-item activity became 8.
 
 ## Names in the wizard and in these files
 
@@ -154,25 +158,21 @@ Some items appear twice, with one copy labeled `(deprecated)` by Packet Tracer (
 
 | Topic | Items | Values |
 |---|---|---|
-| GRE | `Ports > Tunnel0 > Source` / `Destination` / `Mode` | interface name / address / `gre ip` |
+| GRE | `Ports > Tunnel0 > Source` / `Destination` / `Mode` | interface name / address / `gre ip`. **Note:** the tunnel shows up/up even when the far end is wrong, so check it with a ping |
 | IPsec phase 1 | `IKE > Crypto ISAKMP Policy > <n> > …` | encryption as typed (`aes 256`), `SHA` or `Md5`, `PreShare Key`, group `1` `2` `5`, lifetime |
 | | `IKE > Crypto ISAKMP Key Address Pairs > <key>` | peer address |
-| IPsec phase 2 | `IKE > Crypto Transform Sets > <name> > ESP Encryption Transform` | `4` esp-aes, `1` aes 128, `2` aes 192, `3` aes 256, `5` des, `6` 3des |
+| IPsec phase 2 | `IKE > Crypto Transform Sets > <name> > ESP Encryption Transform` | `4` esp-aes, `1` aes 128, `2` aes 192, `3` aes 256, `5` des, `6` 3des. **Note:** the match is exact: `esp-aes 128` doesn't match `esp-aes`, so give students the exact command |
 | | `… > ESP Authentication Transform` | `1` MD5, `2` SHA |
-| Crypto map | `IKE > Crypto Map Sets > …`, `Ports > <port> > Crypto Map` | number, peer, transform set, ACL; map name |
+| Crypto map | `IKE > Crypto Map Sets > …`, `Ports > <port> > Crypto Map` | number, peer, transform set, ACL; map name. **Note:** with two entries in one map, the first can't score, so tick the running-config lines. After editing a transform set, students must type `set transform-set` in the map again; until then the old one stays in use |
 | SNMP | `SNMP > SNMP Communities > <name>` | `0` RO, `1` RW |
 | | `SNMP > Trap Receivers > …` | receiver address (C9200L only) |
-| Syslog | `Trap Debug` | level `0` to `7`, `6` default |
-| NTP | `NTP > NTP Server Information > Address0` / `Key0`, `NTP Authenticate` | address / key number, `1` on |
-| QoS | `Class Maps > … > Statements`, `Policy Maps > … > Priority` / `Bandwidth` | match text, kb/s |
+| Syslog | `Trap Debug` | level `0` to `7`, `6` default. **Note:** with several `logging host` lines, tick the running-config lines; the host items share one name and only the last is compared |
+| NTP | `NTP > NTP Server Information > Address0` / `Key0`, `NTP Authenticate` | address / key number, `1` on. **Note:** a second `ntp server` replaces the first. For several trusted keys, tick the running-config lines; the key items share one name |
+| QoS | `Class Maps > … > Statements`, `Policy Maps > … > Priority` / `Bandwidth` | match text, kb/s. **Note:** don't name a class `C`: `class C` is read as `class-default` |
 
-- **Several syslog hosts or NTP trusted keys: tick the running-config lines, not these items.** The entries share one name, so with two ticked, a fully right answer still loses one.
 - `set pfs`, SNMP location, match-any or match-all, `set`, `shape` and percentages have no item. Tick the running-config lines.
-- `esp-aes 128` doesn't match `esp-aes`, so give students the exact command. DH group 14 and up aren't supported.
+- DH group 14 and up aren't supported.
 - The crypto map stores only the ACL number. Tick the ACL too.
-- **Two entries in one crypto map:** the first can't score. Tick the running-config lines.
-- A GRE tunnel shows up/up even when the far end is wrong, so check it with a ping. After editing a transform set, students must type `set transform-set` in the crypto map again.
-- A second `ntp server` replaces the first. Don't name a class map `C`: `class C` is read as `class-default`.
 
 ## Hosts: PC, Laptop, Server, TabletPC
 
@@ -189,20 +189,33 @@ Some items appear twice, with one copy labeled `(deprecated)` by Packet Tracer (
 
 ### Printer, smartphone, TV, PLC and HMI (2026-12-22)
 
-The printer, smartphone and TV were graded with right and wrong answers. The PLC and HMI were only configured, not graded.
+All five were graded with right and wrong answers.
 
 | Device | Worth ticking | Watch for |
 |---|---|---|
 | Printer | IP, mask, gateway, DNS, IPv6 address and prefix, cable | `ipv6config` run last overwrites the IPv4 `Default Gateway`; long and short IPv6 forms both pass |
-| Smartphone | `Wireless > SSID`, `Security Mode > …`, addresses on `Wireless0` and `3G/4G Cell1`, gateway, DNS | SSID and passphrase must match exactly; `Cellular Provider Name` passes untouched |
+| Smartphone | `Wireless > SSID`, `Security Mode > …`, IP address and mask on `Wireless0`, gateway | SSID and passphrase must match exactly; leave `DNS Server` unticked with static addressing: it graded one entry behind, so try it once by hand; leave the `3G/4G Cell1` address unticked: it can't be typed in; `Cellular Provider Name` passes untouched |
 | TV | `Power` (`1` on, `0` off), coaxial cable (`Type` `6`) | no channel or picture item |
-| PLC, HMI | IP, mask, cable, `Power`, `Custom Variables > <name>` | no gateway or DNS item, and **no item for ladder logic or the HMI screen** |
+| PLC, HMI | IP, mask, cable, `Power`, `Custom Variables > <name>` | no gateway or DNS item, and no item for ladder logic or the HMI screen; an LED lit by ladder logic goes back to `0` when the file is saved, so don't tick it; grade ladder logic with a code test with **Dynamic Checking** ticked (below), or have the program set a custom variable and tick that (case-sensitive) |
 
 A wrong switch port fails only `Connects to …`; a crossover cable instead of straight-through fails only `Type`.
 On the printer, tick `Ipv6 Addresses > Ipv6 Address1`, not the deprecated `Ipv6 Address > <address>` copies.
 
-**Smartphone files:** the smartphone was graded live. Some settings made through Packet Tracer's remote control interface (IPC) were lost or changed when the file was saved and reopened.
-An address set with the phone's own `ipconfig` was kept. Wi-Fi settings typed in the phone's window are untested. Check one saved phone file before relying on this in a lab.
+**Smartphone files:** Wi-Fi, IP address, mask and gateway typed in the phone's window were kept and graded Correct after saving and reopening.
+The static `DNS Server` item was Incorrect even though the window showed the right address (it graded one entry behind). I entered it with an automation tool, so try it by hand before relying on it.
+The phone has no static setting for its `3G/4G Cell1` address. Settings made through Packet Tracer's remote control interface (IPC) can be lost on saving.
+
+**Ladder logic:** an LED lit by a ladder program read `level` `1023` while the activity was open, and `0` after the file was saved and reopened. Don't rely on it for submitted files.
+Use a code test on the PLC instead, with **Dynamic Checking** ticked. It can read the program itself, which is kept in the saved file. This one passes only if a rung uses a timer:
+
+```js
+function _doCodeTest()
+{
+    return JSON.stringify(currentLadderLogic.ladder).indexOf("timer") > 0;
+}
+```
+
+It was graded with sample programs loaded by a script, so try it once with a program downloaded from the Ladder Logic Editor. `digitalRead(n)` reads inputs only, so it can't check what the PLC switches on.
 
 ### Server services
 
@@ -324,17 +337,16 @@ How they compare (tested in a graded activity):
 | Item | Values |
 |---|---|
 | `IKE > Crypto IKEv1 Policy > <n> > …` | `PreShare Key`, `SHA` or `Md5`, group `1` `2` `5`, lifetime; encryption `aes` for every AES key size |
-| `IKE > Tunnel Group > <peer> > Type` / `Ipsec Attribute Key` | `ipsec-l2l` / the key |
-| `IKE > Crypto Transform Sets > …`, `IKE > Crypto Map Sets > …` | as on routers; `Ports > Port` is the nameif |
+| `IKE > Tunnel Group > <peer> > Type` / `Ipsec Attribute Key` | `ipsec-l2l` / the key. **Note:** leave `General Attribute Policy` unticked; it can crash Packet Tracer (below) |
+| `IKE > Crypto Transform Sets > …`, `IKE > Crypto Map Sets > …` | as on routers; `Ports > Port` is the nameif. **Note:** use `esp-aes`; `esp-aes-192` and `esp-aes-256` sets are lost when the file is saved and reopened |
 | `Ports > <port> > Crypto Map` / `IKEv1 Enable` | map name / `1` |
 | `Asa Object List > $webvpn$ > … > Interface` | the nameif WebVPN is enabled on |
-| `Webvpn User Policy > … > Webvpn User URL list` / `Webvpn User URL` | bookmark name / address |
+| `Webvpn User Policy > … > Webvpn User URL list` / `Webvpn User URL` | bookmark name / address. **Note:** with two group policies ticked, the first can't score, so tick the saved lines |
 | `Clientless Settings > Users > <user> > Group Policy` | policy name |
 
-- **Don't tick `IKE > Tunnel Group > <name> > General Attribute Policy`.** If a student creates the tunnel group but leaves out `default-group-policy`, Packet Tracer 9.2 crashes when the file is opened. Tick the saved startup-config line instead.
-- **Use `esp-aes` in ASA transform sets.** `esp-aes-192` and `esp-aes-256` sets are lost when the file is saved and reopened.
-- With two group policies ticked, the first can't score. Tick the saved lines.
+- **Don't tick `IKE > Tunnel Group > <name> > General Attribute Policy`.** If a student creates the tunnel group but leaves out `default-group-policy`, Packet Tracer 9.2 crashes when the saved file is opened, though not while they type. Tick the saved startup-config line instead.
 - Bookmarks have no command. Students add them on the ASA's Config tab.
+- **Signing in to the WebVPN portal can't be graded.** It works from a PC's Web Browser (portal, bookmark and logout), but changes no item, and the ASA has no `show vpn-sessiondb`. Grade the configuration and ask for a screenshot of the portal.
 
 ## Wireless
 
@@ -404,7 +416,7 @@ Packet Tracer lets any cable join any two ports, so `Type` records what the stud
 
 | Item | Values |
 |---|---|
-| `Ports > <port> > Link to <far device> > Cable Fault` | `None` = healthy (default). `CopperOpen`, `FiberBreak`: link down. `TwoPair`: 100 Mb/s on auto, down if speed is forced to 1000. `OverLengthCopper`: link up, but frames drop and CRC errors rise |
+| `Ports > <port> > Link to <far device> > Cable Fault` | `None` = healthy (default). `CopperOpen`, `FiberBreak`: link down. `TwoPair`: 100 Mb/s on auto, down if speed is forced to 1000. `OverLengthCopper`: link up, but frames drop. **Note:** it needs a preference turned on and devices over 100 m apart (below), and CRC errors rise only on the PT8200 and C9200L |
 
 `Cable Fault` is on every router and switch model, and on wired end devices (PC, laptop, server, printer, IP phone, access point, WLC, ASA), once a cable is connected (graded 2026-12-22 on the PT8200 and C9200L):
 
@@ -468,4 +480,4 @@ and the command that produced it. The `.csv` has the same data for sorting and f
 
 [`router_switch_matrix.md`](router_switch_matrix.md) shows which routers and switches support each section of items.
 
-**Not covered yet:** grading a PLC or HMI, MCU and JavaScript/Visual programs (only SBC Python was tested), and logging in to an ASA's WebVPN from a browser.
+**Not covered yet:** code tests on an MCU and on Visual programs (SBC Python and PLC JavaScript were tested).

@@ -7,8 +7,8 @@ It explains what Packet Tracer 9.2 can grade, what each item's values mean, and 
 
 | Document | What it's for |
 |---|---|
-| **[Custom PKA Lab Guide](PT92_Custom_PKA_Lab_Guide.md)** | Read first. How grading works, what's safe to grade, 13 traps to check your lab against, author locks, and a checklist for testing a lab before you hand it out. |
-| **[Gradable Items Reference](PT92_Gradable_Items_Reference.md)** | Look-up tables for the numeric codes Packet Tracer shows (port modes, EtherChannel, port security, VTY settings, wireless security, cable and port types). |
+| **[Custom PKA Lab Guide](PT92_Custom_PKA_Lab_Guide.md)** | Read first. How grading works, what's safe to grade, 29 traps to check your lab against, author locks, and a checklist for testing a lab before you hand it out. |
+| **[Gradable Items Reference](PT92_Gradable_Items_Reference.md)** | Look-up tables for the numeric codes Packet Tracer shows (port modes, EtherChannel, port security, VTY settings, wireless security, cable and port types), with notes beside items that behave oddly. |
 | [PDF of both](PT92_Custom_PKA_Lab_Guide_and_Reference.pdf) | The guide and reference in one printable file. |
 | [`devices/`](devices/) | One file per model: every gradable item, its default, the values seen and the command that produced each one. Covers 27 routers and switches plus PC, Laptop, Server, TabletPC, the wireless LAN controllers (WLC-3504, WLC-2504, WLC-PT), lightweight and autonomous access points, and the home wireless router. |
 | [Router and switch matrix](router_switch_matrix.md) | Which routers and switches support each group of items. |
@@ -28,7 +28,7 @@ Where something wasn't tested, the documents say so. Packet Tracer updates can c
 
 ## Not covered yet
 
-Other end devices, MCU and JavaScript/Visual programs (only SBC Python was tested), and ASA VPN and WebVPN.
+Code tests on an MCU and on Visual programs (SBC Python and PLC JavaScript were tested), ladder logic downloaded from the Ladder Logic Editor, and a static DNS server typed by hand on a smartphone.
 
 ## Disclaimer
 
