@@ -632,6 +632,11 @@ the running-config lines.</li>
 <li><code>esp-aes 128</code> doesn't match <code>esp-aes</code>, so give
 students the exact command. DH group 14 and up aren't supported.</li>
 <li>The crypto map stores only the ACL number. Tick the ACL too.</li>
+<li><strong>Two entries in one crypto map:</strong> the first can't
+score. Tick the running-config lines.</li>
+<li>A GRE tunnel shows up/up even when the far end is wrong, so check it
+with a ping. After editing a transform set, students must type
+<code>set transform-set</code> in the crypto map again.</li>
 <li>A second <code>ntp server</code> replaces the first. Don't name a
 class map <code>C</code>: <code>class C</code> is read as
 <code>class-default</code>.</li>
@@ -1045,6 +1050,66 @@ the saved <code>route</code> line or a connectivity test instead.</li>
 DHCP pool is enabled silently sets it to <code>0.0.0.0</code>; students
 should run <code>no dhcpd enable inside</code> first.</li>
 </ul>
+<h3 id="asa-vpn-and-webvpn-graded-2026-12-22">ASA VPN and WebVPN (graded
+2026-12-22)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IKE &gt; Crypto IKEv1 Policy &gt; &lt;n&gt; &gt; …</code></td>
+<td><code>PreShare Key</code>, <code>SHA</code> or <code>Md5</code>,
+group <code>1</code> <code>2</code> <code>5</code>, lifetime; encryption
+<code>aes</code> for every AES key size</td>
+</tr>
+<tr>
+<td><code>IKE &gt; Tunnel Group &gt; &lt;peer&gt; &gt; Type</code> /
+<code>Ipsec Attribute Key</code></td>
+<td><code>ipsec-l2l</code> / the key</td>
+</tr>
+<tr>
+<td><code>IKE &gt; Crypto Transform Sets &gt; …</code>,
+<code>IKE &gt; Crypto Map Sets &gt; …</code></td>
+<td>as on routers; <code>Ports &gt; Port</code> is the nameif</td>
+</tr>
+<tr>
+<td><code>Ports &gt; &lt;port&gt; &gt; Crypto Map</code> /
+<code>IKEv1 Enable</code></td>
+<td>map name / <code>1</code></td>
+</tr>
+<tr>
+<td><code>Asa Object List &gt; $webvpn$ &gt; … &gt; Interface</code></td>
+<td>the nameif WebVPN is enabled on</td>
+</tr>
+<tr>
+<td><code>Webvpn User Policy &gt; … &gt; Webvpn User URL list</code> /
+<code>Webvpn User URL</code></td>
+<td>bookmark name / address</td>
+</tr>
+<tr>
+<td><code>Clientless Settings &gt; Users &gt; &lt;user&gt; &gt; Group Policy</code></td>
+<td>policy name</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Don't tick
+<code>IKE &gt; Tunnel Group &gt; &lt;name&gt; &gt; General Attribute Policy</code>.</strong>
+If a student creates the tunnel group but leaves out
+<code>default-group-policy</code>, Packet Tracer 9.2 crashes when the
+file is opened. Tick the saved startup-config line instead.</li>
+<li><strong>Use <code>esp-aes</code> in ASA transform sets.</strong>
+<code>esp-aes-192</code> and <code>esp-aes-256</code> sets are lost when
+the file is saved and reopened.</li>
+<li>With two group policies ticked, the first can't score. Tick the
+saved lines.</li>
+<li>Bookmarks have no command. Students add them on the ASA's Config
+tab.</li>
+</ul>
 <h2 id="wireless">Wireless</h2>
 <p>Same codes on laptops/PCs, the Linksys and home wireless routers, the
 WLCs and the autonomous access points:</p>
@@ -1431,7 +1496,7 @@ href="devices/HomeRouter-PT-AC_gradable_items.csv">HomeRouter-PT-AC</a>
 href="router_switch_matrix.html"><code>router_switch_matrix.md</code></a>
 shows which routers and switches support each section of items.</p>
 <p><strong>Not covered yet:</strong> other end devices, MCU and
-JavaScript/Visual programs (only SBC Python was tested), and ASA VPN and
-WebVPN.</p>
+JavaScript/Visual programs (only SBC Python was tested), and logging in
+to an ASA's WebVPN from a browser.</p>
 </body>
 </html>

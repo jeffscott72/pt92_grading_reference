@@ -170,6 +170,8 @@ Some items appear twice, with one copy labeled `(deprecated)` by Packet Tracer (
 - `set pfs`, SNMP location, match-any or match-all, `set`, `shape` and percentages have no item. Tick the running-config lines.
 - `esp-aes 128` doesn't match `esp-aes`, so give students the exact command. DH group 14 and up aren't supported.
 - The crypto map stores only the ACL number. Tick the ACL too.
+- **Two entries in one crypto map:** the first can't score. Tick the running-config lines.
+- A GRE tunnel shows up/up even when the far end is wrong, so check it with a ping. After editing a transform set, students must type `set transform-set` in the crypto map again.
 - A second `ntp server` replaces the first. Don't name a class map `C`: `class C` is read as `class-default`.
 
 ## Hosts: PC, Laptop, Server, TabletPC
@@ -299,6 +301,23 @@ How they compare (tested in a graded activity):
 - A default route to the wrong next hop **passed**. Grade the saved `route` line or a connectivity test instead.
 - Typing ssh and telnet lines in another order didn't matter.
 - **5505:** changing the inside address while the factory DHCP pool is enabled silently sets it to `0.0.0.0`; students should run `no dhcpd enable inside` first.
+
+### ASA VPN and WebVPN (graded 2026-12-22)
+
+| Item | Values |
+|---|---|
+| `IKE > Crypto IKEv1 Policy > <n> > …` | `PreShare Key`, `SHA` or `Md5`, group `1` `2` `5`, lifetime; encryption `aes` for every AES key size |
+| `IKE > Tunnel Group > <peer> > Type` / `Ipsec Attribute Key` | `ipsec-l2l` / the key |
+| `IKE > Crypto Transform Sets > …`, `IKE > Crypto Map Sets > …` | as on routers; `Ports > Port` is the nameif |
+| `Ports > <port> > Crypto Map` / `IKEv1 Enable` | map name / `1` |
+| `Asa Object List > $webvpn$ > … > Interface` | the nameif WebVPN is enabled on |
+| `Webvpn User Policy > … > Webvpn User URL list` / `Webvpn User URL` | bookmark name / address |
+| `Clientless Settings > Users > <user> > Group Policy` | policy name |
+
+- **Don't tick `IKE > Tunnel Group > <name> > General Attribute Policy`.** If a student creates the tunnel group but leaves out `default-group-policy`, Packet Tracer 9.2 crashes when the file is opened. Tick the saved startup-config line instead.
+- **Use `esp-aes` in ASA transform sets.** `esp-aes-192` and `esp-aes-256` sets are lost when the file is saved and reopened.
+- With two group policies ticked, the first can't score. Tick the saved lines.
+- Bookmarks have no command. Students add them on the ASA's Config tab.
 
 ## Wireless
 
@@ -431,4 +450,4 @@ and the command that produced it. The `.csv` has the same data for sorting and f
 
 [`router_switch_matrix.md`](router_switch_matrix.md) shows which routers and switches support each section of items.
 
-**Not covered yet:** other end devices, MCU and JavaScript/Visual programs (only SBC Python was tested), and ASA VPN and WebVPN.
+**Not covered yet:** other end devices, MCU and JavaScript/Visual programs (only SBC Python was tested), and logging in to an ASA's WebVPN from a browser.
